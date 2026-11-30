@@ -19,7 +19,6 @@ const MAX = PRODUCTS['sunology-play-max'];
 const MAX_OUTPUT_W = 450; // sortie plafonnée du PLAY MAX
 const MAX_PRICE = priceLabel('sunology-play-max');
 const PLAY_PRICE = priceLabel('sunology-play');
-const MAX_PROMO = '1 079 € en promotion jusqu’au 4 décembre 2026';
 const EXTRA = MAX.priceEur - PLAY.priceEur;
 const fr = (n: number) => n.toLocaleString('fr-FR');
 const scen = (price: number, power: number, autoconso: number) => {
@@ -41,7 +40,7 @@ export const metadata: Metadata = withCanonicalOg({
 
 const faqData = [
   { question: 'Faut-il une batterie avec un kit solaire de balcon ?', answer: `Non, ce n'est pas indispensable. Sans batterie, vous consommez l'électricité en temps réel (talon de consommation : frigo, box, veilles). Une batterie permet de stocker pour le soir mais coûte quelques centaines à 1 400 € supplémentaires (${fr(EXTRA)} € entre le PLAY et le PLAY MAX), ce qui allonge le ROI si vous êtes présent en journée.` },
-  { question: 'Quelle est la batterie la moins chère pour un kit solaire ?', answer: `Au kWh stocké, ce sont les batteries de balcon vendues sans panneaux : le Zendure SolarFlow 800 Plus (1,92 kWh, 281 €/kWh au 5 novembre 2026) était la moins chère de notre comparatif, mais il est épuisé chez Zendure (constaté le 23/11/2026). Le Jackery SolarVault 3 Pro et le Bluetti Balco 260 suivent à 285 €/kWh, puis le SolarFlow 800 Pro 2 en stock à 312 €/kWh (599 €, voir le tableau). En kit tout compris, le Sunology PLAY MAX (station 460 W + VAULT 700 Wh) coûte ${MAX_PRICE} (${MAX_PROMO}), soit ${fr(EXTRA)} € de plus que le PLAY sans batterie ; la VAULT seule coûtait 499 € (prix relevé en juin 2026).` },
+  { question: 'Quelle est la batterie la moins chère pour un kit solaire ?', answer: `Au kWh stocké, ce sont les batteries de balcon vendues sans panneaux : le Zendure SolarFlow 800 Plus (1,92 kWh, 281 €/kWh au 5 novembre 2026) était la moins chère de notre comparatif, mais il est épuisé chez Zendure (constaté le 23/11/2026). Le Jackery SolarVault 3 Pro et le Bluetti Balco 260 suivent à 285 €/kWh, puis le SolarFlow 800 Pro 2 en stock à 312 €/kWh (599 €, voir le tableau). En kit tout compris, le Sunology PLAY MAX (station 460 W + VAULT 700 Wh) coûte ${MAX_PRICE}, soit ${fr(EXTRA)} € de plus que le PLAY sans batterie ; la VAULT seule coûtait 499 € (prix relevé en juin 2026).` },
   { question: 'Combien d\'heures d\'autonomie offre une batterie solaire ?', answer: 'La VAULT de Sunology (700 Wh) offre environ 5 heures d\'autonomie pour le talon de consommation (frigo + box + veilles). La STOREY (2,2 kWh) peut couvrir une soirée complète.' },
   { question: 'Une batterie solaire est-elle rentable ?', answer: 'C\'est moins évident qu\'un kit seul. L\'investissement supplémentaire (quelques centaines à 1 400 €) ne se rentabilise que si vous augmentez significativement votre taux d\'autoconsommation. En pratique, le gain supplémentaire est de 30-60€/an, soit un ROI de 8 à 20+ ans sur la batterie seule.' },
 ];
@@ -49,7 +48,7 @@ const faqData = [
 export default function BatteriePage() {
   return (
     <>
-      <SchemaArticle title="Kit solaire avec batterie 2026 : comparatif stockage" description="Comparatif des solutions de stockage solaire plug-and-play en 2026." url="https://monbalconsolaire.fr/comparatif/kit-solaire-batterie-2026" datePublished="2026-03-31" dateModified="2026-11-23" />
+      <SchemaArticle title="Kit solaire avec batterie 2026 : comparatif stockage" description="Comparatif des solutions de stockage solaire plug-and-play en 2026." url="https://monbalconsolaire.fr/comparatif/kit-solaire-batterie-2026" datePublished="2026-03-31" dateModified="2026-12-05" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Kits avec batterie' }]} />
       <article className="section-padding">
@@ -59,7 +58,7 @@ export default function BatteriePage() {
             <div className="badge-green mb-4 inline-block">Comparatif 2026</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Kit solaire avec batterie 2026 : comparatif stockage plug-and-play</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Stocker l&apos;énergie solaire pour le soir, c&apos;est tentant. Mais est-ce vraiment rentable ? Comparatif des solutions de stockage Sunology, Beem et EcoFlow.</p>
-            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>31 mars 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span><span>&middot;</span><span>10 min de lecture</span></div>
+            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>31 mars 2026 &middot; Mis &agrave; jour le 5 d&eacute;cembre 2026</span><span>&middot;</span><span>10 min de lecture</span></div>
 
           <div className="card bg-cream/50 border-border-light mb-6 py-3 px-5 flex items-start gap-3">
             <span className="text-stone text-sm mt-0.5">&#x2139;</span>
@@ -104,7 +103,7 @@ export default function BatteriePage() {
                   </div>
                 </div>
               </div>
-              <p className="text-charcoal-light leading-relaxed">Dans ce sc&eacute;nario (foyer peu pr&eacute;sent en journ&eacute;e, 1 200 kWh/kWc, PR 0,85, {KWH_PRICE_LABEL}, +{KWH_INFLATION_LABEL}, d&eacute;gradation {PANEL_DEGRADATION_LABEL}), la batterie ajoute ~{absentAvec.savings - absentSans.savings}&nbsp;&euro; d&apos;&eacute;conomies la premi&egrave;re ann&eacute;e pour un surco&ucirc;t de {fr(EXTRA)}&nbsp;&euro;&nbsp;: le ROI passe de <span className="data-highlight">{fr(absentSans.roi)} &agrave; {fr(absentAvec.roi)} ans</span>. Si vous &ecirc;tes pr&eacute;sent en journ&eacute;e (85&nbsp;% d&apos;autoconsommation sans batterie, 95&nbsp;% avec), l&apos;&eacute;cart est net&nbsp;: {fr(presentSans.roi)} ans pour le PLAY seul contre {fr(presentAvec.roi)} ans pour le PLAY MAX. Prix v&eacute;rifi&eacute;s le 5 novembre 2026 sur sunology.eu (PLAY MAX {MAX_PRICE}, {MAX_PROMO}).</p>
+              <p className="text-charcoal-light leading-relaxed">Dans ce sc&eacute;nario (foyer peu pr&eacute;sent en journ&eacute;e, 1 200 kWh/kWc, PR 0,85, {KWH_PRICE_LABEL}, +{KWH_INFLATION_LABEL}, d&eacute;gradation {PANEL_DEGRADATION_LABEL}), la batterie ajoute ~{absentAvec.savings - absentSans.savings}&nbsp;&euro; d&apos;&eacute;conomies la premi&egrave;re ann&eacute;e pour un surco&ucirc;t de {fr(EXTRA)}&nbsp;&euro;&nbsp;: le ROI passe de <span className="data-highlight">{fr(absentSans.roi)} &agrave; {fr(absentAvec.roi)} ans</span>. Si vous &ecirc;tes pr&eacute;sent en journ&eacute;e (85&nbsp;% d&apos;autoconsommation sans batterie, 95&nbsp;% avec), l&apos;&eacute;cart est net&nbsp;: {fr(presentSans.roi)} ans pour le PLAY seul contre {fr(presentAvec.roi)} ans pour le PLAY MAX. Prix v&eacute;rifi&eacute;s le 5 novembre 2026 sur sunology.eu (PLAY MAX {MAX_PRICE}).</p>
             </section>
 
             <section>
@@ -170,7 +169,7 @@ export default function BatteriePage() {
                 <div className="card-lg border-green/20 bg-green-pale/20">
                   <div className="flex items-start justify-between flex-wrap gap-4">
                     <div className="flex items-start gap-4"><ProductThumb src="/images/produits/sunology-play-max-1.webp" alt="Sunology PLAY MAX" href="/avis/sunology-play-max" size="lg" /><div><div className="badge-green mb-2">Kit + batterie tout compris</div><h3 className="font-bold text-xl">Sunology PLAY MAX</h3><p className="text-sm text-stone">Station 460 W + batterie VAULT 700 Wh · Plug-and-play</p></div></div>
-                    <div className="text-right"><div className="font-mono text-2xl font-bold text-green">{MAX_PRICE}</div><div className="text-xs text-stone">{MAX_PROMO}</div></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-green">{MAX_PRICE}</div></div>
                   </div>
                   <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le PLAY MAX est un kit + batterie tout compris&nbsp;: une station Sunology de 460 W avec la batterie VAULT (700 Wh) int&eacute;gr&eacute;e pour {MAX_PRICE} (v&eacute;rifi&eacute; le 5 novembre 2026), soit {fr(EXTRA)}&nbsp;&euro; de plus que le PLAY sans batterie. Au kWh stock&eacute;, c&apos;est cher&nbsp;: les batteries de balcon sans panneaux du tableau ci-dessus offrent 3 &agrave; 4 fois plus de capacit&eacute; pour un prix proche. La VAULT est amovible (3,7 kg, IP65, utilisable en camping/pique-nique) et offre ~5 heures d&apos;autonomie sur le talon de consommation.</p>
                   <h4 className="font-bold text-sm mt-4 mb-2">Points forts</h4>

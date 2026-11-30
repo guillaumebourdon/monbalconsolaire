@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Index de sections
     { url: `${BASE_URL}/comparatif`, lastModified: '2026-11-27', changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/guide`, lastModified: '2026-11-23', changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/avis`, lastModified: '2026-11-24', changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/avis`, lastModified: '2026-12-05', changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/blog`, lastModified: '2026-11-23', changeFrequency: 'daily', priority: 0.7 },
 
     // Comparatifs
@@ -30,9 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-2026`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/comparatif/sunology-vs-beem`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-11-24', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/kit-solaire-batterie-2026`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/kit-solaire-batterie-2026`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/300w-vs-400w-vs-500w-puissance`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/zendure-vs-sunology-vs-beem`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/zendure-vs-sunology-vs-beem`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-terrasse-2026`, lastModified: '2026-11-24', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/sunology-play2-vs-beem-on-500w`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/meilleure-batterie-solaire-balcon-2026`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
@@ -61,11 +61,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/avis/sunology-vault`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/allpowers-bs2500-pro`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/ecoflow-stream-ultra`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/avis/sunology-play-2`, lastModified: '2026-11-20', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/avis/sunology-play-2`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/beem-on-460w`, lastModified: '2026-11-20', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/sunethic-f500`, lastModified: '2026-11-20', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/beem-kit-300w`, lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/avis/sunology-play-max`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/avis/sunology-play-max`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/sunology-city`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/ecoflow-powerstream`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/zendure-solarflow`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
@@ -77,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/avis/jackery-solarvault-3-pro`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/zendure-solarflow-mix`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/hoymiles-hms-800w`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/avis/sunology-go`, lastModified: '2026-11-20', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/avis/sunology-go`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.7 },
 
     // Blog
     { url: `${BASE_URL}/blog/degradation-panneau-solaire-25-ans`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
@@ -114,7 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Pages secondaires
     { url: `${BASE_URL}/methodologie`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/codes-promo`, lastModified: '2026-11-26', changeFrequency: 'daily', priority: 0.8 },
+    { url: `${BASE_URL}/codes-promo`, lastModified: '2026-12-05', changeFrequency: 'daily', priority: 0.8 },
     { url: `${BASE_URL}/a-propos`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE_URL}/mentions-legales`, lastModified: '2026-11-20', changeFrequency: 'yearly', priority: 0.1 },
     { url: `${BASE_URL}/politique-confidentialite`, lastModified: '2026-11-20', changeFrequency: 'yearly', priority: 0.1 },

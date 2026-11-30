@@ -18,7 +18,7 @@ export const metadata: Metadata = withCanonicalOg({
 });
 
 // Fiche produit du GO de nouveau en ligne sur sunology.eu (vérifié le 20/11/2026 ; elle renvoyait
-// vers l'accueil le 05/11). Black Sun Weeks : 299 € avec le code BLACKSUN jusqu'au 4/12/2026.
+// vers l'accueil le 05/11).
 const AFFILIATE_URL = PRODUCTS['sunology-go'].url;
 
 const faqData = [
@@ -136,7 +136,7 @@ export default function SunologyGoPage() {
         description="Avis complet sur le Sunology GO en 2026 : fiche technique, rentabilité, comparatif avec le PLAY et le Beem Kit 300W."
         url="https://monbalconsolaire.fr/avis/sunology-go"
         datePublished="2026-10-09"
-        dateModified="2026-11-20"
+        dateModified="2026-12-05"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaProduct
@@ -163,7 +163,7 @@ export default function SunologyGoPage() {
               Le GO est le kit le plus petit et le moins cher du catalogue Sunology&nbsp;: 270&nbsp;W, 349&nbsp;&euro;, et surtout une pose possible au sol <strong>ou</strong> sur un garde-corps, sans perçage. Fiche technique, rentabilit&eacute; r&eacute;elle et comparatif avec le PLAY et le Beem Kit 300W.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>9 octobre 2026 &middot; Mis &agrave; jour le 20 novembre 2026</span>
+              <span>9 octobre 2026 &middot; Mis &agrave; jour le 5 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>9 min de lecture</span>
             </div>
@@ -411,7 +411,7 @@ export default function SunologyGoPage() {
                 <strong>Note finale : <span className="text-amber-dark text-xl font-extrabold">7/10</span></strong> — Un bon kit de niche pour les tout petits balcons, pas le meilleur rapport qualité-prix du marché.
               </p>
               <a href={AFFILIATE_URL} target="_blank" rel="sponsored noopener" className="btn-affiliate inline-flex mt-4">Voir le Sunology GO &rarr;</a>
-              <p className="text-xs text-stone mt-2">Prix et disponibilit&eacute; (349&nbsp;&euro;, en stock) relev&eacute;s sur sunology.eu le 20 novembre 2026. Jusqu&apos;au 4 d&eacute;cembre 2026, le code BLACKSUN le fait passer &agrave; 299&nbsp;&euro; (page Black Friday de Sunology).</p>
+              <p className="text-xs text-stone mt-2">Prix et disponibilit&eacute; (349&nbsp;&euro;, en stock) relev&eacute;s sur sunology.eu le 20 novembre 2026.</p>
             </section>
 
             <AffiliateCTA productName="Sunology GO" merchantName="Sunology" affiliateUrl={AFFILIATE_URL} label="Voir le Sunology GO" variant="box" position="footer-box" price="349 €" />

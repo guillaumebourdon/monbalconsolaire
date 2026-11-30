@@ -47,7 +47,7 @@ export const metadata: Metadata = withCanonicalOg({
 const faqData = [
   {
     question: 'Zendure, Sunology ou Beem : lequel est le moins cher ?',
-    answer: `Pour un kit complet sans batterie, le Beem On 500 Wc à 429 € (0,86 €/Wc) est le moins cher (prix vérifié le 5 novembre 2026), mais il est en précommande (expédition à partir de décembre 2026). Si on compare des systèmes avec stockage, le Zendure SolarFlow 800 Pro 2 (599 € seul pour une batterie de 1 920 Wh intégrée + onduleur 800 W, prix barré 979 €, relevé le 23 novembre 2026) est le moins cher au kWh stocké ; le SolarFlow 800 Plus (539 €) est épuisé chez Zendure (constaté le 23/11/2026). Le Sunology PLAY MAX (panneau 460 W + batterie 700 Wh) coûte ${priceLabel('sunology-play-max')} (1 079 € en promotion jusqu’au 4 décembre 2026), panneau inclus, mais avec 2,7 fois moins de stockage.`,
+    answer: `Pour un kit complet sans batterie, le Beem On 500 Wc à 429 € (0,86 €/Wc) est le moins cher (prix vérifié le 5 novembre 2026), mais il est en précommande (expédition à partir de décembre 2026). Si on compare des systèmes avec stockage, le Zendure SolarFlow 800 Pro 2 (599 € seul pour une batterie de 1 920 Wh intégrée + onduleur 800 W, prix barré 979 €, relevé le 23 novembre 2026) est le moins cher au kWh stocké ; le SolarFlow 800 Plus (539 €) est épuisé chez Zendure (constaté le 23/11/2026). Le Sunology PLAY MAX (panneau 460 W + batterie 700 Wh) coûte ${priceLabel('sunology-play-max')}, panneau inclus, mais avec 2,7 fois moins de stockage.`,
   },
   {
     question: 'Lequel a le meilleur retour sur investissement ?',
@@ -103,7 +103,7 @@ export default function ZendureVsSunologyVsBeemPage() {
         description="Comparatif complet des 3 systèmes solaires plug-and-play les plus populaires en 2026."
         url="https://monbalconsolaire.fr/comparatif/zendure-vs-sunology-vs-beem"
         datePublished="2026-05-09"
-        dateModified="2026-11-23"
+        dateModified="2026-12-05"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Zendure vs Sunology vs Beem' }]} />
@@ -120,7 +120,7 @@ export default function ZendureVsSunologyVsBeemPage() {
               Trois approches radicalement différentes du solaire de balcon. Le <strong>Zendure SolarFlow</strong> mise sur le stockage à prix cassé (le 800 Plus est épuisé chez Zendure au 23/11/2026, le 800 Pro 2 est en stock). Le <strong>Sunology PLAY 2</strong> sur la simplicité absolue. Le <strong>Beem On 500 Wc</strong> sur le meilleur prix/Wc du march&eacute; (0,86 &euro;/Wc). On compare tout.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>9 mai 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span>
+              <span>9 mai 2026 &middot; Mis &agrave; jour le 5 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>12 min de lecture</span>
             </div>

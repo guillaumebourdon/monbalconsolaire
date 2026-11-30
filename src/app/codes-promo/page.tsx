@@ -18,7 +18,6 @@ const LAST_CHECK = '26/11/2026';
 const SUNOLOGY_PLAY_URL = 'https://sunology.eu/products/play-kit-solaire-plug-play';
 const SUNOLOGY_PROMO_END = '2026-10-31';
 const SUNOLOGY_BLACKFRIDAY_CODE = 'BLACKSUN';
-const SUNOLOGY_BLACKFRIDAY_END = '2026-12-04';
 const ZENDURE_CODE = 'AF5E24';
 const ZENDURE_CODE_END = '2027-01-04';
 
@@ -32,25 +31,21 @@ function isOver(endsAt?: string): boolean {
 }
 
 export function generateMetadata(): Metadata {
-  const blackFriday = !isOver(SUNOLOGY_BLACKFRIDAY_END);
   return withCanonicalOg({
-    title: blackFriday
-      ? 'Code promo Sunology : -100 € avec BLACKSUN (Black Friday)'
-      : 'Code promo Sunology 2026 : parrainage -7 %, offres vérifiées',
-    description: blackFriday
-      ? 'Sunology : code BLACKSUN, jusqu’à -640 € jusqu’au 4/12 (Black Friday). Zendure -8 % avec AF5E24. Beem et Sunethic revérifiés le 26/11.'
-      : 'Pas de code Sunology public : parrainage S-Club -7 %, codes SUN_ décryptés. Zendure : code AF5E24, -8 % en plus jusqu’au 04/01. Beem, EcoFlow vérifiés.',
+    title: 'Code promo Sunology 2026 : parrainage -7 %, offres vérifiées',
+    description:
+      'Pas de code Sunology public : parrainage S-Club -7 %, codes SUN_ décryptés. Zendure : code AF5E24, -8 % en plus jusqu’au 04/01. Beem, EcoFlow vérifiés.',
     alternates: {
       canonical: 'https://monbalconsolaire.fr/codes-promo',
     },
   });
 }
 
-const faqData = (sunologyBlackFriday: boolean) => [
+const faqData = [
   {
     question: 'Existe-t-il un code réduction Sunology ?',
     answer:
-      `Sunology ne publie pas de code promo permanent, mais ${sunologyBlackFriday ? `une opération Black Friday est en cours : le code ${SUNOLOGY_BLACKFRIDAY_CODE} fait baisser le prix, avec une remise qui augmente selon la quantité achetée` : 'des opérations saisonnières (comme le Black Friday) sont affichées directement sur le site'}. Le parrainage S-Club donne 7% de remise sur la première commande, en plus. Les codes du type SUN_PRENOM que l’on voit sur les sites de coupons sont des codes de parrainage de particuliers.`,
+      'Sunology ne publie pas de code promo permanent, mais des opérations saisonnières (comme le Black Friday) sont affichées directement sur le site. Le parrainage S-Club donne 7% de remise sur la première commande, en plus. Les codes du type SUN_PRENOM que l’on voit sur les sites de coupons sont des codes de parrainage de particuliers.',
   },
   {
     question: 'Comment fonctionne le parrainage Sunology ?',
@@ -65,7 +60,7 @@ const faqData = (sunologyBlackFriday: boolean) => [
   {
     question: 'Y a-t-il un code promo Sunology pour le Black Friday ?',
     answer:
-      `Oui, en 2026 : l'opération "Black Sun Weeks" (du 4 novembre au 4 décembre) donne jusqu'à 640 € de remise avec le code ${SUNOLOGY_BLACKFRIDAY_CODE}, avec un rabais qui augmente selon la quantité achetée (ex. le PLAY passe de 599 € à 499 € pour un panneau). -14 % sur le service d'installation HOME. La remise parrainage n'est généralement pas cumulable avec cette opération : vérifiez le montant au panier.`,
+      `En 2026, l'opération "Black Sun Weeks" (du 4 novembre au 4 décembre) donnait jusqu'à 640 € de remise avec le code ${SUNOLOGY_BLACKFRIDAY_CODE}, avec un rabais qui augmentait selon la quantité achetée (ex. le PLAY passait de 599 € à 499 € pour un panneau). Elle est terminée : hors opération, il reste le parrainage S-Club (-7 % sur la première commande).`,
   },
   {
     question: 'Existe-t-il un code promo Beem Energy pour les kits plug-and-play ?',
@@ -122,15 +117,6 @@ function OfferCard({ o: raw }: { o: Offer }) {
 
 const blackFridayOffers: Offer[] = [
   {
-    label: `Sunology : code ${SUNOLOGY_BLACKFRIDAY_CODE} (Black Sun Weeks)`,
-    detail: 'Du 4 novembre au 4 décembre 2026. PLAY 599 € → 499 €, GO 349 € → 299 €, PLAY Max 1 179 € → 1 079 €, batterie STOREY 1 390 € → 1 190 €, -14 % sur l’installation HOME. Remise plus forte en multi-panneaux.',
-    status: 'active',
-    endsAt: SUNOLOGY_BLACKFRIDAY_END,
-    verified: '18/11/2026',
-    source: 'black-friday.sunology.eu',
-    sourceUrl: 'https://black-friday.sunology.eu/',
-  },
-  {
     label: `Zendure : code ${ZENDURE_CODE}, -8 % testé au panier`,
     detail: 'En plus des prix affichés, jusqu’au 4 janvier 2027. Testé au panier le 18/11/2026 : SolarFlow 800 Plus 539 € → 495,88 € (pack avec 2 panneaux de 500 W : 719 € → 661,48 € ; épuisé sur zendure.fr le 20/11), SolarFlow 800 Pro 2 599 € → 551,08 €, SolarFlow 1600 AC+ avec batterie AB2000L 959 € → 882,28 €, batteries AB2000L 519 € → 477,48 € et AB3000L 659 € → 606,28 €. Refusé sur le SolarFlow 2400 AC+ (testé) ; Zendure exclut aussi le 2400 Pro.',
     status: 'active',
@@ -161,11 +147,10 @@ const blackFridayOffers: Offer[] = [
 
 const sunologyOffers: Offer[] = [
   {
-    label: `Black Sun Weeks : code ${SUNOLOGY_BLACKFRIDAY_CODE}, jusqu’à -640 €`,
+    label: `Black Sun Weeks : code ${SUNOLOGY_BLACKFRIDAY_CODE}, jusqu’à -640 € (terminé)`,
     detail:
-      'Du 4 novembre au 4 décembre 2026 (dates de la page officielle de l’opération, vérifiées le 18/11/2026) : le code fait passer le PLAY de 599 € à 499 € et le PLAY Max de 1 179 € à 1 079 € pour un panneau, avec une remise qui augmente selon la quantité achetée (jusqu’à -640 € en multi-panneaux). -14 % sur le service d’installation HOME. Vérifiez le montant exact au panier.',
-    status: 'active',
-    endsAt: SUNOLOGY_BLACKFRIDAY_END,
+      'Opération Black Friday du 4 novembre au 4 décembre 2026 : le code faisait passer le PLAY de 599 € à 499 € pour un panneau, avec une remise qui augmentait selon la quantité achetée (jusqu’à -640 € en multi-panneaux), et -14 % sur le service d’installation HOME.',
+    status: 'expired',
     verified: '18/11/2026',
     source: 'black-friday.sunology.eu',
     sourceUrl: 'https://black-friday.sunology.eu/',
@@ -290,10 +275,9 @@ const otherBrands: { id: string; brand: string; intro: string; offers: Offer[]; 
 ];
 
 export default function CodesPromoPage() {
-  const sunologyBlackFriday = !isOver(SUNOLOGY_BLACKFRIDAY_END);
   return (
     <section className="section-padding">
-      <SchemaFAQ questions={faqData(sunologyBlackFriday)} />
+      <SchemaFAQ questions={faqData} />
       <div className="container-brand max-w-3xl">
         <Breadcrumbs items={[{ label: 'Codes promo' }]} />
 
@@ -304,7 +288,7 @@ export default function CodesPromoPage() {
           Uniquement des offres v&eacute;rifi&eacute;es sur les sites officiels, avec leur date de v&eacute;rification. Quand une marque n&apos;a pas de code, on le dit, et on indique la meilleure fa&ccedil;on l&eacute;gale de payer moins cher.
         </p>
         <div className="card bg-cream/50 text-sm text-charcoal-light leading-relaxed mb-8">
-          <strong className="text-charcoal">En bref (26/11/2026) :</strong> {sunologyBlackFriday ? <>Sunology lance sa <strong>Black Sun Weeks</strong> : code <strong>{SUNOLOGY_BLACKFRIDAY_CODE}</strong>, jusqu&apos;&agrave; -640 &euro;, du 4 novembre au 4 d&eacute;cembre, en plus du parrainage S-Club &agrave; -7 %.</> : <>Reste le parrainage S-Club Sunology &agrave; -7 % (pas d&apos;op&eacute;ration en cours).</>} {!isOver(ZENDURE_CODE_END) && <>Zendure donne <strong>-8 % de plus avec le code {ZENDURE_CODE}</strong>, jusqu&apos;au 4 janvier 2027 (hors SolarFlow 2400 AC+ et 2400 Pro). </>}EcoFlow (10-30 novembre) et Sunethic (9-30 novembre) affichent un Black Friday sans code. Beem n&apos;affiche pas de remise sur ses kits. Montants inchang&eacute;s depuis le 18 novembre (nouvelle v&eacute;rification le 26/11, sites marchands inaccessibles depuis cet environnement, aucune &eacute;volution dat&eacute;e trouv&eacute;e par ailleurs).
+          <strong className="text-charcoal">En bref :</strong> Sunology&nbsp;: la Black Sun Weeks (code {SUNOLOGY_BLACKFRIDAY_CODE}) s&apos;est termin&eacute;e le 4 d&eacute;cembre&nbsp;; reste le parrainage S-Club &agrave; -7 %. {!isOver(ZENDURE_CODE_END) && <>Zendure donne <strong>-8 % de plus avec le code {ZENDURE_CODE}</strong>, jusqu&apos;au 4 janvier 2027 (hors SolarFlow 2400 AC+ et 2400 Pro). </>}EcoFlow (10-30 novembre) et Sunethic (9-30 novembre) affichent un Black Friday sans code. Beem n&apos;affiche pas de remise sur ses kits. Montants inchang&eacute;s depuis le 18 novembre (nouvelle v&eacute;rification le 26/11, sites marchands inaccessibles depuis cet environnement, aucune &eacute;volution dat&eacute;e trouv&eacute;e par ailleurs).
         </div>
 
         <nav className="flex flex-wrap gap-2 text-sm mb-10" aria-label="Sommaire">
@@ -356,18 +340,14 @@ export default function CodesPromoPage() {
 
             <h3 className="text-xl font-bold mb-3">Code promo Sunology PLAY (ex-PLAY 2)</h3>
             <p className="text-charcoal-light leading-relaxed mb-4">
-              {sunologyBlackFriday ? (
-                <>Le PLAY (515 W, successeur du PLAY 2 de 450/460 Wc) co&ucirc;te 599 &euro;, soit <strong>499 &euro;</strong> avec le code {SUNOLOGY_BLACKFRIDAY_CODE} (Black Sun Weeks) jusqu&apos;au 4 d&eacute;cembre 2026.</>
-              ) : (
-                <>Le PLAY (515 W, successeur du PLAY 2 de 450/460 Wc) est affich&eacute; &agrave; <strong>599 &euro;</strong>.</>
-              )}{' '}Hors promotion, le parrainage (-7%) le ram&egrave;ne &agrave; environ 557 &euro;, mais ne se cumule g&eacute;n&eacute;ralement pas avec le code Black Friday. Notre analyse compl&egrave;te :{' '}
+              Le PLAY (515 W, successeur du PLAY 2 de 450/460 Wc) est affich&eacute; &agrave; <strong>599 &euro;</strong>. Le parrainage (-7%) le ram&egrave;ne &agrave; environ 557 &euro;. Notre analyse compl&egrave;te :{' '}
               <Link href="/avis/sunology-play-2" className="text-green font-semibold hover:underline">avis Sunology PLAY (ex-PLAY 2)</Link>.
             </p>
-            <AffiliateCTA productName="Sunology PLAY" merchantName="Sunology" affiliateUrl={SUNOLOGY_PLAY_URL} label={sunologyBlackFriday ? 'Voir le PLAY 515 W avec le code BLACKSUN sur Sunology' : 'Voir le prix du PLAY 515 W sur Sunology'} variant="secondary" position="codes_promo_sunology" price={sunologyBlackFriday ? '499 €' : '599 €'} />
+            <AffiliateCTA productName="Sunology PLAY" merchantName="Sunology" affiliateUrl={SUNOLOGY_PLAY_URL} label="Voir le prix du PLAY 515 W sur Sunology" variant="secondary" position="codes_promo_sunology" price="599 €" />
 
             <h3 className="text-xl font-bold mt-8 mb-3">Sunology et le Black Friday</h3>
             <p className="text-charcoal-light leading-relaxed">
-              Pour 2026, Sunology lance son op&eacute;ration &laquo; Black Sun Weeks &raquo; du 4 novembre au 4 d&eacute;cembre : le code <span className="font-mono">{SUNOLOGY_BLACKFRIDAY_CODE}</span> fait baisser le prix, avec une remise qui augmente selon la quantit&eacute; achet&eacute;e (jusqu&apos;&agrave; -640 &euro; en multi-panneaux), et -14 % sur le service d&apos;installation HOME. En 2025, la marque annon&ccedil;ait d&eacute;j&agrave; jusqu&apos;&agrave; 640 &euro; de r&eacute;duction jusqu&apos;au 3 d&eacute;cembre (
+              En 2026, l&apos;op&eacute;ration &laquo; Black Sun Weeks &raquo; de Sunology a dur&eacute; du 4 novembre au 4 d&eacute;cembre : le code <span className="font-mono">{SUNOLOGY_BLACKFRIDAY_CODE}</span> faisait baisser le prix, avec une remise qui augmentait selon la quantit&eacute; achet&eacute;e (jusqu&apos;&agrave; -640 &euro; en multi-panneaux), et -14 % sur le service d&apos;installation HOME. Elle est termin&eacute;e. En 2025, la marque annon&ccedil;ait d&eacute;j&agrave; jusqu&apos;&agrave; 640 &euro; de r&eacute;duction jusqu&apos;au 3 d&eacute;cembre (
               <a href="https://selectra.info/energie/actualites/renovation-energetique/energie-moins-chere-sunology-propose-reduction-de-640-euros-pour-black-friday" target="_blank" rel="noopener" className="text-green hover:underline">source Selectra</a>
               ). V&eacute;rifiez toujours le montant au panier.
             </p>
@@ -428,7 +408,7 @@ export default function CodesPromoPage() {
           <section id="faq" className="scroll-mt-24">
             <h2 className="text-2xl font-extrabold mb-4">Questions fr&eacute;quentes</h2>
             <div className="space-y-3">
-              {faqData(sunologyBlackFriday).map((f, i) => (
+              {faqData.map((f, i) => (
                 <details key={i} className="card group" open={i === 0}>
                   <summary className="font-bold text-sm cursor-pointer list-none">{f.question}</summary>
                   <p className="text-sm text-charcoal-light leading-relaxed mt-3">{f.answer}</p>
