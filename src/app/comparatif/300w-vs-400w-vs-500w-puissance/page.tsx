@@ -176,7 +176,7 @@ export default function PuissanceComparatif() {
               <div className="space-y-3">
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1">Cumuler 2 kits</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">Rep&egrave;re recommand&eacute; : 900W par circuit (UFC-Que Choisir, fabricants ; la NF C 15-100 ne fixe pas de plafond). Deux kits 400W (800W) = OK. Au-del&agrave; : ligne d&eacute;di&eacute;e recommand&eacute;e.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Rep&egrave;re recommand&eacute; : 900W par circuit (UFC-Que Choisir, fabricants ; la NF C 15-100 ne fixe pas de plafond). Deux kits 400W (800W) = OK. Au-del&agrave; : ligne d&eacute;di&eacute;e recommand&eacute;e, comme pour le <Link href="/avis/beem-on-duo-1000w" className="text-green hover:underline">Beem On Duo 1000W</Link> (deux stations, deux prises).</p>
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1">Passer &agrave; un kit avec batterie</h3>
