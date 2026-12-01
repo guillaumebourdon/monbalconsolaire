@@ -18,7 +18,7 @@ export const metadata: Metadata = withCanonicalOg({
 });
 
 const faqData = [
-  { question: 'Peut-on encore acheter le Beem On 460W comme premier kit ?', answer: 'Non. En octobre 2026, Beem ne le vendait déjà plus qu\'en extension (429 €, sans Beembox). Au 5 novembre 2026, il n\'est plus du tout au catalogue : son ancienne fiche renvoie vers le Beem On 500 Wc. Pour un premier achat, voir notre avis du Beem On 500 Wc (429 €, en précommande, expédition à partir de décembre 2026).' },
+  { question: 'Peut-on encore acheter le Beem On 460W comme premier kit ?', answer: 'Non. En octobre 2026, Beem ne le vendait déjà plus qu\'en extension (429 €, sans Beembox). Au 5 novembre 2026, il n\'est plus du tout au catalogue : son ancienne fiche renvoie vers le Beem On 500 Wc. Pour un premier achat, voir notre avis du Beem On 500 Wc (429 €, en précommande chez Beem avec expédition à partir de janvier 2027, ou livré en 3 jours ouvrés chez Leroy Merlin au même prix).' },
   { question: 'Le Beem On 460W reste-t-il un bon kit solaire ?', answer: 'Sur le plan technique, oui : panneau bifacial TOPCon de 460 Wc, 4,7/5 sur Trustpilot, garantie 25 ans. Mais il n\'est plus vendu : retiré comme station autonome, puis du catalogue Beem (vérifié le 5 novembre 2026). Son successeur est le Beem On 500 Wc.' },
   { question: 'Beem On 460W vs Sunology PLAY2 : lequel choisir ?', answer: 'Cette comparaison n\'est plus pertinente pour un premier achat : le 460W n\'est plus vendu. Pour comparer un premier kit, voir Beem On 500 Wc (429 €) contre Sunology PLAY (599 €).' },
   { question: 'Combien produit le Beem On 460W ?', answer: 'Entre 420 et 630 kWh/an selon la région et l\'orientation. En région lyonnaise, exposition sud, comptez ~469 kWh/an soit environ 80 € d\'économies la première année et environ 2 830 € sur 25 ans (inflation 3,3 %/an, dégradation des panneaux 0,5 %/an). Le produit n\'étant plus vendu, nous ne calculons plus de retour sur investissement.' },
@@ -38,6 +38,7 @@ export default function BeemOnAvisPage() {
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Beem On 460W avis : analyse compl&egrave;te et verdict (2026)</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Le Beem On 460W a été le concurrent direct du Sunology PLAY2. Beem l&apos;a d&apos;abord retir&eacute; de la vente comme station autonome, puis du catalogue&nbsp;: au 5 novembre 2026, son ancienne fiche renvoie vers le Beem On 500&nbsp;Wc. Ce qu&apos;il valait, et son successeur.</p>
+            <p className="text-sm text-charcoal-light mt-3">Voir aussi notre <Link href="/avis/beem" className="text-green hover:underline">avis sur la marque Beem Energy</Link> et ce qu&apos;elle vend encore aujourd&apos;hui.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>26 mars 2026 &middot; Mis &agrave; jour le 20 novembre 2026</span><span>&middot;</span><span>9 min de lecture</span></div>
           </div>
 
@@ -67,7 +68,7 @@ export default function BeemOnAvisPage() {
                 {[
                   { v: '460 Wc', l: 'Puissance' },
                   { v: 'Arrêté', l: 'Statut (05/11/2026)' },
-                  { v: '25 ans', l: 'Garantie' },
+                  { v: '25 ans*', l: 'Garantie annoncée' },
                   { v: '4,7/5', l: 'Trustpilot' },
                 ].map((s, i) => (
                   <div key={i} className="text-center p-4 bg-cream rounded-brand-lg">
@@ -76,6 +77,7 @@ export default function BeemOnAvisPage() {
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-stone">* 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur la marque Beem</Link>.</p>
             </section>
 
             <section>

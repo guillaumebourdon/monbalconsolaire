@@ -47,7 +47,7 @@ export const metadata: Metadata = withCanonicalOg({
 const faqData = [
   {
     question: 'Zendure, Sunology ou Beem : lequel est le moins cher ?',
-    answer: `Pour un kit complet sans batterie, le Beem On 500 Wc à 429 € (0,86 €/Wc) est le moins cher (prix vérifié le 5 novembre 2026), mais il est en précommande (expédition à partir de décembre 2026). Si on compare des systèmes avec stockage, le Zendure SolarFlow 800 Pro 2 (599 € seul pour une batterie de 1 920 Wh intégrée + onduleur 800 W, prix barré 979 €, relevé le 23 novembre 2026) est le moins cher au kWh stocké ; le SolarFlow 800 Plus (539 €) est épuisé chez Zendure (constaté le 23/11/2026). Le Sunology PLAY MAX (panneau 460 W + batterie 700 Wh) coûte ${priceLabel('sunology-play-max')} (1 079 € en promotion jusqu’au 4 décembre 2026), panneau inclus, mais avec 2,7 fois moins de stockage.`,
+    answer: `Pour un kit complet sans batterie, le Beem On 500 Wc à 429 € (0,86 €/Wc) est le moins cher (prix vérifié le 1er décembre 2026), mais il est en précommande chez Beem (expédition à partir de janvier 2027) ; Leroy Merlin le livre en 3 jours ouvrés au même prix. Si on compare des systèmes avec stockage, le Zendure SolarFlow 800 Pro 2 (599 € seul pour une batterie de 1 920 Wh intégrée + onduleur 800 W, prix barré 979 €, relevé le 23 novembre 2026) est le moins cher au kWh stocké ; le SolarFlow 800 Plus (539 €) est épuisé chez Zendure (constaté le 23/11/2026). Le Sunology PLAY MAX (panneau 460 W + batterie 700 Wh) coûte ${priceLabel('sunology-play-max')} (1 079 € en promotion jusqu’au 4 décembre 2026), panneau inclus, mais avec 2,7 fois moins de stockage.`,
   },
   {
     question: 'Lequel a le meilleur retour sur investissement ?',
@@ -74,7 +74,7 @@ const faqData = [
 const tableauComparatif = [
   ['Prix du système', '539 € (800 Plus, épuisé au 23/11/2026)', '599 €', '429 €'],
   ['Prix/Wc', '— (panneaux non inclus)', '1,16 €/Wc', '0,86 €/Wc'],
-  ['Disponibilité (05/11/2026)', 'Épuisé chez Zendure (constaté le 23/11/2026) ; 800 Pro 2 en stock à 599 €', 'En stock', 'Précommande, expédition à partir de décembre 2026'],
+  ['Disponibilité (05/11/2026)', 'Épuisé chez Zendure (constaté le 23/11/2026) ; 800 Pro 2 en stock à 599 €', 'En stock', 'Précommande chez Beem, expédition à partir de janvier 2027 (01/12/2026) ; 3 jours ouvrés chez Leroy Merlin'],
   ['Ce qui est inclus', 'Onduleur 800 W + batterie 1,92 kWh', 'Panneau 515 W + onduleur + châssis', 'Panneau 500 Wc + onduleur + support'],
   ['Panneaux inclus', 'Non (ou pack 2 × 500 W à 719 €, prix du 05/11/2026)', 'Oui (1 panneau 515 W)', 'Oui (1 panneau 500 Wc)'],
   ['Stockage batterie', '1,92 kWh (LiFePO4)', `Non (PLAY MAX 460 W avec VAULT 700 Wh à ${priceLabel('sunology-play-max')})`, 'Non (Beem Battery en option)'],
@@ -88,7 +88,7 @@ const tableauComparatif = [
   ['Extensible', 'Jusqu\'à 11,5 kWh (+ batteries)', 'Non', 'Non'],
   ['Backup coupure réseau', 'Non', 'Non', 'Non'],
   ['Protection', 'IP65', 'IP68 (panneau)', 'IP68 (panneau)'],
-  ['Garantie', '10 ans', '25 ans + 30 ans perf.', '25 ans'],
+  ['Garantie', '10 ans', '25 ans + 30 ans perf.', '25 ans annoncés*'],
   ['Cycles batterie', '6 000 (LFP)', '—', '—'],
   ['Poids', '21 kg (sans panneaux)', '24,1 kg (tout compris)', '~24 kg (tout compris)'],
   ['Paiement fractionné', 'Non', 'Non', '4x ou 10x sans frais'],
@@ -138,7 +138,7 @@ export default function ZendureVsSunologyVsBeemPage() {
             <div className="space-y-2 text-sm text-charcoal-light leading-relaxed">
               <p><strong>Zendure SolarFlow</strong> — Le meilleur rapport qualit&eacute;-prix SI vous voulez du stockage. Le 800 Plus (539 &euro;, 719 &euro; en pack avec 2 panneaux de 500 W au 5 novembre 2026) est &eacute;puis&eacute; chez Zendure (constat&eacute; le 23/11/2026). Son rempla&ccedil;ant en stock, le <Link href="/avis/zendure-solarflow-800-pro-2" className="text-green hover:underline font-semibold">SolarFlow 800 Pro 2</Link> (batterie 1&nbsp;920&nbsp;Wh int&eacute;gr&eacute;e, onduleur 800 W, et une sortie de secours 1000 W que le 800 Plus n&apos;avait pas), co&ucirc;te 599 &euro; seul ou 959 &euro; en pack avec 2 panneaux de 500 W (prix relev&eacute;s le 23 novembre 2026). Le plus rentable si vous &ecirc;tes absent en journ&eacute;e (ROI ~{fr(ZEN2.roiAbsent)} ans contre ~{fr(BEEM.roiAbsent)} ans pour le Beem On). Mais installation plus longue.</p>
               <p><strong>Sunology PLAY</strong> (ex-PLAY 2, 515 W, 599 &euro;) — Le plus simple. Branchez et oubliez en 1 minute. Id&eacute;al si vous ne voulez pas de batterie et voulez juste &eacute;conomiser sur votre facture.</p>
-              <p><strong>Beem On 500 Wc</strong> — Le meilleur rapport qualit&eacute;-prix sans batterie. 429 &euro; pour 500 Wc (0,86 &euro;/Wc), le plus bas des kits que nous suivons. ROI ~{fr(BEEM.roiStd)} ans (m&eacute;thodologie standard). En pr&eacute;commande&nbsp;: exp&eacute;dition &agrave; partir de d&eacute;cembre 2026. Paiement en 10x, option d&eacute;marches Enedis. Le choix pragmatique.</p>
+              <p><strong>Beem On 500 Wc</strong> — Le meilleur rapport qualit&eacute;-prix sans batterie. 429 &euro; pour 500 Wc (0,86 &euro;/Wc), le plus bas des kits que nous suivons. ROI ~{fr(BEEM.roiStd)} ans (m&eacute;thodologie standard). En pr&eacute;commande chez Beem&nbsp;: exp&eacute;dition &agrave; partir de janvier 2027 (Leroy Merlin le livre en 3 jours ouvr&eacute;s au m&ecirc;me prix). Paiement en 10x, option d&eacute;marches Enedis. Le choix pragmatique.</p>
             </div>
           </div>
 
@@ -199,6 +199,7 @@ export default function ZendureVsSunologyVsBeemPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur la marque Beem</Link>.</p>
             </section>
 
             <section>
@@ -314,7 +315,7 @@ export default function ZendureVsSunologyVsBeemPage() {
                     <li>&rarr; Vous voulez le meilleur prix sans batterie (429 &euro;, 0,86 &euro;/Wc)</li>
                     <li>&rarr; Vous voulez payer en 10x sans frais (~43 &euro;/mois)</li>
                     <li>&rarr; Les d&eacute;marches administratives vous stressent (option ZEN)</li>
-                    <li>&rarr; Vous cherchez le meilleur prix/Wc (0,86 &euro;/Wc) — ROI ~{fr(BEEM.roiStd)} ans, et pouvez attendre l&apos;exp&eacute;dition (pr&eacute;commande, d&eacute;cembre 2026)</li>
+                    <li>&rarr; Vous cherchez le meilleur prix/Wc (0,86 &euro;/Wc) — ROI ~{fr(BEEM.roiStd)} ans, et pouvez attendre l&apos;exp&eacute;dition (pr&eacute;commande chez Beem, janvier 2027) ou passer par Leroy Merlin</li>
                   </ul>
                   <div className="mt-4 pt-3 border-t border-green/10">
                     <p className="text-xs text-stone">Budget : 429 &euro; tout compris (le Beem Kit 300W &agrave; 199 &euro; est en rupture)</p>

@@ -128,10 +128,20 @@ Tunnel de conversion principal :
 ## Calendrier éditorial
 
 - Fichier courant : `MonBalconSolaire_Calendrier_Editorial_v5.md` (lu par la routine « Publication auto MonBalconSolaire », mar/jeu/ven 7h UTC)
-- **Rythme depuis le 03/11/2026 (validé par Guillaume le 30/10) : 3 contenus par semaine** — mardi = nouvel avis produit, jeudi = mise à jour (ou article de saison si indiqué), vendredi = nouveau comparatif (« X vs Y » / « meilleur … 2026 »)
-- Si aucune entrée datée pour le jour : prendre le premier élément non coché du pipeline correspondant au jour (avis le mardi, comparatif le vendredi), le publier, le cocher
-- Priorité Q4 2026 : avis et comparatifs (ce qui rapporte des clics Google) ; accessoires Amazon et blog seulement un jeudi sur deux au maximum
+- **Rythme depuis le 01/12/2026 (audit trafic `AUDIT-TRAFIC-2026-12-01.md`, validé par Guillaume) : 1 contenu par semaine AU MAXIMUM** (routine du mardi), et seulement dans les 3 formats qui ont marché : avis d'un produit dans les 30 jours de sa sortie, duel « X vs Y » non couvert, contenu de saison publié AVANT le pic. Sinon : mise à jour factuelle (prix/dispo) ou rien. Le calendrier daté n'est plus prolongé.
 - Liens affiliés Awin : `src/lib/affiliate.ts` (Zendure actif ; Beem, EcoFlow, Bluetti candidatés le 30/10)
+
+## Stratégie éditoriale depuis le 01/12/2026 (audit trafic)
+
+Constat : 535 clics Google en 7,5 mois ; cause n° 1 = autorité quasi nulle (5 domaines référents au 30/11) ; le volume de publication n'a rien rapporté (22 articles de l'été = 8 clics, 45 articles sur 85 à 0 clic). Le temps va d'abord aux **liens entrants** et à une **donnée que personne n'a** (relevés réels de production : Kerwatt, Solarcoop, ou kit acheté et mesuré).
+
+**Ne plus faire** : articles de blog généralistes, articles accessoires Amazon, contenus hors sujet (plan Awin batteries 12 V / camping-car / stations portables), travail sur départements et régions, corrections d'alertes Ahrefs, réécritures de titres sans changement réel de contenu, « MISE À JOUR SEO / ROTATION SEO » de routine, commits « maillage retour » séparés.
+
+**Pages « avis marque »** : `/avis/beem`, `/avis/sunology`, `/avis/zendure` répondent aux requêtes « [marque] avis ». Tout nouvel avis produit d'une de ces marques est lié depuis sa page marque (et inversement).
+
+**Fusions du 01/12/2026** : 16 articles faibles fusionnés dans une page cible, anciennes URL en 301 dans `next.config.js`. Ne jamais recréer un sujet redirigé : enrichir la page cible.
+
+**Points de contrôle** : 05/01/2027 (≥ 80 clics / 28 j hors Black Friday ; 18 prises de contact envoyées) ; 01/03/2027 (≥ 15 domaines référents, ≥ 300 clics / 28 j, « kit solaire balcon » sous la position 20). Si les liens sont là et le trafic < 300 clics/mois au 01/03 : décider entre investir dans de vrais tests ou réduire le temps passé.
 
 ## Publication d'article — Processus automatique
 

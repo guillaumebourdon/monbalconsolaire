@@ -44,7 +44,7 @@ const faqData = [
   },
   {
     question: 'Avec un petit budget, vaut-il mieux attendre le retour du Beem Kit 300W ?',
-    answer: 'Non, sauf si vous n\'êtes pas pressé. Entre le risque d\'attendre sans date de réassort connue et acheter aujourd\'hui, le Sunology GO (349 €, en stock) reste le choix le plus rationnel pour un petit budget disponible immédiatement. Si votre budget peut monter à 429 €, le Beem On 500 Wc (en précommande, livraison à partir de décembre 2026) produit presque deux fois plus pour un surcoût de 80 €.',
+    answer: 'Non, sauf si vous n\'êtes pas pressé. Entre le risque d\'attendre sans date de réassort connue et acheter aujourd\'hui, le Sunology GO (349 €, en stock) reste le choix le plus rationnel pour un petit budget disponible immédiatement. Si votre budget peut monter à 429 €, le Beem On 500 Wc (en précommande chez Beem, expédition à partir de janvier 2027 ; livré en 3 jours ouvrés chez Leroy Merlin au même prix) produit presque deux fois plus pour un surcoût de 80 €.',
   },
   {
     question: 'Quel est le ROI de ces 3 kits solaires pas chers ?',

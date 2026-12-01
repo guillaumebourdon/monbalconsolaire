@@ -74,17 +74,6 @@ const ARTICLES: Article[] = [
     buys: [BUY.tapoP110Amazon, BUY.shellyPlugAmazon],
   },
   {
-    slug: '/blog/accessoires-kit-solaire-balcon',
-    title: '8 accessoires indispensables pour votre kit solaire de balcon',
-    excerpt: 'Prise connectée, wattmètre, rallonge étanche, support réglable : les indispensables pour maximiser votre installation.',
-    badge: 'Guide essentiel',
-    tags: ['essentiels', 'amazon'],
-    publishedAt: '2026-04-04',
-    updatedAt: '2026-04-18',
-    readTime: '8 min',
-    priceRange: '15-80 €',
-  },
-  {
     slug: '/blog/mini-kits-solaires-amazon',
     title: 'Mini kits solaires Amazon < 300 € : lesquels valent le coup ?',
     excerpt: 'Analyse honnête des mini kits disponibles sur Amazon : pièges à éviter, sélection des 5 modèles qui tiennent leurs promesses.',
@@ -232,6 +221,36 @@ export default function AccessoiresPage() {
             <button onClick={() => setFilter('all')} className="text-green font-semibold text-sm mt-3 hover:underline">Voir tous les articles &rarr;</button>
           </div>
         )}
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-extrabold mb-2">Par o&ugrave; commencer&nbsp;?</h2>
+          <p className="text-sm text-charcoal-light leading-relaxed mb-6">
+            Un kit plug-and-play fonctionne sans accessoire. Trois achats &agrave; petit prix servent pourtant &agrave; presque tout le monde&nbsp;; le reste d&eacute;pend de votre situation.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 mb-4">
+            {[
+              { t: 'Mesurer', d: 'Une prise connectée avec mesure (Tapo P110 en version FR) ou un wattmètre à prise française type E, branché entre le kit et la prise murale : vous voyez ce que le panneau produit vraiment.', href: '/blog/prises-connectees-suivi-solaire', l: 'Comparatif des prises connectées' },
+              { t: 'Brancher dehors', d: 'Si la prise est à l’intérieur, une rallonge ou une prise extérieure IP44 au minimum, sur un circuit protégé par un différentiel 30 mA. Jamais de multiprise ni de rallonge d’intérieur.', href: '/blog/prise-exterieure-etanche-kit-solaire', l: 'Prise et rallonge étanches' },
+              { t: 'Fixer', d: 'Un support adapté à votre garde-corps ou au sol, lesté ou fixé contre le vent. Un panneau incliné produit plus qu’un panneau vertical, mais prend plus de place.', href: '/blog/support-fixation-panneau-solaire-balcon', l: 'Choisir son support' },
+            ].map((e) => (
+              <div key={e.t} className="card border-l-4 border-l-green">
+                <h3 className="font-bold text-sm mb-1">{e.t}</h3>
+                <p className="text-xs text-charcoal-light leading-relaxed mb-2">{e.d}</p>
+                <Link href={e.href} className="text-xs text-green font-semibold hover:underline">{e.l} &rarr;</Link>
+              </div>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="card border-l-4 border-l-amber">
+              <h3 className="font-bold text-sm mb-1">Selon les cas&nbsp;: un parafoudre</h3>
+              <p className="text-xs text-charcoal-light leading-relaxed">Utile dans les r&eacute;gions orageuses pour prot&eacute;ger le micro-onduleur. Un parafoudre de type 2 (norme NF EN 61643-11) se pose dans le tableau &eacute;lectrique, par un &eacute;lectricien.</p>
+            </div>
+            <div className="card border-l-4 border-l-amber">
+              <h3 className="font-bold text-sm mb-1">Rarement&nbsp;: un kit de nettoyage</h3>
+              <p className="text-xs text-charcoal-light leading-relaxed">La pluie suffit en g&eacute;n&eacute;ral. En zone poussi&eacute;reuse ou apr&egrave;s les pollens, de l&apos;eau claire et une microfibre&nbsp;; jamais de haute pression ni de produit abrasif.</p>
+            </div>
+          </div>
+        </section>
 
         <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center">
           <p className="font-semibold text-lg mb-2">Votre balcon est-il adapté au solaire ?</p>

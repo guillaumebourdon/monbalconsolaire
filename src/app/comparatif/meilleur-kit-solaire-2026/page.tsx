@@ -12,14 +12,14 @@ import { PRODUCTS, priceLabel, availabilityBadge, type ProductId } from '@/data/
 import { BlackFridayCallout } from '@/components/ui/BlackFriday';
 
 export const metadata: Metadata = withCanonicalOg({
-  title: 'Meilleur kit solaire plug and play 2026 : 5 kits comparés',
-  description: 'Sunology PLAY, Beem On 500 Wc (429 €, précommande), Sunethic F500, Sunology GO, Beem Kit 300W : prix, ROI et verdict vérifiés en novembre 2026.',
+  title: 'Meilleur kit solaire plug and play 2026 : lequel acheter ?',
+  description: 'Sunology PLAY pour la simplicité, Beem On 500 W pour le prix, Sunology GO pour un petit balcon. Prix, stocks et ROI vérifiés le 1er décembre 2026.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/comparatif/meilleur-kit-solaire-2026',
   },
 });
 
-// Prix, puissance et disponibilité : src/data/products.ts (vérifiés le 05/11/2026) ;
+// Prix, puissance et disponibilité : src/data/products.ts (vérifiés le 01/12/2026) ;
 // production et ROI : src/lib/pricing.ts (Lyon, sud, autoconsommation 85 %).
 const fr = (n: number) => n.toLocaleString('fr-FR');
 function kitRow(id: ProductId, opts: { name?: string; highlight?: boolean; image?: string } = {}) {
@@ -52,8 +52,8 @@ const kits = [
 const [PLAY, BEEM, SUNETHIC, GO, BEEM300] = kits;
 
 const faqData = [
-  { question: 'Quel est le meilleur kit solaire plug-and-play en 2026 ?', answer: `Parmi les kits disponibles immédiatement, le Sunology PLAY (ex-PLAY 2, ${PRODUCTS['sunology-play'].powerWc} W, ${PRODUCTS['sunology-play'].priceEur} €) est notre choix n°1 : installation en 1 minute, ROI d'environ ${PLAY.roi} (Lyon, sud). Le Beem On 500 Wc (${PRODUCTS['beem-on-500w'].priceEur} €, 0,86 €/Wc) a le meilleur rapport qualité-prix avec un ROI d'environ ${BEEM.roi}, mais il est en précommande (expédition à partir de décembre 2026). Le Beem Kit 300W est en rupture de stock (vérifié le 5 novembre 2026) : pour un petit budget ou un petit balcon, le Sunology GO (${PRODUCTS['sunology-go'].priceEur} €) est l'option disponible.` },
-  { question: 'Combien coute un kit solaire pour balcon ?', answer: `Parmi les kits disponibles que nous analysons, les prix vont de ${PRODUCTS['sunology-go'].priceEur} € (Sunology GO, ${PRODUCTS['sunology-go'].powerWc} W) à ${PRODUCTS['sunethic-f500'].priceEur} € (Sunethic F500), prix vérifiés le 5 novembre 2026. Le Beem On 500 Wc est à ${PRODUCTS['beem-on-500w'].priceEur} € (en précommande) et le Sunology PLAY (${PRODUCTS['sunology-play'].powerWc} W, ex-PLAY 2) à ${PRODUCTS['sunology-play'].priceEur} €. Le Beem Kit 300W (199 €) est en rupture.` },
+  { question: 'Quel est le meilleur kit solaire plug-and-play en 2026 ?', answer: `Parmi les kits disponibles immédiatement, le Sunology PLAY (ex-PLAY 2, ${PRODUCTS['sunology-play'].powerWc} W, ${PRODUCTS['sunology-play'].priceEur} €) est notre choix n°1 : installation en 1 minute, ROI d'environ ${PLAY.roi} (Lyon, sud). Le Beem On 500 Wc (${PRODUCTS['beem-on-500w'].priceEur} €, 0,86 €/Wc) a le meilleur rapport qualité-prix avec un ROI d'environ ${BEEM.roi}, mais il est en précommande chez Beem (${PRODUCTS['beem-on-500w'].availabilityNote}) ; Leroy Merlin le livre en 3 jours ouvrés (vérifié le 1er décembre 2026). Le Beem Kit 300W est en rupture de stock (vérifié le 1er décembre 2026) : pour un petit budget ou un petit balcon, le Sunology GO (${PRODUCTS['sunology-go'].priceEur} €) est l'option disponible.` },
+  { question: 'Combien coute un kit solaire pour balcon ?', answer: `Parmi les kits disponibles que nous analysons, les prix vont de ${PRODUCTS['sunology-go'].priceEur} € (Sunology GO, ${PRODUCTS['sunology-go'].powerWc} W) à ${PRODUCTS['sunethic-f500'].priceEur} € (Sunethic F500), prix vérifiés le 1er décembre 2026. Le Beem On 500 Wc est à ${PRODUCTS['beem-on-500w'].priceEur} € (en précommande) et le Sunology PLAY (${PRODUCTS['sunology-play'].powerWc} W, ex-PLAY 2) à ${PRODUCTS['sunology-play'].priceEur} €. Le Beem Kit 300W (199 €) est en rupture.` },
   { question: 'Un kit solaire de balcon est-il rentable ?', answer: `Oui, si vous consommez ce qu'il produit. Au tarif réglementé de ${KWH_PRICE_LABEL}, un kit de 450 W produit environ 360 à 530 kWh/an selon la région (du Nord aux Bouches-du-Rhône), soit 61 à 90 € d'économies la première année (85 % d'autoconsommation). Le retour sur investissement des kits de ce comparatif va d'environ ${BEEM.roi} à ${SUNETHIC.roi} à Lyon plein sud, pour une garantie de 25 ans.` },
   { question: 'Peut-on installer un panneau solaire sur un balcon en tant que locataire ?', answer: 'Oui. Les kits plug-and-play installés au sol ou en appui sur une rambarde (sans perçage) ne nécessitent ni autorisation de travaux ni accord du propriétaire, tant que l\'installation est amovible et ne modifie pas le bâtiment.' },
   { question: 'Quelle est la différence entre Sunology et Beem ?', answer: 'Sunology propose un panneau unique de 515 W (PLAY, ex-PLAY 2 de 450 W) avec châssis intégré (installation en 1 min). Beem propose un panneau unique (Beem On 500 Wc à 429 €, en précommande) ou un kit de petits panneaux (Beem Kit 300W, en rupture). Beem est nettement moins cher au Wc, Sunology a une finition plus premium et est disponible tout de suite.' },
@@ -78,7 +78,7 @@ const sunologySpecs = [
 export default function ComparatifPage() {
   return (
     <>
-      <SchemaArticle title="Meilleur kit solaire plug and play 2026 : comparatif complet" description="Comparatif indépendant des meilleurs kits solaires plug-and-play pour balcon en 2026." url="https://monbalconsolaire.fr/comparatif/meilleur-kit-solaire-2026" datePublished="2026-03-17" dateModified="2026-11-23" />
+      <SchemaArticle title="Meilleur kit solaire plug and play 2026 : comparatif complet" description="Comparatif indépendant des meilleurs kits solaires plug-and-play pour balcon en 2026." url="https://monbalconsolaire.fr/comparatif/meilleur-kit-solaire-2026" datePublished="2026-03-17" dateModified="2026-12-01" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: "Comparatifs", href: "/comparatif" }, { label: "Meilleur kit solaire 2026" }]} />
       <article className="section-padding">
@@ -87,10 +87,10 @@ export default function ComparatifPage() {
 
           <div className="mb-10">
             <div className="badge-green mb-4 inline-block">Comparatif 2026</div>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Meilleur kit solaire plug and play 2026 : comparatif complet</h1>
-            <p className="text-lg text-charcoal-light leading-relaxed">Sunology PLAY, Beem On, Sunethic F500 : quel kit choisir pour votre balcon ? Nous avons analyse les prix, les performances réelles et la rentabilité de chaque kit. Verdict indépendant.</p>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Meilleur kit solaire plug and play 2026&nbsp;: lequel acheter pour votre balcon</h1>
+            <p className="text-lg text-charcoal-light leading-relaxed">Il n&apos;y a pas un meilleur kit, mais un bon choix selon votre balcon et votre budget. Les cinq kits de marque que nous comparons produisent &agrave; peu pr&egrave;s la m&ecirc;me chose par watt&nbsp;; ce qui les distingue, c&apos;est le prix, la facilit&eacute; de pose et la disponibilit&eacute;. Prix et stocks relev&eacute;s sur les sites des fabricants le 1er d&eacute;cembre 2026, rentabilit&eacute; calcul&eacute;e avec la m&ecirc;me m&eacute;thode pour tous.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>Mis &agrave; jour le 23 novembre 2026</span>
+              <span>Mis &agrave; jour le 1er d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>12 min de lecture</span>
             </div>
@@ -103,16 +103,21 @@ export default function ComparatifPage() {
           </div>
           </div>
 
-          <div className="card-lg bg-amber-pale/30 border-amber/10 mb-10">
-            <h2 className="font-bold text-lg mb-3">En résumé</h2>
-            <p className="text-charcoal-light text-sm leading-relaxed mb-3">En 2026, le march&eacute; a boug&eacute;. Le <strong>Sunology PLAY</strong> (ex-PLAY&nbsp;2, {PRODUCTS['sunology-play'].powerWc}&nbsp;W, {priceLabel('sunology-play')}) reste notre choix n&deg;1&nbsp;: le plus simple &agrave; installer, disponible tout de suite, ROI de {PLAY.roi}. Le <strong>Beem On 500 Wc</strong> ({priceLabel('beem-on-500w')}, 0,86&euro;/Wc) a le meilleur rapport qualit&eacute;-prix (ROI de {BEEM.roi}), mais il est en pr&eacute;commande (exp&eacute;dition &agrave; partir de d&eacute;cembre 2026). Le <strong>Sunology GO</strong> ({priceLabel('sunology-go')}, {PRODUCTS['sunology-go'].powerWc}&nbsp;W) est l&apos;option disponible pour les tout petits balcons et les petits budgets, le <strong>Beem Kit 300W</strong> &eacute;tant en rupture de stock. Les kits disponibles se rentabilisent en {PLAY.roi.replace(' ans', '')} &agrave; {SUNETHIC.roi} (m&eacute;thodologie Lyon sud). Prix et disponibilit&eacute;s v&eacute;rifi&eacute;s le 5 novembre 2026.</p>
-            <Link href="/calculateur" className="text-green font-semibold text-sm hover:underline">&rarr; Calculez vos économies personnalisees avec notre simulateur gratuit</Link>
+          <div className="card-lg border-2 border-green/20 bg-green-pale/20 mb-10">
+            <h2 className="font-bold text-lg mb-3">Notre verdict en 3 lignes</h2>
+            <ul className="text-sm text-charcoal-light space-y-2 mb-3">
+              <li><strong>Pour la plupart des balcons&nbsp;: <Link href="/avis/sunology-play-2" className="text-green hover:underline">Sunology PLAY</Link></strong> ({priceLabel('sunology-play')}, {PRODUCTS['sunology-play'].powerWc}&nbsp;W, en stock). Pos&eacute; et branch&eacute; sans outil, Wi-Fi int&eacute;gr&eacute;, rentabilis&eacute; en {PLAY.roi}.</li>
+              <li><strong>Pour payer moins&nbsp;: <Link href="/avis/beem-on-500w" className="text-green hover:underline">Beem On 500&nbsp;W</Link></strong> ({priceLabel('beem-on-500w')}, rentabilis&eacute; en {BEEM.roi}). En pr&eacute;commande chez Beem ({PRODUCTS['beem-on-500w'].availabilityNote}), mais livr&eacute; en 3 jours ouvr&eacute;s par <Link href="/avis/beem-on-500w#leroy-merlin" className="text-green hover:underline">Leroy Merlin</Link> au m&ecirc;me prix.</li>
+              <li><strong>Petit balcon&nbsp;: <Link href="/avis/sunology-go" className="text-green hover:underline">Sunology GO</Link></strong> ({priceLabel('sunology-go')}, {PRODUCTS['sunology-go'].powerWc}&nbsp;W, pos&eacute; sur garde-corps). <strong>Panneau fran&ccedil;ais&nbsp;: <Link href="/avis/sunethic-f500" className="text-green hover:underline">Sunethic F500</Link></strong> ({priceLabel('sunethic-f500')}, {SUNETHIC.roi}).</li>
+            </ul>
+            <p className="text-xs text-stone mb-2">Prix et stocks v&eacute;rifi&eacute;s le 1er d&eacute;cembre 2026. ROI&nbsp;: Lyon, plein sud, 85&nbsp;% d&apos;autoconsommation.</p>
+            <Link href="/calculateur" className="text-green font-semibold text-sm hover:underline">&rarr; Calculez la rentabilit&eacute; pour votre d&eacute;partement et votre orientation</Link>
           </div>
 
           <div className="card mb-10">
             <h3 className="font-bold text-sm mb-3 text-stone">Sommaire</h3>
             <nav className="space-y-2 text-sm">
-              {['Pourquoi un kit solaire de balcon en 2026\u00a0?', 'Nos crit\u00e8res de s\u00e9lection', 'Tableau comparatif', 'Sunology PLAY (ex-PLAY 2) : notre choix n\u00b01', 'Beem On 500 Wc : meilleur rapport qualit\u00e9-prix', 'Beem Kit 300W : en rupture de stock', 'Sunethic F500 : le Made in France', 'Sunology GO : petit balcon et petit budget', 'Verdict : quel kit choisir\u00a0?', 'Questions fr\u00e9quentes'].map((item, i) => (
+              {['Pourquoi un kit solaire de balcon en 2026\u00a0?', 'Nos crit\u00e8res de s\u00e9lection', 'Tableau comparatif', 'Sunology PLAY (ex-PLAY 2) : notre choix n\u00b01', 'Beem On 500 Wc : meilleur rapport qualit\u00e9-prix', 'Beem Kit 300W : en rupture de stock', 'Sunethic F500 : le Made in France', 'Sunology GO : petit balcon et petit budget', 'Verdict : quel kit choisir\u00a0?', 'Questions fr\u00e9quentes', 'Les pi\u00e8ges \u00e0 \u00e9viter avant d\u2019acheter', 'Sur une terrasse'].map((item, i) => (
                 <a key={i} href={`#section-${i+1}`} className="block text-green hover:underline">{item}</a>
               ))}
             </nav>
@@ -176,7 +181,7 @@ export default function ComparatifPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-stone mt-3">* Production estim&eacute;e pour une installation en r&eacute;gion lyonnaise, orientation sud, inclinaison 30&deg;. Source&nbsp;: donn&eacute;es PVGIS. Le ROI est calcul&eacute; avec le tarif EDF de {KWH_PRICE_LABEL} (en vigueur depuis le {KWH_PRICE_SINCE}), inflation {KWH_INFLATION_LABEL}, d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL}, autoconsommation 85&nbsp;%, Performance Ratio 0,85, productible 1&nbsp;200&nbsp;kWh/kWc. Prix et disponibilit&eacute;s v&eacute;rifi&eacute;s le 5 novembre 2026 sur les sites des fabricants.</p>
+              <p className="text-xs text-stone mt-3">* Production estim&eacute;e pour une installation en r&eacute;gion lyonnaise, orientation sud, inclinaison 30&deg;. Source&nbsp;: donn&eacute;es PVGIS. Le ROI est calcul&eacute; avec le tarif EDF de {KWH_PRICE_LABEL} (en vigueur depuis le {KWH_PRICE_SINCE}), inflation {KWH_INFLATION_LABEL}, d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL}, autoconsommation 85&nbsp;%, Performance Ratio 0,85, productible 1&nbsp;200&nbsp;kWh/kWc. Prix et disponibilit&eacute;s v&eacute;rifi&eacute;s le 1er d&eacute;cembre 2026 sur les sites des fabricants.</p>
             </section>
 
             <section id="section-4">
@@ -233,14 +238,14 @@ export default function ComparatifPage() {
 
               <h4 className="font-bold mb-2 mt-6">Points forts</h4>
               <ul className="space-y-2 text-sm text-charcoal-light">
-                {['Meilleur ratio \u20ac/Wc des kits analys\u00e9s : 0,86\u20ac/Wc (vs 1,16\u20ac pour le Sunology PLAY 515 W)', `ROI le plus court des kits disponibles : ${BEEM.roi} (Lyon, sud)`, '500 Wc bifacial TOPCon, micro-onduleur 550W', 'Paiement en 10x sans frais (~43\u20ac/mois)', 'Option Beem ZEN : prise en charge des d\u00e9marches Enedis (49\u20ac)', 'Disponible chez Leroy Merlin et Boulanger'].map((s, i) => (
+                {['Meilleur ratio \u20ac/Wc des kits analys\u00e9s : 0,86\u20ac/Wc (vs 1,16\u20ac pour le Sunology PLAY 515 W)', `ROI le plus court des kits disponibles : ${BEEM.roi} (Lyon, sud)`, '500 Wc bifacial TOPCon, micro-onduleur 500 W', 'Paiement en 10x sans frais (~43\u20ac/mois)', 'Option Beem ZEN : prise en charge des d\u00e9marches Enedis (49\u20ac)', 'Vendu au m\u00eame prix par Leroy Merlin, livraison en 3 jours ouvr\u00e9s (v\u00e9rifi\u00e9 le 1er d\u00e9cembre 2026)'].map((s, i) => (
                   <li key={i} className="flex gap-2"><span className="text-green font-bold">+</span> {s}</li>
                 ))}
               </ul>
 
               <h4 className="font-bold mb-2 mt-6">Points faibles</h4>
               <ul className="space-y-2 text-sm text-charcoal-light">
-                {['Beembox obligatoire pour le suivi (bo\u00eetier suppl\u00e9mentaire vs WiFi natif Sunology)', 'Panneau imposant : 1,95 m de haut (le Sunology PLAY fait 1,80 m)', 'Beem Energy en proc\u00e9dure de sauvegarde \u2014 SAV \u00e0 surveiller'].map((s, i) => (
+                {['Smart Plug Wi-Fi \u00e0 brancher pour le suivi (bo\u00eetier suppl\u00e9mentaire vs WiFi int\u00e9gr\u00e9 au micro-onduleur chez Sunology)', 'Panneau imposant : 1,96 m de haut (le Sunology PLAY fait 1,80 m)', `En pr\u00e9commande sur le site Beem (${PRODUCTS['beem-on-500w'].availabilityNote})`, 'Beem Energy en proc\u00e9dure de sauvegarde \u2014 SAV \u00e0 surveiller'].map((s, i) => (
                   <li key={i} className="flex gap-2"><span className="text-red-500 font-bold">-</span> {s}</li>
                 ))}
               </ul>
@@ -258,7 +263,7 @@ export default function ComparatifPage() {
                   <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">199 &euro;</div><div className="text-xs text-stone">300 Wc</div></div>
                 </div>
               </div>
-              <p className="text-charcoal-light leading-relaxed mb-2"><strong>Actuellement en rupture de stock chez Beem</strong> (aucune variante disponible, v&eacute;rifi&eacute; le 5 novembre 2026, sans date de r&eacute;assort). Nous ne le recommandons pas &agrave; l&apos;achat tant qu&apos;il n&apos;est pas de retour en stock&nbsp;; les chiffres ci-dessous restent indicatifs — d&eacute;tails dans notre <Link href="/avis/beem-kit-300w" className="text-green hover:underline">avis complet</Link>.</p>
+              <p className="text-charcoal-light leading-relaxed mb-2"><strong>Actuellement en rupture de stock chez Beem</strong> (aucune variante disponible, v&eacute;rifi&eacute; le 1er d&eacute;cembre 2026, sans date de r&eacute;assort). Nous ne le recommandons pas &agrave; l&apos;achat tant qu&apos;il n&apos;est pas de retour en stock&nbsp;; les chiffres ci-dessous restent indicatifs — d&eacute;tails dans notre <Link href="/avis/beem-kit-300w" className="text-green hover:underline">avis complet</Link>.</p>
               <p className="text-charcoal-light leading-relaxed mb-4">Le Beem Kit 300W est l&apos;entrée de gamme ideale pour decouvrir le solaire de balcon sans se ruiner. A <span className="data-highlight">199 &euro;</span>, c&apos;est le meilleur ratio &euro;/Wc du marché (<span className="data-highlight">0,66 &euro;/Wc</span>). Meme avec une production plus modeste (~306 kWh/an en region lyonnaise), le retour sur investissement serait atteint en {BEEM300.roi}, le plus court de ce comparatif.</p>
 
               <h4 className="font-bold mb-2 mt-6">Pour qui ?</h4>
@@ -337,7 +342,7 @@ export default function ComparatifPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-charcoal-light leading-relaxed">Son prix au watt-cr&ecirc;te ({GO.ratio}/Wc) et son ROI de {GO.roi} restent moins bons que le PLAY ou le Beem Kit 300W d&egrave;s que l&apos;espace le permet &mdash; mais le Beem Kit 300W est en rupture de stock (5 novembre 2026), ce qui fait du Sunology GO une option disponible pour les tout petits balcons. R&eacute;servez-le aux balcons vraiment exigus. <Link href="/avis/sunology-go" className="text-green hover:underline">Lire l&apos;avis complet sur le Sunology GO &rarr;</Link></p>
+              <p className="text-charcoal-light leading-relaxed">Son prix au watt-cr&ecirc;te ({GO.ratio}/Wc) et son ROI de {GO.roi} restent moins bons que le PLAY ou le Beem Kit 300W d&egrave;s que l&apos;espace le permet &mdash; mais le Beem Kit 300W est en rupture de stock (1er d&eacute;cembre 2026), ce qui fait du Sunology GO une option disponible pour les tout petits balcons. R&eacute;servez-le aux balcons vraiment exigus. <Link href="/avis/sunology-go" className="text-green hover:underline">Lire l&apos;avis complet sur le Sunology GO &rarr;</Link></p>
             </section>
 
             <section id="section-9">
@@ -345,7 +350,7 @@ export default function ComparatifPage() {
               <div className="space-y-4 my-6">
                 <div className="card-lg border-green/20 bg-green-pale/20">
                   <h3 className="font-bold text-green mb-1">Le meilleur rapport qualit&eacute;-prix &rarr; Beem On 500 Wc (429&euro;)</h3>
-                  <p className="text-sm text-charcoal-light">0,86&nbsp;&euro;/Wc, ROI en {BEEM.roi}. Le kit le plus rentable de ce comparatif. Si le budget et la rentabilit&eacute; sont vos priorit&eacute;s, c&apos;est le choix &eacute;vident. Deux b&eacute;mols&nbsp;: il est en pr&eacute;commande (exp&eacute;dition &agrave; partir de d&eacute;cembre 2026) et la situation financi&egrave;re de Beem Energy.</p>
+                  <p className="text-sm text-charcoal-light">0,86&nbsp;&euro;/Wc, ROI en {BEEM.roi}. Le kit le plus rentable de ce comparatif. Si le budget et la rentabilit&eacute; sont vos priorit&eacute;s, c&apos;est le choix &eacute;vident. Deux b&eacute;mols&nbsp;: il est en pr&eacute;commande sur le site Beem ({PRODUCTS['beem-on-500w'].availabilityNote}&nbsp;; Leroy Merlin le livre en quelques jours) et la situation financi&egrave;re de Beem Energy.</p>
                 </div>
                 <div className="card-lg border-green/20 bg-green-pale/10">
                   <h3 className="font-bold text-green mb-1">Pour la facilit&eacute; d&apos;installation &rarr; Sunology PLAY 515&nbsp;W ({priceLabel('sunology-play')})</h3>
@@ -353,7 +358,7 @@ export default function ComparatifPage() {
                 </div>
                 <div className="card-lg border-amber/20 bg-amber-pale/20">
                   <h3 className="font-bold text-amber-dark mb-1">Pour les petits budgets &rarr; Sunology GO ({priceLabel('sunology-go')})</h3>
-                  <p className="text-sm text-charcoal-light">Le kit de marque disponible le moins cher que nous ayons analys&eacute; (ROI d&apos;environ {GO.roi}). Le Beem Kit 300W (199&nbsp;&euro;) serait plus rentable, mais il est en rupture de stock chez Beem (v&eacute;rifi&eacute; le 5 novembre 2026).</p>
+                  <p className="text-sm text-charcoal-light">Le kit de marque disponible le moins cher que nous ayons analys&eacute; (ROI d&apos;environ {GO.roi}). Le Beem Kit 300W (199&nbsp;&euro;) serait plus rentable, mais il est en rupture de stock chez Beem (v&eacute;rifi&eacute; le 1er d&eacute;cembre 2026).</p>
                 </div>
                 <div className="card-lg">
                   <h3 className="font-bold mb-1">Pour le Made in France &rarr; Sunethic F500 (690&euro;)</h3>
@@ -365,7 +370,7 @@ export default function ComparatifPage() {
                 </div>
                 <div className="card-lg">
                   <h3 className="font-bold mb-1">Si vous consommez surtout le soir &rarr; un syst&egrave;me avec batterie</h3>
-                  <p className="text-sm text-charcoal-light">Les kits de ce comparatif n&apos;ont pas de stockage (sauf le PLAY MAX). Dans notre <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="text-green hover:underline">comparatif des batteries de balcon</Link>, le meilleur prix au kWh revenait au {PRODUCTS['zendure-solarflow-800-plus'].name}, &eacute;puis&eacute; chez Zendure (constat&eacute; le 23/11/2026). En stock, le {PRODUCTS['zendure-solarflow-800-pro-2'].name} co&ucirc;te {priceLabel('zendure-solarflow-800-pro-2')} sans panneaux pour {PRODUCTS['zendure-solarflow-800-pro-2'].batteryKwh?.toLocaleString('fr-FR')}&nbsp;kWh.{' '}<AffLink item={BUY.solarflow800Pro2} position="verdict">Voir le 800 Pro 2 chez Zendure &rarr;</AffLink></p>
+                  <p className="text-sm text-charcoal-light">Les kits de ce comparatif n&apos;ont pas de stockage (sauf le PLAY MAX). Dans notre <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">comparatif des batteries de balcon</Link>, le meilleur prix au kWh revenait au {PRODUCTS['zendure-solarflow-800-plus'].name}, &eacute;puis&eacute; chez Zendure (constat&eacute; le 23/11/2026). En stock, le {PRODUCTS['zendure-solarflow-800-pro-2'].name} co&ucirc;te {priceLabel('zendure-solarflow-800-pro-2')} sans panneaux pour {PRODUCTS['zendure-solarflow-800-pro-2'].batteryKwh?.toLocaleString('fr-FR')}&nbsp;kWh.{' '}<AffLink item={BUY.solarflow800Pro2} position="verdict">Voir le 800 Pro 2 chez Zendure &rarr;</AffLink></p>
                 </div>
               </div>
               <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center mt-8">
@@ -386,6 +391,39 @@ export default function ComparatifPage() {
                 ))}
               </div>
             </section>
+
+            <section id="section-11">
+              <h2 className="text-2xl font-extrabold mb-4">Les pi&egrave;ges &agrave; &eacute;viter avant d&apos;acheter</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">Les d&eacute;ceptions racont&eacute;es dans les avis clients viennent rarement du kit lui-m&ecirc;me&nbsp;: elles viennent de l&apos;emplacement ou de l&apos;usage. Et les notes Trustpilot des marques renseignent surtout sur la commande et la livraison, pas sur la production&nbsp;: pour juger un kit, regardez plut&ocirc;t son prix au Wc et la production calcul&eacute;e pour votre ville.</p>
+              <div className="space-y-3">
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm">&#10007; Surestimer la production d&apos;un balcon nord ou est</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Un balcon nord produit 40 &agrave; 50&nbsp;% de moins qu&apos;un balcon sud. Faites le calcul avant d&apos;acheter&nbsp;: <Link href="/guide/orientation-panneau-solaire-balcon#nord" className="text-green hover:underline">orientation et balcon nord</Link>.</p>
+                </div>
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm">&#10007; Ignorer l&apos;ombre</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Un arbre, un mur ou le balcon du dessus suffisent &agrave; faire chuter la production. Voir <Link href="/guide/orientation-panneau-solaire-balcon#ombre" className="text-green hover:underline">panneau solaire et ombre</Link>.</p>
+                </div>
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm">&#10007; Acheter un kit sans marque</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Garantie floue, SAV introuvable, micro-onduleur sans certification v&eacute;rifiable. Voir notre <Link href="/blog/kit-solaire-plug-and-play-arnaque" className="text-green hover:underline">analyse des arnaques</Link>.</p>
+                </div>
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm">&#10007; N&eacute;gliger l&apos;autoconsommation</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Sans adapter ses habitudes, on peut ne consommer que 30 &agrave; 40&nbsp;% de sa production. Le reste ne rapporte rien (bloqu&eacute; en z&eacute;ro injection ou c&eacute;d&eacute; gratuitement au r&eacute;seau). Voir <Link href="/guide/optimiser-autoconsommation-solaire" className="text-green hover:underline">comment optimiser</Link>.</p>
+                </div>
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm">&#10007; Juger le kit sur sa production d&apos;hiver</h3>
+                  <p className="text-xs text-charcoal-light mt-1">En d&eacute;cembre et janvier, un kit produit plusieurs fois moins qu&apos;en juin&nbsp;: c&apos;est normal et d&eacute;j&agrave; compt&eacute; dans le ROI annuel. Si la production vous semble anormale, suivez notre <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">diagnostic en 7 points</Link>.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="section-12">
+              <h2 className="text-2xl font-extrabold mb-4">Sur une terrasse</h2>
+              <p className="text-charcoal-light leading-relaxed">Les kits ci-dessus fonctionnent aussi sur une terrasse, o&ugrave; l&apos;on peut poser au sol plein sud et incliner le panneau &agrave; 30-35&deg;. Avec plus de place, deux panneaux ou une batterie deviennent envisageables, &agrave; condition de consommer en journ&eacute;e ce qu&apos;ils produisent. Configurations &agrave; deux panneaux, kits avec batterie et conseils de lestage&nbsp;: voir notre <Link href="/comparatif/meilleur-kit-solaire-terrasse-2026" className="text-green hover:underline">comparatif des kits solaires pour terrasse</Link>.</p>
+            </section>
+
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles liés</h2>
               <div className="space-y-3">
@@ -397,7 +435,7 @@ export default function ComparatifPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Carte&nbsp;: o&ugrave; un kit solaire de balcon est-il le plus rentable&nbsp;?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Classement des 96 d&eacute;partements, du sud-est au nord, avec le kit 500&nbsp;Wc de r&eacute;f&eacute;rence</p>
                 </Link>
-                <Link href="/comparatif/kit-solaire-balcon-vs-toiture" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#balcon-ou-toiture" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Balcon vs toiture&nbsp;: quelle rentabilit&eacute; en 2026&nbsp;?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Vous &ecirc;tes propri&eacute;taire d&apos;une maison&nbsp;? Comparez les ROI des deux solutions avant de choisir.</p>
                 </Link>
@@ -426,7 +464,7 @@ export default function ComparatifPage() {
 
             <NewsletterBanner />
             <div className="mt-10 pt-8 border-t border-border-light">
-              <p className="text-xs text-stone leading-relaxed"><strong>Transparence :</strong> ce comparatif est indépendant. MonBalconSolaire ne vend aucun produit. Certains liens sont des liens d&apos;affiliation : si vous achetez via ces liens, nous recevons une commission sans surcout pour vous. Notre classément est base sur des critères objectifs et n&apos;est pas influence par ces partenariats. Donn&eacute;es v&eacute;rifi&eacute;es en octobre 2026.</p>
+              <p className="text-xs text-stone leading-relaxed"><strong>Transparence :</strong> ce comparatif est indépendant. MonBalconSolaire ne vend aucun produit. Certains liens sont des liens d&apos;affiliation : si vous achetez via ces liens, nous recevons une commission sans surcout pour vous. Notre classement est bas&eacute; sur des crit&egrave;res objectifs et n&apos;est pas influenc&eacute; par ces partenariats. Prix et disponibilit&eacute;s v&eacute;rifi&eacute;s le 1er d&eacute;cembre 2026.</p>
             </div>
           </div>
         </div>

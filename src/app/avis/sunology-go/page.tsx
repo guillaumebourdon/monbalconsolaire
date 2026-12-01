@@ -67,7 +67,7 @@ const points_forts = [
   },
   {
     titre: 'Garantie 25 ans et SAV français',
-    detail: 'Alignée sur le reste de la gamme Sunology (Lille). Garantie panneau 25 ans, délai de réponse SAV annoncé de 24-48h.',
+    detail: 'Alignée sur le reste de la gamme Sunology (Nantes). Garantie panneau 25 ans, délai de réponse SAV annoncé de 24-48h.',
   },
   {
     titre: 'Comble le vide laissé par le CITY',
@@ -160,7 +160,7 @@ export default function SunologyGoPage() {
               Sunology GO avis : le kit compact à 349 &euro;, au sol ou sur garde-corps (2026)
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Le GO est le kit le plus petit et le moins cher du catalogue Sunology&nbsp;: 270&nbsp;W, 349&nbsp;&euro;, et surtout une pose possible au sol <strong>ou</strong> sur un garde-corps, sans perçage. Fiche technique, rentabilit&eacute; r&eacute;elle et comparatif avec le PLAY et le Beem Kit 300W.
+              Le GO est le kit le plus petit et le moins cher du catalogue Sunology&nbsp;: 270&nbsp;W, 349&nbsp;&euro;, et surtout une pose possible au sol <strong>ou</strong> sur un garde-corps, sans perçage. Fiche technique, rentabilit&eacute; r&eacute;elle et comparatif avec le PLAY et le Beem Kit 300W. Pour le reste de la gamme et le SAV, voir notre <Link href="/avis/sunology" className="text-green hover:underline">avis sur la marque Sunology</Link>.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
               <span>9 octobre 2026 &middot; Mis &agrave; jour le 20 novembre 2026</span>

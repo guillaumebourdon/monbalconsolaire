@@ -69,7 +69,7 @@ const setups = [
     production: '510-525 kWh/an (Lyon, sud)',
     ideal: 'Petite terrasse, premier achat, budget limité',
     kits: [
-      { name: 'Beem On 500 Wc', power: '500 Wc', price: '429 €', roi: '4,7 ans', avantage: 'Meilleur prix (0,86 €/Wc) ; en précommande, expédition à partir de décembre 2026', slug: '/avis/beem-on-500w' },
+      { name: 'Beem On 500 Wc', power: '500 Wc', price: '429 €', roi: '4,7 ans', avantage: 'Meilleur prix (0,86 €/Wc) ; précommande chez Beem (expédition à partir de janvier 2027), 3 jours ouvrés chez Leroy Merlin', slug: '/avis/beem-on-500w' },
       { name: 'Solarcoop Kit Essentiel 1 panneau', power: '500 Wc', price: priceLabel('solarcoop-essentiel-1'), roi: roiLabel('solarcoop-essentiel-1'), avantage: 'Panneau JA Solar JAM60D41-500/LB bifacial biverre, support réglable 20-36° (inclinaison à adapter selon la saison) à fixer au sol, ou à lester d\'au moins 80 kg ; micro-onduleur Hoymiles HiFlow 800 ; coopérative citoyenne, livraison 50 € par commande', slug: SOLARCOOP.essentiel1, external: true },
       { name: 'Sunology PLAY (ex-PLAY 2)', power: '515 W', price: '599 €', roi: '6,2 ans', avantage: 'Installation 1 min, WiFi natif, en stock', slug: '/avis/sunology-play-2' },
       { name: 'Sunethic F500', power: '500 Wc', price: '690 €', roi: '7,3 ans', avantage: 'Made in France, bifacial', slug: '/avis/sunethic-f500' },
@@ -82,7 +82,7 @@ const setups = [
     production: '1 020-1 050 kWh/an (Lyon, sud)',
     ideal: 'Foyer qui consomme beaucoup en journée (talon de consommation élevé) : sinon, un seul panneau est souvent plus rentable',
     kits: [
-      { name: 'Zendure SolarFlow 800 Pro 2 + 2\u00d7500 W', power: '1 000 Wc + batterie 1,92 kWh', price: '959 €', roi: '4,7 ans', avantage: 'Batterie intégrée (autoconsommation 95 %) ; prix constaté le 23/11/2026 ; remplace le pack 800 Plus, épuisé chez Zendure', slug: '/comparatif/meilleure-batterie-solaire-balcon-2026' },
+      { name: 'Zendure SolarFlow 800 Pro 2 + 2\u00d7500 W', power: '1 000 Wc + batterie 1,92 kWh', price: '959 €', roi: '4,7 ans', avantage: 'Batterie intégrée (autoconsommation 95 %) ; prix constaté le 23/11/2026 ; remplace le pack 800 Plus, épuisé chez Zendure', slug: '/comparatif/kit-solaire-batterie-2026' },
       { name: 'Solarcoop Kit Essentiel 2 panneaux', power: '1 000 Wc (micro-onduleur 800 VA)', price: priceLabel('solarcoop-essentiel-2'), roi: roiLabel('solarcoop-essentiel-2'), avantage: 'Version 2 panneaux du kit Essentiel : 2 panneaux JA Solar JAM60D41-500/LB bifaciaux, branchés en série sur un micro-onduleur Hoymiles HiFlow 800, supports réglables 20-36° à fixer au sol ou à lester (au moins 80 kg par panneau) ; livraison 50 € par commande', slug: SOLARCOOP.essentiel2, external: true },
       { name: '2\u00d7 Beem On 500 Wc', power: '1 000 Wc', price: '858 €', roi: '4,7 ans', avantage: 'Meilleur ratio \u20ac/Wc (0,86 \u20ac/Wc) ; en précommande', slug: '/avis/beem-on-500w' },
       { name: '2\u00d7 Sunology PLAY (ex-PLAY 2)', power: '1 030 W', price: '1 198 €', roi: '6,2 ans', avantage: 'Simplicité absolue, 2 prises, zéro config', slug: '/avis/sunology-play-2' },
@@ -232,11 +232,11 @@ export default function MeilleurKitTerrasse2026Page() {
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Câblage</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">La plupart des kits incluent 5-10 m de câble. Si votre prise est plus loin, utilisez une rallonge ext&eacute;rieure IP44 (étanche). Ne faites pas passer le câble sous une porte ou fen&ecirc;tre qui l&apos;&eacute;craserait. <Link href="/blog/accessoires-kit-solaire-balcon" className="text-green hover:underline font-semibold">Voir les accessoires</Link>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">La plupart des kits incluent 5-10 m de câble. Si votre prise est plus loin, utilisez une rallonge ext&eacute;rieure IP44 (étanche). Ne faites pas passer le câble sous une porte ou fen&ecirc;tre qui l&apos;&eacute;craserait. <Link href="/accessoires" className="text-green hover:underline font-semibold">Voir les accessoires</Link>.</p>
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Nettoyage</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">Au sol, les panneaux se salissent plus vite (poussi&egrave;re, feuilles, pollen). Pr&eacute;voyez un nettoyage tous les 2-3 mois à l&apos;eau claire. <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline font-semibold">Diagnostic si production basse</Link>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Au sol, les panneaux se salissent plus vite (poussi&egrave;re, feuilles, pollen). Pr&eacute;voyez un nettoyage tous les 2-3 mois à l&apos;eau claire. <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline font-semibold">Diagnostic si production basse</Link>.</p>
                 </div>
               </div>
             </section>
@@ -266,7 +266,7 @@ export default function MeilleurKitTerrasse2026Page() {
                   {' '}<AffiliateCTA productName="Zendure SolarFlow 800 Pro 2 + 2 × 500 W" merchantName="Zendure" affiliateUrl={zendureUrl('https://zendure.fr/products/zendure-solarflow-800-pro2')} label="Voir le prix du pack chez Zendure" variant="inline" position="verdict" />
                 </p>
                 <p className="text-charcoal-light leading-relaxed mb-4">
-                  Si le budget est serr&eacute;, le <Link href="/avis/beem-on-500w" className="text-green hover:underline font-semibold">Beem On 500 Wc &agrave; 429 &euro;</Link> offre le meilleur rapport qualit&eacute;-prix (0,86 &euro;/Wc, ROI ~4,7 ans), mais il est en pr&eacute;commande (exp&eacute;dition &agrave; partir de d&eacute;cembre 2026). Si la simplicit&eacute; prime, <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">2 Sunology PLAY</Link> se posent et se branchent en 2 minutes.
+                  Si le budget est serr&eacute;, le <Link href="/avis/beem-on-500w" className="text-green hover:underline font-semibold">Beem On 500 Wc &agrave; 429 &euro;</Link> offre le meilleur rapport qualit&eacute;-prix (0,86 &euro;/Wc, ROI ~4,7 ans), mais il est en pr&eacute;commande chez Beem (exp&eacute;dition &agrave; partir de janvier 2027)&nbsp;; Leroy Merlin le livre en 3 jours ouvr&eacute;s au m&ecirc;me prix. Si la simplicit&eacute; prime, <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">2 Sunology PLAY</Link> se posent et se branchent en 2 minutes.
                 </p>
                 <p className="text-charcoal-light leading-relaxed">
                   Pour stocker davantage, deux packs batterie de 2,5&nbsp;kWh avec 2 panneaux de 450&nbsp;W se distinguent au 20 novembre 2026&nbsp;: le <Link href="/avis/jackery-solarvault-3-pro" className="text-green hover:underline font-semibold">Jackery SolarVault 3 Pro (839&nbsp;&euro; en pack)</Link>, batterie LFP extensible (ROI ~4,6 ans) ; et le <Link href="/avis/bluetti-balco-260" className="text-green hover:underline font-semibold">Bluetti Balco 260 (1&nbsp;019&nbsp;&euro; en pack)</Link>, bo&icirc;tier tout-en-un IP65 (ROI ~5,5 ans). Les deux prix sont promotionnels&nbsp;: v&eacute;rifiez-les avant d&apos;acheter. L&apos;EcoFlow PowerStream, longtemps cit&eacute; ici, n&apos;est plus vendu par EcoFlow France (successeur&nbsp;: <Link href="/avis/ecoflow-stream-ultra" className="text-green hover:underline font-semibold">EcoFlow STREAM Ultra</Link>, 659&nbsp;&euro; seul).
@@ -299,7 +299,7 @@ export default function MeilleurKitTerrasse2026Page() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Comment installer un kit solaire : pas à pas</h3>
                   <p className="text-xs text-charcoal-light mt-1">Guide d&apos;installation d&eacute;taill&eacute;, applicable aussi sur terrasse</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu : que faire ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Diagnostic en 7 points si votre production est d&eacute;cevante</p>
                 </Link>

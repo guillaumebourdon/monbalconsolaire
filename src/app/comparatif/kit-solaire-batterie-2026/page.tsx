@@ -4,24 +4,109 @@ import { SchemaArticle, SchemaFAQ, SchemaBreadcrumb } from '@/components/SchemaM
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { NewsletterBanner } from '@/components/ui/NewsletterBanner';
 import { ProductThumb } from '@/components/ui/ProductThumb';
-import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
-import { zendureUrl, ecoflowUrl, BUY } from '@/lib/affiliate';
+import { BUY, type BuyLink } from '@/lib/affiliate';
 import { AffLink } from '@/components/ui/AffLink';
 import { OuAcheter } from '@/components/ui/OuAcheter';
 import { withCanonicalOg } from '@/lib/metadata';
-import { KWH_PRICE_LABEL, KWH_INFLATION_LABEL, PANEL_DEGRADATION_LABEL, calculateFirstYearSavings, calculateROIYears, calculateTotalSavings25Years } from '@/lib/pricing';
-import { PRODUCTS, priceLabel } from '@/data/products';
-import { BlackFridayCallout } from '@/components/ui/BlackFriday';
+import {
+  KWH_PRICE_LABEL,
+  KWH_PRICE_SINCE,
+  KWH_INFLATION_LABEL,
+  PANEL_DEGRADATION_LABEL,
+  calculateProductionKwh,
+  calculateFirstYearSavings,
+  calculateROIYears,
+  calculateTotalSavings25Years,
+  ANALYSIS_DURATION_YEARS,
+} from '@/lib/pricing';
+import { PRODUCTS, priceLabel, type ProductId } from '@/data/products';
 
-// Scénario « avec / sans batterie » : prix lus dans products.ts, calcul via pricing.ts.
-const PLAY = PRODUCTS['sunology-play'];
-const MAX = PRODUCTS['sunology-play-max'];
+// ─── Données produits (src/data/products.ts) ─────────────────────────────
+const fr = (n: number) => n.toLocaleString('fr-FR');
+const P = PRODUCTS;
+const PLAY = P['sunology-play'];
+const MAX = P['sunology-play-max'];
 const MAX_OUTPUT_W = 450; // sortie plafonnée du PLAY MAX
 const MAX_PRICE = priceLabel('sunology-play-max');
 const PLAY_PRICE = priceLabel('sunology-play');
-const MAX_PROMO = '1 079 € en promotion jusqu’au 4 décembre 2026';
+const MAX_PROMO = MAX.priceNote ?? '';
 const EXTRA = MAX.priceEur - PLAY.priceEur;
-const fr = (n: number) => n.toLocaleString('fr-FR');
+
+// Talon de consommation retenu pour l'autonomie (frigo + box + veilles).
+const TALON_W = 140;
+const autonomyH = (kwh: number) => Math.floor((kwh * 1000) / TALON_W);
+const perKwh = (price: number, kwh: number) => Math.round(price / kwh);
+
+const kwhOf = (id: ProductId) => P[id].batteryKwh ?? 0;
+const SF_PRO2 = P['zendure-solarflow-800-pro-2'];
+const SF_PLUS = P['zendure-solarflow-800-plus'];
+const BALCO = P['bluetti-balco-260'];
+const JACKERY = P['jackery-solarvault-3-pro'];
+const STREAM = P['ecoflow-stream-ultra'];
+const BS2500 = P['allpowers-bs2500-pro'];
+const VAULT = P['sunology-vault'];
+const MIX = P['zendure-solarflow-mix'];
+const BEEM_BAT = P['beem-battery'];
+const HOYMILES = P['hoymiles-hms-800w-2t'];
+const MIX_KWH = 8; // SolarFlow 3000 Mix AC+, batterie de base
+// Sunology STOREY : absente du catalogue (prix relevé en juin 2026, non revérifié).
+const STOREY = { price: 1390, kwh: 2.2 };
+
+type Row = {
+  name: string;
+  href?: string;
+  img?: string;
+  kwh: number;
+  price: string;
+  ratio: string;
+  warranty: string;
+  panels: string;
+  buy?: BuyLink;
+  highlight?: boolean;
+};
+
+const ROWS: Row[] = [
+  { name: SF_PRO2.name, href: SF_PRO2.reviewSlug, kwh: kwhOf('zendure-solarflow-800-pro-2'), price: priceLabel('zendure-solarflow-800-pro-2'), ratio: `${perKwh(SF_PRO2.priceEur, kwhOf('zendure-solarflow-800-pro-2'))} €`, warranty: 'Non vérifiée', panels: 'Non inclus (pack 2 × 515 W : 959 €)', buy: BUY.solarflow800Pro2, highlight: true },
+  { name: JACKERY.name, href: JACKERY.reviewSlug, img: JACKERY.image, kwh: kwhOf('jackery-solarvault-3-pro'), price: priceLabel('jackery-solarvault-3-pro'), ratio: `${perKwh(JACKERY.priceEur, kwhOf('jackery-solarvault-3-pro'))} €`, warranty: '10 ans', panels: 'Non inclus (pack 2 × 450 W : 839 €)' },
+  { name: BALCO.name, href: BALCO.reviewSlug, img: BALCO.image, kwh: kwhOf('bluetti-balco-260'), price: priceLabel('bluetti-balco-260'), ratio: `${perKwh(BALCO.priceEur, kwhOf('bluetti-balco-260'))} €`, warranty: '10 ans', panels: 'Non inclus (pack 2 × 450 W : 1 019 €)', buy: BUY.balco260 },
+  { name: STREAM.name, href: STREAM.reviewSlug, img: STREAM.image, kwh: kwhOf('ecoflow-stream-ultra'), price: priceLabel('ecoflow-stream-ultra'), ratio: `${perKwh(STREAM.priceEur, kwhOf('ecoflow-stream-ultra'))} €`, warranty: '10 ans annoncés (à reconfirmer)', panels: 'Non inclus', buy: BUY.streamUltra },
+  { name: BS2500.name, href: BS2500.reviewSlug, img: BS2500.image, kwh: kwhOf('allpowers-bs2500-pro'), price: priceLabel('allpowers-bs2500-pro'), ratio: `${perKwh(BS2500.priceEur, kwhOf('allpowers-bs2500-pro'))} €`, warranty: '5 ans', panels: 'Non inclus' },
+  { name: `${VAULT.name} (Li-ion)`, href: VAULT.reviewSlug, kwh: kwhOf('sunology-vault'), price: priceLabel('sunology-vault'), ratio: `${perKwh(VAULT.priceEur, kwhOf('sunology-vault'))} €`, warranty: '10 ans', panels: 'Intégrée au PLAY MAX' },
+  { name: 'Sunology STOREY', kwh: STOREY.kwh, price: `${fr(STOREY.price)} € (juin 2026)`, ratio: `${perKwh(STOREY.price, STOREY.kwh)} €`, warranty: 'Non vérifiée', panels: 'Non inclus' },
+  { name: 'Zendure SolarFlow 3000 Mix AC+', href: MIX.reviewSlug, kwh: MIX_KWH, price: `dès ${priceLabel('zendure-solarflow-mix')}`, ratio: `${perKwh(MIX.priceEur, MIX_KWH)} €`, warranty: '10 ans', panels: 'Non inclus (couplage à un onduleur)' },
+  { name: BEEM_BAT.name, href: BEEM_BAT.reviewSlug, kwh: kwhOf('beem-battery'), price: `dès ${priceLabel('beem-battery')}`, ratio: `${perKwh(BEEM_BAT.priceEur, kwhOf('beem-battery'))} €`, warranty: 'Voir notre avis', panels: 'Sur devis, pose par un électricien' },
+  { name: `${SF_PLUS.name} (épuisé)`, href: SF_PLUS.reviewSlug, img: SF_PLUS.image, kwh: kwhOf('zendure-solarflow-800-plus'), price: `${priceLabel('zendure-solarflow-800-plus')} (05/11/2026)`, ratio: `${perKwh(SF_PLUS.priceEur, kwhOf('zendure-solarflow-800-plus'))} €`, warranty: 'Non vérifiée', panels: 'Plus en vente chez Zendure' },
+];
+
+// ─── Calculs (src/lib/pricing.ts) ─────────────────────────────────────────
+// 1. Kit de 450 W à Lyon plein sud, selon le profil de présence.
+const KIT_W = 450;
+const sc = (autoconso: number, price = 0) => ({ kitPriceEur: price, kitPowerWc: KIT_W, autoconsoOverride: autoconso });
+const PROD = calculateProductionKwh(sc(0.85));
+const eur = (ac: number) => Math.round(calculateFirstYearSavings(sc(ac)));
+// Surcoût réel d'une batterie de balcon par rapport à un simple micro-onduleur :
+// boîtier batterie + onduleur (SolarFlow 800 Pro 2, Balco 260) moins un Hoymiles HMS-800W-2T.
+const SURCOUT_MIN = SF_PRO2.priceEur - HOYMILES.priceEur;
+const SURCOUT_MAX = BALCO.priceEur - HOYMILES.priceEur;
+const PROFILES = [
+  { label: 'Présent en journée (télétravail, retraite)', sans: 0.85, avec: 0.95 },
+  { label: 'Présence variable (bureau 2 à 3 jours)', sans: 0.65, avec: 0.85 },
+  { label: 'Absent en journée (bureau, études)', sans: 0.4, avec: 0.75 },
+].map((p) => {
+  const delta = p.avec - p.sans;
+  return {
+    ...p,
+    eurSans: eur(p.sans),
+    eurAvec: eur(p.avec),
+    gain: eur(p.avec) - eur(p.sans),
+    roiMin: calculateROIYears(sc(delta, SURCOUT_MIN)),
+    roiMax: calculateROIYears(sc(delta, SURCOUT_MAX)),
+  };
+});
+const [PRESENT, MID, ABSENT] = PROFILES;
+const roiLabel = (y: number) => (y >= ANALYSIS_DURATION_YEARS ? `plus de ${ANALYSIS_DURATION_YEARS}` : fr(y));
+
+// 2. Exemple concret : Sunology PLAY (sans batterie) vs PLAY MAX (avec VAULT).
 const scen = (price: number, power: number, autoconso: number) => {
   const input = { kitPriceEur: price, kitPowerWc: power, autoconsoOverride: autoconso };
   return { savings: Math.round(calculateFirstYearSavings(input)), roi: calculateROIYears(input), total25: calculateTotalSavings25Years(input) };
@@ -31,25 +116,55 @@ const absentAvec = scen(MAX.priceEur, MAX_OUTPUT_W, 0.7);
 const presentSans = scen(PLAY.priceEur, PLAY.powerWc, 0.85);
 const presentAvec = scen(MAX.priceEur, MAX_OUTPUT_W, 0.95);
 
+const CHEAPEST_IN_STOCK = [
+  { name: JACKERY.name, ratio: perKwh(JACKERY.priceEur, kwhOf('jackery-solarvault-3-pro')) },
+  { name: BALCO.name, ratio: perKwh(BALCO.priceEur, kwhOf('bluetti-balco-260')) },
+  { name: SF_PRO2.name, ratio: perKwh(SF_PRO2.priceEur, kwhOf('zendure-solarflow-800-pro-2')) },
+];
+
 export const metadata: Metadata = withCanonicalOg({
-  title: 'Kit solaire avec batterie 2026 : comparatif stockage',
-  description: 'Kits solaires plug-and-play avec batterie en 2026 : Sunology PLAY MAX, Zendure, Jackery, Bluetti, EcoFlow STREAM. Prix, capacité, rentabilité.',
+  title: 'Kit solaire avec batterie 2026 : comparatif et capacité',
+  description: 'Batterie pour kit solaire de balcon : quelle capacité, quel prix au kWh, quelle rentabilité selon votre profil. Zendure, Bluetti, Jackery, EcoFlow.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/comparatif/kit-solaire-batterie-2026',
   },
 });
 
 const faqData = [
-  { question: 'Faut-il une batterie avec un kit solaire de balcon ?', answer: `Non, ce n'est pas indispensable. Sans batterie, vous consommez l'électricité en temps réel (talon de consommation : frigo, box, veilles). Une batterie permet de stocker pour le soir mais coûte quelques centaines à 1 400 € supplémentaires (${fr(EXTRA)} € entre le PLAY et le PLAY MAX), ce qui allonge le ROI si vous êtes présent en journée.` },
-  { question: 'Quelle est la batterie la moins chère pour un kit solaire ?', answer: `Au kWh stocké, ce sont les batteries de balcon vendues sans panneaux : le Zendure SolarFlow 800 Plus (1,92 kWh, 281 €/kWh au 5 novembre 2026) était la moins chère de notre comparatif, mais il est épuisé chez Zendure (constaté le 23/11/2026). Le Jackery SolarVault 3 Pro et le Bluetti Balco 260 suivent à 285 €/kWh, puis le SolarFlow 800 Pro 2 en stock à 312 €/kWh (599 €, voir le tableau). En kit tout compris, le Sunology PLAY MAX (station 460 W + VAULT 700 Wh) coûte ${MAX_PRICE} (${MAX_PROMO}), soit ${fr(EXTRA)} € de plus que le PLAY sans batterie ; la VAULT seule coûtait 499 € (prix relevé en juin 2026).` },
-  { question: 'Combien d\'heures d\'autonomie offre une batterie solaire ?', answer: 'La VAULT de Sunology (700 Wh) offre environ 5 heures d\'autonomie pour le talon de consommation (frigo + box + veilles). La STOREY (2,2 kWh) peut couvrir une soirée complète.' },
-  { question: 'Une batterie solaire est-elle rentable ?', answer: 'C\'est moins évident qu\'un kit seul. L\'investissement supplémentaire (quelques centaines à 1 400 €) ne se rentabilise que si vous augmentez significativement votre taux d\'autoconsommation. En pratique, le gain supplémentaire est de 30-60€/an, soit un ROI de 8 à 20+ ans sur la batterie seule.' },
+  {
+    question: 'Faut-il une batterie avec un kit solaire de balcon ?',
+    answer: `Non, pas dans la plupart des cas. Sans batterie, le kit alimente en temps réel le talon de consommation (frigo, box, veilles). Si vous êtes présent en journée, une batterie n'ajoute qu'environ ${PRESENT.gain} € d'économies par an pour un kit de 450 W à Lyon, et son surcoût (${SURCOUT_MIN} à ${SURCOUT_MAX} € par rapport à un simple micro-onduleur) met ${roiLabel(PRESENT.roiMin)} ans à se rembourser. Elle devient intéressante si vous êtes absent toute la journée.`,
+  },
+  {
+    question: 'Quelle capacité de batterie choisir pour un balcon ?',
+    answer: `Pour 1 ou 2 panneaux, 2 à 2,5 kWh est la bonne plage : de quoi couvrir une soirée et une partie de la nuit sur un talon de ${TALON_W} W (environ ${autonomyH(2)} heures pour 2 kWh). 700 Wh, comme la VAULT du Sunology PLAY MAX, ne couvre qu'une soirée courte. Au-delà de 5 kWh, on parle de stockage résidentiel, surdimensionné pour un kit de balcon qui ne pourrait pas le remplir.`,
+  },
+  {
+    question: 'Quelle est la batterie de balcon la moins chère au kWh ?',
+    answer: `Parmi les modèles en stock, ${CHEAPEST_IN_STOCK.map((c) => `${c.name} (${c.ratio} €/kWh)`).join(', ')}, tous vendus sans panneaux. Le Zendure SolarFlow 800 Plus (${perKwh(SF_PLUS.priceEur, kwhOf('zendure-solarflow-800-plus'))} €/kWh au 5 novembre 2026) est épuisé chez Zendure. En kit complet avec panneau, le Sunology PLAY MAX coûte ${MAX_PRICE}, soit ${fr(EXTRA)} € de plus que le PLAY sans batterie, pour seulement 700 Wh.`,
+  },
+  {
+    question: 'Une batterie solaire de balcon est-elle rentable ?',
+    answer: `Rarement sur le seul plan financier. Pour un foyer absent en journée, l'autoconsommation passe d'environ 40 % à 75 % et le gain atteint ${ABSENT.gain} € la première année (kit de 450 W, ${KWH_PRICE_LABEL}) : le surcoût de la batterie se rembourse en ${roiLabel(ABSENT.roiMin)} à ${roiLabel(ABSENT.roiMax)} ans. Pour un foyer présent en journée, c'est ${roiLabel(PRESENT.roiMin)} ans, au-delà de la durée de vie probable de la batterie.`,
+  },
+  {
+    question: 'Peut-on ajouter une batterie à un kit solaire existant ?',
+    answer: 'Oui, de deux façons. Une batterie de balcon à entrée solaire (Zendure SolarFlow 800 Pro 2, Bluetti Balco 260, Jackery SolarVault 3 Pro, EcoFlow STREAM Ultra) remplace le micro-onduleur de votre kit : on y rebranche les panneaux, et l’ancien micro-onduleur ne sert plus. Une batterie couplée côté réseau (comme la Beem Battery, posée par un électricien) garde le kit tel quel mais coûte nettement plus cher. Pour un Sunology PLAY déjà installé, la compatibilité avec la VAULT n’est pas documentée par Sunology : demandez une confirmation écrite.',
+  },
+  {
+    question: 'Pourquoi préférer une batterie LFP (LiFePO4) ?',
+    answer: 'Les cellules LFP supportent en général 3 000 à 6 000 cycles, contre 500 à 1 000 pour les anciennes Li-ion NMC, et sont beaucoup moins sujettes à l’emballement thermique. La plupart des batteries de balcon de 2026 sont en LFP ; la VAULT de Sunology est une exception (Li-ion). Une garantie inférieure à 5 ans sur une batterie « LiFePO4 » est un signal d’alerte.',
+  },
+  {
+    question: 'L’EcoFlow PowerStream est-il encore une bonne option ?',
+    answer: `Il n’est plus vendu par EcoFlow France : on ne le trouve qu’en occasion ou en fin de stock. Son successeur, l’EcoFlow STREAM Ultra, intègre directement sa batterie (1,92 kWh, extensible à 11,52 kWh) et son micro-onduleur pour ${priceLabel('ecoflow-stream-ultra')} seul. Un PowerStream d’occasion n’a d’intérêt que si vous possédez déjà une station EcoFlow (DELTA, RIVER).`,
+  },
 ];
 
 export default function BatteriePage() {
   return (
     <>
-      <SchemaArticle title="Kit solaire avec batterie 2026 : comparatif stockage" description="Comparatif des solutions de stockage solaire plug-and-play en 2026." url="https://monbalconsolaire.fr/comparatif/kit-solaire-batterie-2026" datePublished="2026-03-31" dateModified="2026-11-23" />
+      <SchemaArticle title="Kit solaire avec batterie 2026 : comparatif, capacité et rentabilité" description="Comparatif des batteries et kits solaires de balcon avec stockage en 2026 : capacité, prix au kWh, rentabilité selon le profil de présence." url="https://monbalconsolaire.fr/comparatif/kit-solaire-batterie-2026" datePublished="2026-03-31" dateModified="2026-12-01" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Kits avec batterie' }]} />
       <article className="section-padding">
@@ -57,198 +172,299 @@ export default function BatteriePage() {
           <Breadcrumbs items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Kits avec batterie' }]} />
           <div className="mb-10">
             <div className="badge-green mb-4 inline-block">Comparatif 2026</div>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Kit solaire avec batterie 2026 : comparatif stockage plug-and-play</h1>
-            <p className="text-lg text-charcoal-light leading-relaxed">Stocker l&apos;énergie solaire pour le soir, c&apos;est tentant. Mais est-ce vraiment rentable ? Comparatif des solutions de stockage Sunology, Beem et EcoFlow.</p>
-            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>31 mars 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span><span>&middot;</span><span>10 min de lecture</span></div>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Kit solaire avec batterie 2026&nbsp;: comparatif, capacit&eacute; et rentabilit&eacute;</h1>
+            <p className="text-lg text-charcoal-light leading-relaxed">Stocker l&apos;&eacute;nergie solaire pour le soir, c&apos;est tentant. Mais quelle capacit&eacute; choisir, combien co&ucirc;te le kWh stock&eacute; et, surtout, la batterie est-elle rentable pour <em>votre</em> profil&nbsp;? Comparatif des batteries de balcon Zendure, Bluetti, Jackery, EcoFlow, ALLPOWERS et Sunology.</p>
+            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>31 mars 2026 &middot; Mis &agrave; jour le 1er d&eacute;cembre 2026</span><span>&middot;</span><span>14 min de lecture</span></div>
 
-          <div className="card bg-cream/50 border-border-light mb-6 py-3 px-5 flex items-start gap-3">
-            <span className="text-stone text-sm mt-0.5">&#x2139;</span>
-            <p className="text-xs text-stone leading-relaxed">
-              <strong>Transparence :</strong> certains liens de cette page sont affili&eacute;s. Notre classement est bas&eacute; sur le prix, la puissance, la facilit&eacute; d&apos;installation, la garantie et l&apos;ad&eacute;quation au profil. Aucun fabricant ne nous paie pour &ecirc;tre mieux not&eacute;. <a href="/methodologie" className="text-green hover:underline">Voir notre m&eacute;thodologie &rarr;</a>
-            </p>
-          </div>
+            <div className="card bg-cream/50 border-border-light mt-6 py-3 px-5 flex items-start gap-3">
+              <span className="text-stone text-sm mt-0.5">&#x2139;</span>
+              <p className="text-xs text-stone leading-relaxed">
+                <strong>Transparence&nbsp;:</strong> certains liens de cette page sont affili&eacute;s. Notre classement repose sur le prix au kWh, la capacit&eacute;, la garantie et l&apos;ad&eacute;quation au profil. Aucun fabricant ne nous paie pour &ecirc;tre mieux class&eacute;. <Link href="/methodologie" className="text-green hover:underline">Voir notre m&eacute;thodologie &rarr;</Link>
+              </p>
+            </div>
           </div>
 
           <div className="card-lg bg-amber-pale/30 border-amber/10 mb-10">
-            <h2 className="font-bold text-lg mb-3">Notre avis en résumé</h2>
-            <p className="text-charcoal-light text-sm leading-relaxed">Pour la majorité des utilisateurs, <strong>un kit sans batterie est le meilleur investissement</strong>. Le talon de consommation (frigo, box, veilles) absorbe une grande partie de la production en journée. Ajoutez une batterie uniquement si vous êtes souvent absent la journée et que vous consommez principalement le soir.</p>
+            <h2 className="font-bold text-lg mb-3">Notre avis en r&eacute;sum&eacute;</h2>
+            <p className="text-charcoal-light text-sm leading-relaxed mb-3">Pour la majorit&eacute; des foyers, <strong>un kit sans batterie reste le meilleur investissement</strong>&nbsp;: le talon de consommation (frigo, box, veilles) absorbe une grande partie de la production en journ&eacute;e. La batterie se justifie surtout si vous &ecirc;tes absent toute la journ&eacute;e et consommez le soir.</p>
+            <ul className="space-y-2 text-sm text-charcoal-light">
+              <li className="flex gap-2"><span className="text-green font-bold flex-shrink-0">&#10003;</span><span><strong>Budget serr&eacute;</strong> &rarr; Zendure SolarFlow 800 Pro 2 ({priceLabel('zendure-solarflow-800-pro-2')}, 1,92&nbsp;kWh, onduleur 800&nbsp;W int&eacute;gr&eacute;)</span></li>
+              <li className="flex gap-2"><span className="text-green font-bold flex-shrink-0">&#10003;</span><span><strong>Tout-en-un ext&eacute;rieur avec secours</strong> &rarr; Bluetti Balco 260 ({priceLabel('bluetti-balco-260')}, 2,56&nbsp;kWh, IP65)</span></li>
+              <li className="flex gap-2"><span className="text-green font-bold flex-shrink-0">&#10003;</span><span><strong>Garantie 10 ans au meilleur prix/kWh</strong> &rarr; Jackery SolarVault 3 Pro ({priceLabel('jackery-solarvault-3-pro')}, 2,52&nbsp;kWh)</span></li>
+              <li className="flex gap-2"><span className="text-green font-bold flex-shrink-0">&#10003;</span><span><strong>Tout dans un seul colis, panneau compris</strong> &rarr; Sunology PLAY MAX ({MAX_PRICE}), mais seulement 700&nbsp;Wh</span></li>
+            </ul>
           </div>
-
-          <BlackFridayCallout />
 
           <div className="space-y-10">
             <section>
-              <h2 className="text-2xl font-extrabold mb-4">Avec ou sans batterie : le calcul honnête</h2>
-              <p className="text-charcoal-light leading-relaxed mb-4">Sans batterie, vous autoconsommez environ 30 à 50% de votre production solaire en temps réel (c&apos;est le talon de consommation : frigo, box internet, appareils en veille, chargeurs). Le reste est injecté gratuitement sur le réseau — vous ne le perdez pas, mais vous ne le valorisez pas non plus.</p>
-              <p className="text-charcoal-light leading-relaxed mb-4">Avec une batterie, votre taux d&apos;autoconsommation passe à 60-80%. Le gain est réel mais modeste :</p>
-
-              <div className="grid md:grid-cols-2 gap-4 my-6">
-                <div className="card-lg border-green/20 bg-green-pale/20">
-                  <h3 className="font-bold text-green mb-2">Sans batterie (kit seul)</h3>
-                  <div className="space-y-2 text-sm text-charcoal-light">
-                    <p>Investissement : <span className="font-mono font-medium">{PLAY_PRICE}</span> (PLAY {PLAY.powerWc} W)</p>
-                    <p>Autoconsommation : <span className="font-mono font-medium">~40%</span></p>
-                    <p>Économies année 1 : <span className="font-mono font-medium text-green">~{absentSans.savings}&nbsp;&euro;</span></p>
-                    <p>ROI : <span className="font-mono font-medium">{fr(absentSans.roi)} ans</span></p>
-                    <p>Éco. sur 25 ans : <span className="font-mono font-medium text-green">~{fr(absentSans.total25)}&nbsp;&euro;</span></p>
-                  </div>
+              <h2 className="text-2xl font-extrabold mb-4">Faut-il une batterie&nbsp;? Votre profil de pr&eacute;sence d&eacute;cide</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">Un kit plug-and-play produit entre le milieu de matin&eacute;e et la fin d&apos;apr&egrave;s-midi. Sans batterie, cette &eacute;lectricit&eacute; est consomm&eacute;e <strong>en temps r&eacute;el</strong>&nbsp;: ce que le logement ne consomme pas &agrave; cet instant part sur le r&eacute;seau, sans r&eacute;mun&eacute;ration dans le cas g&eacute;n&eacute;ral d&apos;un kit sur prise. Une batterie stocke ce surplus pour le soir. Son int&eacute;r&ecirc;t d&eacute;pend donc moins de sa capacit&eacute; que d&apos;une question&nbsp;: <strong>o&ugrave; &ecirc;tes-vous entre 10h et 16h&nbsp;?</strong></p>
+              <div className="space-y-4">
+                <div className="card border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm mb-2 text-green">Pr&eacute;sent la journ&eacute;e (t&eacute;l&eacute;travail, retraite, parent au foyer)</h3>
+                  <p className="text-xs text-charcoal-light mb-2">Vous autoconsommez d&eacute;j&agrave; l&apos;essentiel de la production en direct (85&nbsp;% dans notre m&eacute;thodologie).</p>
+                  <p className="text-xs font-semibold text-amber-dark">&#10007; Batterie peu utile&nbsp;: environ {PRESENT.gain}&nbsp;&euro; de plus par an</p>
                 </div>
-                <div className="card-lg border-amber/20 bg-amber-pale/20">
-                  <h3 className="font-bold text-amber-dark mb-2">Avec batterie (kit + VAULT)</h3>
-                  <div className="space-y-2 text-sm text-charcoal-light">
-                    <p>Investissement : <span className="font-mono font-medium">{MAX_PRICE}</span> (PLAY MAX 460 W)</p>
-                    <p>Autoconsommation : <span className="font-mono font-medium">~70%</span></p>
-                    <p>Économies année 1 : <span className="font-mono font-medium text-amber-dark">~{absentAvec.savings}&nbsp;&euro;</span></p>
-                    <p>ROI : <span className="font-mono font-medium">{fr(absentAvec.roi)} ans</span></p>
-                    <p>Éco. sur 25 ans : <span className="font-mono font-medium text-amber-dark">~{fr(absentAvec.total25)}&nbsp;&euro;</span></p>
-                  </div>
+                <div className="card border-l-4 border-l-amber">
+                  <h3 className="font-bold text-sm mb-2 text-amber-dark">Pr&eacute;sence variable (alternance bureau et t&eacute;l&eacute;travail)</h3>
+                  <p className="text-xs text-charcoal-light mb-2">Situation interm&eacute;diaire&nbsp;: la batterie r&eacute;cup&egrave;re le surplus des jours d&apos;absence.</p>
+                  <p className="text-xs font-semibold text-stone">&mdash; Batterie optionnelle&nbsp;: environ {MID.gain}&nbsp;&euro; de plus par an</p>
+                </div>
+                <div className="card border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm mb-2 text-green">Absent en journ&eacute;e (bureau, &eacute;tudes)</h3>
+                  <p className="text-xs text-charcoal-light mb-2">En votre absence, le logement ne consomme que quelques dizaines de watts&nbsp;: sans batterie, l&apos;essentiel de la production part sur le r&eacute;seau.</p>
+                  <p className="text-xs font-semibold text-green">&#10003; Batterie utile&nbsp;: environ {ABSENT.gain}&nbsp;&euro; de plus par an</p>
                 </div>
               </div>
-              <p className="text-charcoal-light leading-relaxed">Dans ce sc&eacute;nario (foyer peu pr&eacute;sent en journ&eacute;e, 1 200 kWh/kWc, PR 0,85, {KWH_PRICE_LABEL}, +{KWH_INFLATION_LABEL}, d&eacute;gradation {PANEL_DEGRADATION_LABEL}), la batterie ajoute ~{absentAvec.savings - absentSans.savings}&nbsp;&euro; d&apos;&eacute;conomies la premi&egrave;re ann&eacute;e pour un surco&ucirc;t de {fr(EXTRA)}&nbsp;&euro;&nbsp;: le ROI passe de <span className="data-highlight">{fr(absentSans.roi)} &agrave; {fr(absentAvec.roi)} ans</span>. Si vous &ecirc;tes pr&eacute;sent en journ&eacute;e (85&nbsp;% d&apos;autoconsommation sans batterie, 95&nbsp;% avec), l&apos;&eacute;cart est net&nbsp;: {fr(presentSans.roi)} ans pour le PLAY seul contre {fr(presentAvec.roi)} ans pour le PLAY MAX. Prix v&eacute;rifi&eacute;s le 5 novembre 2026 sur sunology.eu (PLAY MAX {MAX_PRICE}, {MAX_PROMO}).</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-extrabold mb-4">Comparatif des solutions de stockage</h2>
+              <h2 className="text-2xl font-extrabold mb-4">Le calcul honn&ecirc;te&nbsp;: ce que rapporte une batterie</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">Kit de {KIT_W}&nbsp;W plein sud &agrave; Lyon, soit environ {fr(PROD)}&nbsp;kWh par an, au tarif de {KWH_PRICE_LABEL}. Le surco&ucirc;t de la batterie est celui d&apos;un bo&icirc;tier batterie + onduleur par rapport &agrave; un simple micro-onduleur ({HOYMILES.name}, {priceLabel('hoymiles-hms-800w-2t')})&nbsp;: {SURCOUT_MIN}&nbsp;&euro; avec le SolarFlow 800 Pro 2, {SURCOUT_MAX}&nbsp;&euro; avec le Balco 260.</p>
               <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
                 <table className="w-full text-sm border-collapse min-w-[600px]">
-                  <thead><tr className="bg-green text-white">
-                    <th className="text-left p-3 rounded-tl-xl">Solution</th>
-                    <th className="text-center p-3">Capacité</th>
-                    <th className="text-center p-3">Prix</th>
-                    <th className="text-center p-3">Prix/kWh</th>
-                    <th className="text-center p-3">Autonomie*</th>
-                    <th className="text-center p-3 rounded-tr-xl">Type</th>
-                  </tr></thead>
+                  <thead>
+                    <tr className="bg-green text-white">
+                      <th className="text-left p-3 rounded-tl-xl">Profil</th>
+                      <th className="text-center p-3">Autoconsommation</th>
+                      <th className="text-center p-3">&Eacute;conomies ann&eacute;e 1</th>
+                      <th className="text-center p-3 rounded-tr-xl">Surco&ucirc;t rembours&eacute; en</th>
+                    </tr>
+                  </thead>
                   <tbody>
-                    {[
-                      ['Sunology VAULT', '700 Wh', '499€*****', '713€/kWh', '~5h', 'Nomade + plug-and-play', false],
-                      ['Sunology STOREY', '2,2 kWh', '1 390€*****', '632€/kWh', '~15h', 'Fixe plug-and-play', false],
-                      ['Beem Battery', '6,6 kWh', '5 390€**', '817€/kWh', '~47h', 'Fixe, pose par électricien', false],
-                      ['Zendure SolarFlow 800 Plus (épuisé)', '1,92 kWh', '539\u20ac***', '281\u20ac/kWh', '~13h', 'Onduleur + batterie (sans panneaux)', false],
-                      ['Zendure SolarFlow 800 Pro 2', '1,92 kWh', '599\u20ac****', '312\u20ac/kWh', '~13h', 'Onduleur + batterie (sans panneaux)', false],
-                      ['Jackery SolarVault 3 Pro', '2,52 kWh', '719\u20ac***', '285\u20ac/kWh', '~17h', 'Onduleur + batterie (sans panneaux)', false],
-                      ['EcoFlow STREAM Ultra', '1,92 kWh', '659\u20ac***', '343\u20ac/kWh', '~13h', 'Onduleur + batterie (sans panneaux)', false],
-                      ['Bluetti Balco 260', '2,56 kWh', '729\u20ac***', '285\u20ac/kWh', '~17h', 'Tout-en-un (sans panneaux)', false],
-                    ].map(([n, c, p, r, a, t, best], i) => {
-                      const thumbMap: Record<string, { src: string; href: string }> = {
-                        'Zendure SolarFlow 800 Plus (épuisé)': { src: '/images/produits/zendure-solarflow-front.webp', href: '/avis/zendure-solarflow' },
-                        'Jackery SolarVault 3 Pro': { src: '/images/produits/jackery-solarvault-3-pro-1.webp', href: '/avis/jackery-solarvault-3-pro' },
-                        'Bluetti Balco 260': { src: '/images/produits/bluetti-balco-260-front.webp', href: '/avis/bluetti-balco-260' },
-                      };
-                      const linkMap: Record<string, string> = {
-                        'Sunology VAULT': '/avis/sunology-vault',
-                        'Beem Battery': '/avis/beem-battery',
-                        'Zendure SolarFlow 800 Pro 2': '/avis/zendure-solarflow-800-pro-2',
-                      };
-                      const buyMap: Record<string, { url: string; merchant: string }> = {
-                        'Zendure SolarFlow 800 Pro 2': { url: zendureUrl(PRODUCTS['zendure-solarflow-800-pro-2'].url), merchant: 'Zendure' },
-                        'EcoFlow STREAM Ultra': { url: ecoflowUrl(PRODUCTS['ecoflow-stream-ultra'].url), merchant: 'EcoFlow' },
-                        'Bluetti Balco 260': { url: BUY.balco260.url, merchant: 'Bluetti' },
-                      };
-                      const buy = buyMap[n as string];
-                      const thumb = thumbMap[n as string];
-                      const nameLink = linkMap[n as string];
-                      return (
-                      <tr key={i} className={`border-b border-border-light ${best ? 'bg-green-pale/30' : i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
-                        <td className="p-3 font-semibold"><div className="flex items-center gap-3">{thumb && <ProductThumb src={thumb.src} alt={n as string} href={thumb.href} size="sm" />}<span>{nameLink ? <Link href={nameLink} className="text-green hover:underline">{n}</Link> : n} {best && <span className="badge-green ml-2 text-xs">Meilleur prix/kWh</span>}{buy && <span className="block mt-1 font-normal"><AffiliateCTA productName={n as string} merchantName={buy.merchant} affiliateUrl={buy.url} label={`Voir le prix chez ${buy.merchant}`} variant="inline" position="comparison-table" /></span>}</span></div></td>
-                        <td className="text-center p-3 font-mono text-sm">{c}</td>
-                        <td className="text-center p-3 font-mono text-sm text-amber-dark">{p}</td>
-                        <td className="text-center p-3 font-mono text-sm">{r}</td>
-                        <td className="text-center p-3">{a}</td>
-                        <td className="text-center p-3 text-xs">{t}</td>
+                    {PROFILES.map((p, i) => (
+                      <tr key={p.label} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
+                        <td className="p-3 font-semibold">{p.label}</td>
+                        <td className="text-center p-3 font-mono text-sm">{Math.round(p.sans * 100)}&nbsp;% &rarr; {Math.round(p.avec * 100)}&nbsp;%</td>
+                        <td className="text-center p-3 font-mono text-sm">{p.eurSans} &rarr; {p.eurAvec}&nbsp;&euro; <span className="text-green">(+{p.gain}&nbsp;&euro;)</span></td>
+                        <td className="text-center p-3 font-mono text-sm">{roiLabel(p.roiMin)} &agrave; {roiLabel(p.roiMax)} ans</td>
                       </tr>
-                    );})}
+                    ))}
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-stone">* Autonomie estim&eacute;e pour un talon de consommation de 140W. ** Beem Battery&nbsp;: batterie seule la moins ch&egrave;re (6,6&nbsp;kWh), pos&eacute;e par un &eacute;lectricien (couplage AC, pas plug-and-play) ; existe aussi en 10 et 13,4&nbsp;kWh. Voir notre <Link href="/avis/beem-battery" className="text-green hover:underline">avis d&eacute;taill&eacute;</Link>. *** Prix du bo&icirc;tier seul (panneaux non inclus) relev&eacute; sur le site du fabricant le 5 novembre 2026, souvent promotionnel (prix barr&eacute;s&nbsp;: Zendure 599&nbsp;&euro;, Jackery 1&nbsp;139&nbsp;&euro;, EcoFlow 1&nbsp;299&nbsp;&euro;, Bluetti 1&nbsp;049&nbsp;&euro;). Le SolarFlow 800 Plus est &eacute;puis&eacute; chez Zendure (constat&eacute; le 23/11/2026). **** SolarFlow 800 Pro 2&nbsp;: prix du bo&icirc;tier seul relev&eacute; sur zendure.fr le 23/11/2026 (barr&eacute; 979&nbsp;&euro;&nbsp;; 959&nbsp;&euro; en pack avec 2 panneaux de 500&nbsp;W). ***** Prix Sunology relev&eacute;s en juin 2026, non rev&eacute;rifi&eacute;s.</p>
+              <p className="text-xs text-stone mb-6">Calcul via notre formule ROI (PR 0,85, inflation {KWH_INFLATION_LABEL}, d&eacute;gradation {PANEL_DEGRADATION_LABEL}). Les taux d&apos;autoconsommation par profil sont des hypoth&egrave;ses, pas des mesures. Le retour sur investissement indiqu&eacute; est celui du seul surco&ucirc;t de la batterie.</p>
+
+              <h3 className="font-bold text-lg mb-3">Exemple concret&nbsp;: Sunology PLAY ou PLAY MAX&nbsp;?</h3>
+              <div className="grid md:grid-cols-2 gap-4 my-4">
+                <div className="card-lg border-green/20 bg-green-pale/20">
+                  <p className="font-bold text-green mb-2">Sans batterie (PLAY {PLAY.powerWc}&nbsp;W)</p>
+                  <div className="space-y-2 text-sm text-charcoal-light">
+                    <p>Investissement&nbsp;: <span className="font-mono font-medium">{PLAY_PRICE}</span></p>
+                    <p>Absent en journ&eacute;e (40&nbsp;%)&nbsp;: <span className="font-mono font-medium">~{absentSans.savings}&nbsp;&euro;/an, ROI {fr(absentSans.roi)} ans</span></p>
+                    <p>Pr&eacute;sent en journ&eacute;e (85&nbsp;%)&nbsp;: <span className="font-mono font-medium">~{presentSans.savings}&nbsp;&euro;/an, ROI {fr(presentSans.roi)} ans</span></p>
+                  </div>
+                </div>
+                <div className="card-lg border-amber/20 bg-amber-pale/20">
+                  <p className="font-bold text-amber-dark mb-2">Avec batterie (PLAY MAX, VAULT 700&nbsp;Wh)</p>
+                  <div className="space-y-2 text-sm text-charcoal-light">
+                    <p>Investissement&nbsp;: <span className="font-mono font-medium">{MAX_PRICE}</span></p>
+                    <p>Absent en journ&eacute;e (70&nbsp;%)&nbsp;: <span className="font-mono font-medium">~{absentAvec.savings}&nbsp;&euro;/an, ROI {fr(absentAvec.roi)} ans</span></p>
+                    <p>Pr&eacute;sent en journ&eacute;e (95&nbsp;%)&nbsp;: <span className="font-mono font-medium">~{presentAvec.savings}&nbsp;&euro;/an, ROI {fr(presentAvec.roi)} ans</span></p>
+                  </div>
+                </div>
+              </div>
+              <p className="text-charcoal-light leading-relaxed">Le PLAY MAX co&ucirc;te {fr(EXTRA)}&nbsp;&euro; de plus et sa sortie est plafonn&eacute;e &agrave; {MAX_OUTPUT_W}&nbsp;W. M&ecirc;me pour un foyer absent en journ&eacute;e, son ROI ({fr(absentAvec.roi)} ans) reste moins bon que celui du PLAY seul ({fr(absentSans.roi)} ans)&nbsp;; sur 25 ans, il g&eacute;n&egrave;re ~{fr(absentAvec.total25)}&nbsp;&euro; d&apos;&eacute;conomies contre ~{fr(absentSans.total25)}&nbsp;&euro;. Prix Sunology v&eacute;rifi&eacute;s sur sunology.eu ({MAX_PROMO}).</p>
+              <div className="card bg-amber-pale/30 border-amber/10 mt-6">
+                <p className="text-sm text-amber-dark"><strong>La conclusion honn&ecirc;te&nbsp;:</strong> une batterie de balcon n&apos;est d&eacute;fendable financi&egrave;rement que si vous &ecirc;tes absent pendant les heures de production. Pour les autres profils, son surco&ucirc;t met {roiLabel(PRESENT.roiMin)} ans &agrave; se rembourser&nbsp;: elle s&apos;ach&egrave;te pour le confort (soir&eacute;e, secours), pas pour le calcul.</p>
+              </div>
             </section>
 
             <section>
-              <h2 className="text-2xl font-extrabold mb-4">Notre sélection détaillée</h2>
+              <h2 className="text-2xl font-extrabold mb-4">Quelle capacit&eacute; choisir&nbsp;?</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">Le <strong>talon de consommation</strong> d&apos;un appartement (frigo, box, veilles, VMC) tourne autour de 100 &agrave; 250&nbsp;W en continu. Sur un talon de {TALON_W}&nbsp;W, 1&nbsp;kWh tient environ {autonomyH(1)} heures. Trois seuils structurent le march&eacute;&nbsp;:</p>
+
+              <h3 className="font-bold text-lg mb-3">700&nbsp;Wh&nbsp;: le stockage d&apos;appoint</h3>
+              <p className="text-charcoal-light leading-relaxed mb-4">C&apos;est la VAULT, int&eacute;gr&eacute;e au <Link href="/avis/sunology-play-max" className="text-green hover:underline font-semibold">Sunology PLAY MAX</Link> ou vendue seule ({priceLabel('sunology-vault')}). Environ {autonomyH(0.7)} heures de talon&nbsp;: une soir&eacute;e courte, pas une nuit. Au kWh stock&eacute;, c&apos;est le plus cher du comparatif ({perKwh(VAULT.priceEur, kwhOf('sunology-vault'))}&nbsp;&euro;/kWh).</p>
+
+              <h3 className="font-bold text-lg mb-3">2 &agrave; 2,5&nbsp;kWh&nbsp;: le bon &eacute;quilibre pour un balcon</h3>
+              <div className="flex items-center gap-4 my-4">
+                <ProductThumb src={JACKERY.image!} alt={JACKERY.name} href={JACKERY.reviewSlug!} size="sm" />
+                <ProductThumb src={BALCO.image!} alt={BALCO.name} href={BALCO.reviewSlug!} size="sm" />
+                <ProductThumb src={STREAM.image!} alt={STREAM.name} href={STREAM.reviewSlug!} size="sm" />
+              </div>
+              <p className="text-charcoal-light leading-relaxed mb-4">La plage recommand&eacute;e pour 1 ou 2 panneaux&nbsp;: {autonomyH(2)} &agrave; {autonomyH(2.5)} heures de talon, de quoi couvrir la soir&eacute;e et le d&eacute;but de nuit avec la production de l&apos;apr&egrave;s-midi. C&apos;est la capacit&eacute; des bo&icirc;tiers vendus sans panneaux (SolarFlow 800 Pro 2, STREAM Ultra, SolarVault 3 Pro, Balco 260, BS2500 PRO), qui offrent le meilleur prix au kWh.</p>
+
+              <h3 className="font-bold text-lg mb-3">5&nbsp;kWh et plus&nbsp;: le stockage r&eacute;sidentiel</h3>
+              <p className="text-charcoal-light leading-relaxed">Au-del&agrave;, on sort du kit de balcon. Le <Link href="/avis/zendure-solarflow-mix" className="text-green hover:underline font-semibold">Zendure SolarFlow Mix</Link> (8&nbsp;kWh, d&egrave;s {priceLabel('zendure-solarflow-mix')}, environ {perKwh(MIX.priceEur, MIX_KWH)}&nbsp;&euro;/kWh) ou la <Link href="/avis/beem-battery" className="text-green hover:underline font-semibold">Beem Battery</Link> (6,6&nbsp;kWh d&egrave;s {priceLabel('beem-battery')}, pos&eacute;e par un &eacute;lectricien, existe en 10 et 13,4&nbsp;kWh) visent des maisons avec panneaux en toiture et une forte consommation. Un balcon de 450 &agrave; 900&nbsp;W ne les remplirait jamais en une journ&eacute;e.</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">Tableau comparatif des batteries de balcon 2026</h2>
+              <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
+                <table className="w-full text-sm border-collapse min-w-[720px]">
+                  <thead>
+                    <tr className="bg-green text-white">
+                      <th className="text-left p-3 rounded-tl-xl">Batterie</th>
+                      <th className="text-center p-3">Capacit&eacute;</th>
+                      <th className="text-center p-3">Prix</th>
+                      <th className="text-center p-3">Prix/kWh</th>
+                      <th className="text-center p-3">Autonomie*</th>
+                      <th className="text-center p-3">Garantie</th>
+                      <th className="text-center p-3 rounded-tr-xl">Panneaux</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ROWS.map((row, i) => (
+                      <tr key={row.name} className={`border-b border-border-light ${row.highlight ? 'bg-green-pale/30' : i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
+                        <td className="p-3 font-semibold">
+                          <div className="flex items-center gap-3">
+                            {row.img && row.href && <ProductThumb src={row.img} alt={row.name} href={row.href} size="sm" />}
+                            <span>
+                              {row.href ? <Link href={row.href} className="text-green hover:underline">{row.name}</Link> : row.name}
+                              {row.highlight && <span className="badge-green ml-2 text-xs">Choix budget</span>}
+                              {row.buy && <span className="block mt-1 font-normal text-xs"><AffLink item={row.buy} position="comparison-table">Voir le prix chez {row.buy.merchant} &rarr;</AffLink></span>}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="text-center p-3 font-mono text-sm">{fr(row.kwh)}&nbsp;kWh</td>
+                        <td className="text-center p-3 font-mono text-sm text-amber-dark">{row.price}</td>
+                        <td className="text-center p-3 font-mono text-sm">{row.ratio}</td>
+                        <td className="text-center p-3 text-sm">~{autonomyH(row.kwh)}&nbsp;h</td>
+                        <td className="text-center p-3 text-xs">{row.warranty}</td>
+                        <td className="text-center p-3 text-xs">{row.panels}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-stone">* Autonomie estim&eacute;e pour un talon de consommation de {TALON_W}&nbsp;W, batterie pleine. Prix TTC lus sur les sites des fabricants (SolarFlow 800 Pro 2 le 01/12/2026, Bluetti, Jackery et Zendure SolarFlow Mix le 20/11/2026, EcoFlow et ALLPOWERS le 18/11/2026, Sunology le 05/11/2026), souvent promotionnels, sans date de fin annonc&eacute;e. Prix des packs avec panneaux relev&eacute;s le 20/11/2026 (Jackery, Bluetti) et le 01/12/2026 (Zendure). Sunology STOREY&nbsp;: prix de juin 2026, non rev&eacute;rifi&eacute;. Beem Battery&nbsp;: vendue sur devis avec pose, couplage c&ocirc;t&eacute; r&eacute;seau (pas plug-and-play). Le SolarFlow 800 Plus est &eacute;puis&eacute; chez Zendure sur toutes ses versions (constat&eacute; le 23/11/2026).</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-6">Analyse d&eacute;taill&eacute;e</h2>
               <div className="space-y-6">
                 <div className="card-lg border-green/20 bg-green-pale/20">
                   <div className="flex items-start justify-between flex-wrap gap-4">
-                    <div className="flex items-start gap-4"><ProductThumb src="/images/produits/sunology-play-max-1.webp" alt="Sunology PLAY MAX" href="/avis/sunology-play-max" size="lg" /><div><div className="badge-green mb-2">Kit + batterie tout compris</div><h3 className="font-bold text-xl">Sunology PLAY MAX</h3><p className="text-sm text-stone">Station 460 W + batterie VAULT 700 Wh · Plug-and-play</p></div></div>
-                    <div className="text-right"><div className="font-mono text-2xl font-bold text-green">{MAX_PRICE}</div><div className="text-xs text-stone">{MAX_PROMO}</div></div>
+                    <div><div className="badge-green mb-2">Choix budget</div><h3 className="font-bold text-xl">Zendure SolarFlow 800 Pro 2</h3><p className="text-sm text-stone">Batterie 1,92&nbsp;kWh + onduleur 800&nbsp;W int&eacute;gr&eacute;s</p></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-green">{priceLabel('zendure-solarflow-800-pro-2')}</div><div className="text-xs text-stone">sans panneaux (pack 2 &times; 515&nbsp;W&nbsp;: 959&nbsp;&euro;)</div></div>
                   </div>
-                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le PLAY MAX est un kit + batterie tout compris&nbsp;: une station Sunology de 460 W avec la batterie VAULT (700 Wh) int&eacute;gr&eacute;e pour {MAX_PRICE} (v&eacute;rifi&eacute; le 5 novembre 2026), soit {fr(EXTRA)}&nbsp;&euro; de plus que le PLAY sans batterie. Au kWh stock&eacute;, c&apos;est cher&nbsp;: les batteries de balcon sans panneaux du tableau ci-dessus offrent 3 &agrave; 4 fois plus de capacit&eacute; pour un prix proche. La VAULT est amovible (3,7 kg, IP65, utilisable en camping/pique-nique) et offre ~5 heures d&apos;autonomie sur le talon de consommation.</p>
-                  <h4 className="font-bold text-sm mt-4 mb-2">Points forts</h4>
-                  <ul className="space-y-1 text-sm text-charcoal-light">
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Tout compris : panneau, onduleur et batterie dans un seul colis</li>
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Batterie amovible : utilisable en extérieur (4 ports de connexion)</li>
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Installation identique au PLAY (batterie intégrée à la station)</li>
-                  </ul>
-                  <h4 className="font-bold text-sm mt-4 mb-2">Points faibles</h4>
-                  <ul className="space-y-1 text-sm text-charcoal-light">
-                    <li className="flex gap-2"><span className="text-red-500 font-bold">-</span> 700 Wh = seulement ~5h d&apos;autonomie (ne couvre pas une nuit complète)</li>
-                    <li className="flex gap-2"><span className="text-red-500 font-bold">-</span> Onduleur plafonné à 450 W et cellules Li-ion (pas LFP)</li>
-                  </ul>
+                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le SolarFlow 800 Plus &eacute;tait notre r&eacute;f&eacute;rence budget ({priceLabel('zendure-solarflow-800-plus')} au 5 novembre 2026, {perKwh(SF_PLUS.priceEur, kwhOf('zendure-solarflow-800-plus'))}&nbsp;&euro;/kWh), mais il est &eacute;puis&eacute; chez Zendure. En stock, le 800 Pro 2 reprend la m&ecirc;me formule&nbsp;: batterie de 1,92&nbsp;kWh et onduleur de 800&nbsp;W dans un bo&icirc;tier, pour {perKwh(SF_PRO2.priceEur, kwhOf('zendure-solarflow-800-pro-2'))}&nbsp;&euro;/kWh (prix barr&eacute; 979&nbsp;&euro;). On y branche directement ses panneaux&nbsp;; l&apos;application Zendure permet de programmer les plages de d&eacute;charge. Nous n&apos;avons pas pu v&eacute;rifier la dur&eacute;e de garantie de cette version. <Link href="/avis/zendure-solarflow-800-pro-2" className="text-green hover:underline">Lire notre avis &rarr;</Link></p>
                 </div>
 
                 <div className="card-lg">
                   <div className="flex items-start justify-between flex-wrap gap-4">
-                    <div><div className="badge-amber mb-2">Plus de capacité</div><h3 className="font-bold text-xl">Sunology STOREY</h3><p className="text-sm text-stone">Batterie fixe 2,2 kWh · Compatible PLAY2</p></div>
-                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">1 390 €</div><div className="text-xs text-stone">(batterie seule)</div></div>
+                    <div className="flex items-start gap-4"><ProductThumb src={BALCO.image!} alt={BALCO.name} href={BALCO.reviewSlug!} size="lg" /><div><div className="badge-amber mb-2">Tout-en-un IP65</div><h3 className="font-bold text-xl">Bluetti Balco 260</h3><p className="text-sm text-stone">Onduleur SiC + batterie LFP 2,56&nbsp;kWh + 4 MPPT</p></div></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">{priceLabel('bluetti-balco-260')}</div><div className="text-xs text-stone">sans panneaux (pack 2 &times; 450&nbsp;W&nbsp;: 1&nbsp;019&nbsp;&euro;)</div></div>
                   </div>
-                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">La STOREY est la solution fixe de Sunology : 2,2 kWh de capacité, branchée sur une prise, elle stocke le surplus solaire pour une utilisation le soir et la nuit. C&apos;est 3x la capacité de la VAULT, avec une gestion plus intelligente de la charge/décharge.</p>
-                  <p className="text-sm text-charcoal-light mt-2"><strong>Le calcul :</strong> kit PLAY 515&nbsp;W (ex-PLAY&nbsp;2, 599€) + STOREY (1 390€) = 1 989€ au total. Avec notre m&eacute;thodologie (525&nbsp;kWh/an, 95&nbsp;% d&apos;autoconsommation, Lyon sud), ~100€ d&apos;économies la premi&egrave;re ann&eacute;e&nbsp;: ROI d&apos;environ 16 ans. C&apos;est rentable sur 25 ans (~3 540€ cumul&eacute;s) mais loin d&apos;un kit seul.</p>
+                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Un seul bo&icirc;tier IP65 (28,5&nbsp;kg) int&egrave;gre onduleur, batterie LFP et 4 entr&eacute;es MPPT, extensible jusqu&apos;&agrave; 15&nbsp;kWh. Son vrai atout est la sortie de secours&nbsp;: 1&nbsp;200&nbsp;W hors r&eacute;seau (2&nbsp;300&nbsp;W en bypass) pour alimenter des appareils pendant une coupure, ce que ne font pas les kits classiques. Prix promotionnel constat&eacute; le 20 novembre 2026 (barr&eacute; 1&nbsp;049&nbsp;&euro;), garantie 10 ans. Points faibles&nbsp;: poids, panneaux non inclus, application Bluetti encore en progr&egrave;s. <Link href="/avis/bluetti-balco-260" className="text-green hover:underline">Lire notre avis &rarr;</Link></p>
                 </div>
 
                 <div className="card-lg">
                   <div className="flex items-start justify-between flex-wrap gap-4">
-                    <div className="flex items-start gap-4"><ProductThumb src="/images/produits/ecoflow-powerstream-2.webp" alt="EcoFlow PowerStream" href="/avis/ecoflow-powerstream" size="lg" /><div><div className="badge-amber mb-2">Arr&ecirc;t&eacute;</div><h3 className="font-bold text-xl">EcoFlow PowerStream</h3><p className="text-sm text-stone">Syst&egrave;me modulaire batterie + micro-onduleur</p></div></div>
-                    <div className="text-right"><div className="font-mono text-2xl font-bold text-stone">Arr&ecirc;t&eacute;</div><div className="text-xs text-stone">successeur&nbsp;: <AffLink item={BUY.streamUltra} position="discontinued-card">STREAM Ultra</AffLink>, 659&nbsp;&euro; seul</div></div>
+                    <div className="flex items-start gap-4"><ProductThumb src={JACKERY.image!} alt={JACKERY.name} href={JACKERY.reviewSlug!} size="lg" /><div><div className="badge-amber mb-2">Garantie 10 ans</div><h3 className="font-bold text-xl">Jackery SolarVault 3 Pro</h3><p className="text-sm text-stone">Batterie LFP 2,52&nbsp;kWh &middot; 4 MPPT</p></div></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">{priceLabel('jackery-solarvault-3-pro')}</div><div className="text-xs text-stone">sans panneaux (barr&eacute; 1&nbsp;139&nbsp;&euro;)</div></div>
                   </div>
-                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le PowerStream d&apos;EcoFlow &eacute;tait une approche diff&eacute;rente : un micro-onduleur intelligent qui g&egrave;re la charge/d&eacute;charge automatiquement selon votre consommation en temps r&eacute;el, mais compatible uniquement avec une batterie portable EcoFlow achet&eacute;e &agrave; part (DELTA, RIVER). <strong>Mise &agrave; jour 03/11/2026&nbsp;:</strong> le PowerStream n&apos;est plus vendu par EcoFlow France, remplac&eacute; par le <Link href="/avis/ecoflow-stream-ultra" className="text-green hover:underline font-semibold">STREAM Ultra</Link>, qui int&egrave;gre directement sa batterie (1,92&nbsp;kWh, extensible &agrave; 11,52&nbsp;kWh) &mdash; voir notre <Link href="/avis/ecoflow-powerstream" className="text-green hover:underline">avis PowerStream</Link>.</p>
+                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Au prix promotionnel du 20 novembre 2026, c&apos;est le meilleur prix au kWh des batteries en stock ({perKwh(JACKERY.priceEur, kwhOf('jackery-solarvault-3-pro'))}&nbsp;&euro;/kWh), avec 10 ans de garantie. Jackery propose des packs &agrave; 839&nbsp;&euro; (2 panneaux de 450&nbsp;W) et 959&nbsp;&euro; (2 &times; 500&nbsp;W). Revers&nbsp;: un prix tr&egrave;s d&eacute;pendant des promotions et un &eacute;cosyst&egrave;me moins int&eacute;gr&eacute; que Zendure ou Bluetti. <Link href="/avis/jackery-solarvault-3-pro" className="text-green hover:underline">Lire notre avis &rarr;</Link></p>
                 </div>
 
                 <div className="card-lg">
                   <div className="flex items-start justify-between flex-wrap gap-4">
-                    <div className="flex items-start gap-4"><ProductThumb src="/images/produits/bluetti-balco-260-front.webp" alt="Bluetti Balco 260" href="/avis/bluetti-balco-260" size="lg" /><div><div className="badge-amber mb-2">Tout-en-un</div><h3 className="font-bold text-xl">Bluetti Balco 260</h3><p className="text-sm text-stone">Onduleur SiC + batterie LFP 2,56 kWh int&eacute;gr&eacute;s &middot; IP65</p></div></div>
-                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">789 &euro;</div><div className="text-xs text-stone">(sans panneaux, prix promo au 05/11/2026)</div></div>
+                    <div className="flex items-start gap-4"><ProductThumb src={STREAM.image!} alt={STREAM.name} href={STREAM.reviewSlug!} size="lg" /><div><div className="badge-amber mb-2">Extensible</div><h3 className="font-bold text-xl">EcoFlow STREAM Ultra</h3><p className="text-sm text-stone">Batterie LFP 1,92&nbsp;kWh + onduleur 800&nbsp;W &middot; jusqu&apos;&agrave; 11,52&nbsp;kWh</p></div></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">{priceLabel('ecoflow-stream-ultra')}</div><div className="text-xs text-stone">sans panneaux (barr&eacute; 1&nbsp;299&nbsp;&euro;)</div></div>
                   </div>
-                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le Balco 260 de Bluetti int&egrave;gre onduleur, batterie et 4 MPPT dans un seul bo&icirc;tier IP65. La batterie de 2,56&nbsp;kWh est extensible jusqu&apos;&agrave; 15&nbsp;kWh. &Agrave; 729&nbsp;&euro; seul (prix promotionnel constat&eacute; le 20 novembre 2026, barr&eacute; 1&nbsp;049&nbsp;&euro;), soit 285&nbsp;&euro;/kWh, il est au niveau des moins chers au kWh (Zendure SolarFlow 800 Plus&nbsp;: 281&nbsp;&euro;/kWh au 5 novembre, &eacute;puis&eacute; depuis&nbsp;; SolarFlow 800 Pro 2&nbsp;: 312&nbsp;&euro;/kWh), mais les panneaux ne sont pas inclus&nbsp;: 1&nbsp;019&nbsp;&euro; en pack avec 2 panneaux de 450&nbsp;W. <Link href="/avis/bluetti-balco-260" className="text-green hover:underline">Lire notre avis complet &rarr;</Link></p>
-                  <h4 className="font-bold text-sm mt-4 mb-2">Points forts</h4>
-                  <ul className="space-y-1 text-sm text-charcoal-light">
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Bon prix/kWh (308&nbsp;&euro;/kWh au 5 novembre 2026)</li>
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Secours &eacute;lectrique 1&nbsp;200&nbsp;W en cas de coupure</li>
-                    <li className="flex gap-2"><span className="text-green font-bold">+</span> Extensible jusqu&apos;&agrave; 15&nbsp;kWh</li>
-                  </ul>
-                  <h4 className="font-bold text-sm mt-4 mb-2">Points faibles</h4>
-                  <ul className="space-y-1 text-sm text-charcoal-light">
-                    <li className="flex gap-2"><span className="text-red-500 font-bold">-</span> Panneaux non inclus (1&nbsp;079&nbsp;&euro; en pack 2 &times; 450&nbsp;W)</li>
-                    <li className="flex gap-2"><span className="text-red-500 font-bold">-</span> App Bluetti historiquement faible (refonte en cours)</li>
-                  </ul>
+                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">Le successeur du PowerStream, qui n&apos;est plus vendu par EcoFlow France. Contrairement &agrave; lui, le STREAM Ultra int&egrave;gre sa batterie&nbsp;: plus besoin d&apos;une station DELTA s&eacute;par&eacute;e. Il s&apos;&eacute;tend jusqu&apos;&agrave; 11,52&nbsp;kWh avec des batteries STREAM AC Pro et offre une sortie de secours. Plus cher au kWh ({perKwh(STREAM.priceEur, kwhOf('ecoflow-stream-ultra'))}&nbsp;&euro;) que Jackery ou Bluetti, il vaut surtout pour son application et son extensibilit&eacute;. <Link href="/avis/ecoflow-stream-ultra" className="text-green hover:underline">Lire notre avis &rarr;</Link></p>
+                </div>
+
+                <div className="card-lg">
+                  <div className="flex items-start justify-between flex-wrap gap-4">
+                    <div className="flex items-start gap-4"><ProductThumb src={MAX.image!} alt={MAX.name} href={MAX.reviewSlug!} size="lg" /><div><div className="badge-amber mb-2">Kit + batterie tout compris</div><h3 className="font-bold text-xl">Sunology PLAY MAX</h3><p className="text-sm text-stone">Station {MAX.powerWc}&nbsp;W + VAULT 700&nbsp;Wh</p></div></div>
+                    <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">{MAX_PRICE}</div><div className="text-xs text-stone">{MAX_PROMO}</div></div>
+                  </div>
+                  <p className="text-sm text-charcoal-light mt-4 leading-relaxed">La solution la plus simple&nbsp;: panneau, onduleur et batterie dans un seul colis, install&eacute;s comme un PLAY. La VAULT est amovible (3,7&nbsp;kg, IP65), utilisable en camping. Mais 700&nbsp;Wh ne couvrent qu&apos;environ {autonomyH(0.7)} heures de talon, les cellules sont en Li-ion (pas LFP) et la sortie est plafonn&eacute;e &agrave; {MAX_OUTPUT_W}&nbsp;W. Pour plus de capacit&eacute;, Sunology propose la batterie fixe STOREY (2,2&nbsp;kWh, {fr(STOREY.price)}&nbsp;&euro; en juin 2026), la plus ch&egrave;re au kWh apr&egrave;s la VAULT. <Link href="/avis/sunology-play-max" className="text-green hover:underline">Lire notre avis &rarr;</Link></p>
                 </div>
               </div>
             </section>
 
             <section>
-              <h2 className="text-2xl font-extrabold mb-4">Notre verdict : avec ou sans batterie ?</h2>
+              <h2 className="text-2xl font-extrabold mb-4">LFP&nbsp;: la chimie &agrave; privil&eacute;gier</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">La quasi-totalit&eacute; des batteries de ce comparatif utilisent la chimie <strong>LiFePO4 (LFP)</strong>&nbsp;; la VAULT de Sunology est l&apos;exception (Li-ion).</p>
+              <div className="grid md:grid-cols-3 gap-4 my-6">
+                <div className="card"><h3 className="font-bold text-sm mb-2 text-green">Dur&eacute;e de vie</h3><p className="text-xs text-charcoal-light">3&nbsp;000 &agrave; 6&nbsp;000 cycles annonc&eacute;s, contre 500 &agrave; 1&nbsp;000 pour les Li-ion NMC&nbsp;: 8 &agrave; 16 ans d&apos;usage quotidien.</p></div>
+                <div className="card"><h3 className="font-bold text-sm mb-2 text-green">S&eacute;curit&eacute;</h3><p className="text-xs text-charcoal-light">Chimie stable, bien moins sujette &agrave; l&apos;emballement thermique qu&apos;une Li-ion NMC.</p></div>
+                <div className="card"><h3 className="font-bold text-sm mb-2 text-green">Temp&eacute;ratures</h3><p className="text-xs text-charcoal-light">Bonne tenue en d&eacute;charge, mais la charge sous 0&nbsp;&deg;C est souvent bloqu&eacute;e&nbsp;: v&eacute;rifiez la fiche technique pour un bo&icirc;tier pos&eacute; dehors.</p></div>
+              </div>
+              <div className="card bg-amber-pale/30 border-amber/10">
+                <p className="text-sm text-amber-dark"><strong>Point de vigilance&nbsp;:</strong> une batterie vendue &laquo;&nbsp;LiFePO4&nbsp;&raquo; avec un an de garantie seulement est un signal d&apos;alerte sur la qualit&eacute; des cellules. Les marques s&eacute;rieuses garantissent 5 &agrave; 10 ans.</p>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">Ajouter une batterie &agrave; un kit existant</h2>
+              <div className="space-y-3">
+                <div className="card">
+                  <h3 className="font-bold text-sm">Batterie &agrave; entr&eacute;e solaire (la plus courante)</h3>
+                  <p className="text-xs text-charcoal-light mt-1">SolarFlow 800 Pro 2, Balco 260, SolarVault 3 Pro, STREAM Ultra, BS2500 PRO&nbsp;: les panneaux se branchent directement sur le bo&icirc;tier, qui int&egrave;gre son propre onduleur. Avec un kit d&eacute;j&agrave; install&eacute; (Sunology PLAY, Beem On, Sunethic F500&hellip;), vous r&eacute;utilisez les panneaux mais le micro-onduleur d&apos;origine ne sert plus.</p>
+                </div>
+                <div className="card">
+                  <h3 className="font-bold text-sm">Batterie coupl&eacute;e c&ocirc;t&eacute; r&eacute;seau</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Elle se raccorde au circuit du logement et laisse le kit intact. C&apos;est le cas de la Beem Battery, pos&eacute;e par un &eacute;lectricien, &agrave; un tout autre niveau de prix.</p>
+                </div>
+                <div className="card">
+                  <h3 className="font-bold text-sm">Sunology PLAY + VAULT</h3>
+                  <p className="text-xs text-charcoal-light mt-1">La compatibilit&eacute; d&apos;une VAULT achet&eacute;e seule avec un PLAY ou un GO d&eacute;j&agrave; install&eacute; n&apos;est pas document&eacute;e par Sunology&nbsp;: demandez une confirmation &eacute;crite avant d&apos;acheter (voir notre <Link href="/avis/sunology-vault" className="text-green hover:underline">avis VAULT</Link>).</p>
+                </div>
+              </div>
+              <p className="text-charcoal-light leading-relaxed mt-4">Si vous pensez ajouter une batterie un jour, <strong>anticipez ce choix d&egrave;s l&apos;achat</strong>&nbsp;: un bo&icirc;tier batterie + onduleur achet&eacute; d&egrave;s le d&eacute;part &eacute;vite de payer deux onduleurs.</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">Bien utiliser sa batterie</h2>
+              <div className="space-y-3">
+                <div className="card border-l-4 border-l-green"><h3 className="font-bold text-sm mb-1">Lancez les gros appareils en journ&eacute;e</h3><p className="text-xs text-charcoal-light">Lave-linge et lave-vaisselle entre 11h et 15h consomment la production en direct et laissent la batterie pour le soir.</p></div>
+                <div className="card border-l-4 border-l-green"><h3 className="font-bold text-sm mb-1">Gardez une r&eacute;serve d&apos;environ 10 &agrave; 20&nbsp;%</h3><p className="text-xs text-charcoal-light">La plupart des applications permettent de fixer un seuil de d&eacute;charge minimal&nbsp;; il m&eacute;nage les cellules et garde de quoi faire face &agrave; une coupure.</p></div>
+                <div className="card border-l-4 border-l-green"><h3 className="font-bold text-sm mb-1">Programmez la d&eacute;charge sur vos heures de consommation</h3><p className="text-xs text-charcoal-light">Les applications Zendure, EcoFlow, Bluetti et Jackery permettent de choisir les plages horaires et la puissance restitu&eacute;e. Voir aussi notre guide pour <Link href="/guide/optimiser-autoconsommation-solaire" className="text-green hover:underline">optimiser l&apos;autoconsommation</Link>.</p></div>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">&Agrave; &eacute;viter si&hellip;</h2>
+              <div className="space-y-3">
+                {[
+                  <>Vous &ecirc;tes pr&eacute;sent toute la journ&eacute;e&nbsp;: le surco&ucirc;t met {roiLabel(PRESENT.roiMin)} ans &agrave; se rembourser.</>,
+                  <>Votre kit fait moins de 300&nbsp;W&nbsp;: la production ne remplira pas une batterie de 2&nbsp;kWh.</>,
+                  <>Votre balcon est orient&eacute; nord&nbsp;: le stockage ne compense pas une production trop faible.</>,
+                  <>Vous d&eacute;m&eacute;nagez dans deux ans&nbsp;: m&ecirc;me dans le cas favorable, le surco&ucirc;t met {roiLabel(ABSENT.roiMin)} &agrave; {roiLabel(ABSENT.roiMax)} ans &agrave; se rembourser (le bo&icirc;tier se d&eacute;monte, mais l&apos;investissement est immobilis&eacute;).</>,
+                  <>Vous n&apos;avez pas encore de kit&nbsp;: commencez sans batterie, mesurez votre autoconsommation r&eacute;elle quelques mois, puis d&eacute;cidez.</>,
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <span className="text-amber-dark mt-0.5 text-sm font-bold">&#10007;</span>
+                    <p className="text-sm text-charcoal-light">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">Notre verdict par profil</h2>
               <div className="space-y-4">
                 <div className="card-lg border-green/20 bg-green-pale/20">
-                  <h3 className="font-bold text-green mb-1">Pour 80% des gens → Kit seul (sans batterie)</h3>
-                  <p className="text-sm text-charcoal-light">Le meilleur ROI, de loin. Commencez par un <Link href="/comparatif/meilleur-kit-solaire-2026" className="text-green hover:underline">kit Sunology PLAY (599€) ou Beem On 500 Wc (429€, en précommande)</Link>. Vous pouvez toujours ajouter une batterie plus tard si le besoin se fait sentir.</p>
+                  <h3 className="font-bold text-green mb-1">Pr&eacute;sent en journ&eacute;e &rarr; kit seul, sans batterie</h3>
+                  <p className="text-sm text-charcoal-light">Le meilleur ROI, de loin. Commencez par un <Link href="/comparatif/meilleur-kit-solaire-2026" className="text-green hover:underline">kit Sunology PLAY ({PLAY_PRICE}) ou Beem On 500 Wc ({priceLabel('beem-on-500w')}, en pr&eacute;commande)</Link>. Vous pourrez ajouter une batterie plus tard.</p>
                 </div>
                 <div className="card-lg border-amber/20 bg-amber-pale/20">
-                  <h3 className="font-bold text-amber-dark mb-1">Pour les absents la journée → batterie de balcon ou PLAY MAX ({MAX_PRICE})</h3>
-                  <p className="text-sm text-charcoal-light">Si vous travaillez en journée et consommez principalement le soir, une batterie stocke le surplus. Le PLAY MAX est la solution la plus simple (tout compris), mais sa VAULT de 700&nbsp;Wh co&ucirc;te cher au kWh&nbsp;: comparez avec les batteries de balcon du tableau, plus capacitaires.</p>
+                  <h3 className="font-bold text-amber-dark mb-1">Absent en journ&eacute;e, budget serr&eacute; &rarr; SolarFlow 800 Pro 2 ou SolarVault 3 Pro</h3>
+                  <p className="text-sm text-charcoal-light">Les deux meilleurs prix au kWh en stock. Le Jackery offre plus de capacit&eacute; et 10 ans de garantie, le Zendure co&ucirc;te moins cher &agrave; l&apos;achat.</p>
                 </div>
                 <div className="card-lg">
-                  <h3 className="font-bold mb-1">Pour les enthousiastes → STOREY (1 989€ avec kit)</h3>
-                  <p className="text-sm text-charcoal-light">Si maximiser l&apos;autoconsommation est votre priorité et que le budget n&apos;est pas un problème, la STOREY offre la meilleure capacité de stockage du marché plug-and-play.</p>
+                  <h3 className="font-bold mb-1">Besoin d&apos;un secours en cas de coupure &rarr; Bluetti Balco 260</h3>
+                  <p className="text-sm text-charcoal-light">Bo&icirc;tier IP65 pos&eacute; dehors, 4 MPPT, sortie hors r&eacute;seau. Le plus polyvalent, si le budget suit.</p>
+                </div>
+                <div className="card-lg">
+                  <h3 className="font-bold mb-1">Simplicit&eacute; avant tout &rarr; Sunology PLAY MAX</h3>
+                  <p className="text-sm text-charcoal-light">Un seul colis, une seule installation. Vous payez la simplicit&eacute;&nbsp;: 700&nbsp;Wh pour {fr(EXTRA)}&nbsp;&euro; de plus que le PLAY.</p>
                 </div>
               </div>
             </section>
 
             <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center">
-              <p className="font-semibold mb-2">Calculez d&apos;abord ce qu&apos;un kit seul peut vous faire économiser</p>
-              <Link href="/calculateur" className="btn-primary inline-flex mt-2">Calculer mes économies →</Link>
+              <p className="font-semibold mb-1">Avec ou sans batterie&nbsp;: quel ROI pour votre situation&nbsp;?</p>
+              <p className="text-sm text-charcoal-light mb-3">Le calculateur compare les deux sc&eacute;narios selon votre d&eacute;partement et votre pr&eacute;sence en journ&eacute;e.</p>
+              <Link href="/calculateur" className="btn-primary inline-flex mt-1">Calculer mes &eacute;conomies &rarr;</Link>
             </div>
 
             <section>
-              <h2 className="text-2xl font-extrabold mb-6">Questions fréquentes</h2>
+              <h2 className="text-2xl font-extrabold mb-6">Questions fr&eacute;quentes</h2>
               <div className="space-y-4">
                 {faqData.map((faq, i) => (
                   <details key={i} className="card group" open={i === 0}>
@@ -258,49 +474,49 @@ export default function BatteriePage() {
                 ))}
               </div>
             </section>
+
+            <OuAcheter
+              intro="Trois batteries de balcon de ce comparatif, en stock chez leur fabricant et vendues sans panneaux. Vérifiez la compatibilité avec vos panneaux (tension, puissance) avant d’acheter."
+              rows={[
+                { item: BUY.solarflow800Pro2, note: `${priceLabel('zendure-solarflow-800-pro-2')}, 1,92 kWh, onduleur 800 W intégré` },
+                { item: BUY.balco260, note: `${priceLabel('bluetti-balco-260')}, 2,56 kWh, IP65, sortie de secours` },
+                { item: BUY.streamUltra, note: `${priceLabel('ecoflow-stream-ultra')}, 1,92 kWh extensible à 11,52 kWh` },
+              ]}
+            />
+
             <section className="mb-10">
-              <h2 className="text-2xl font-extrabold mb-4">Articles liés</h2>
+              <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/guide/batterie-solaire-balcon-guide" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Guide : comment choisir la bonne capacité de batterie</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Seuils 700 Wh, 2 kWh, 5 kWh — le calcul ROI honnête selon votre profil</p>
-                </Link>
-                <Link href="/avis/sunology-play-max" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Sunology PLAY MAX</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Kit + batterie intégrée</p>
-                </Link>
-                <Link href="/guide/optimiser-autoconsommation-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Autoconsommation expliquée</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Talon, surplus, injection</p>
-                </Link>
                 <Link href="/avis/bluetti-balco-260" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Bluetti Balco 260</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Le tout-en-un onduleur + batterie 2,56&nbsp;kWh</p>
+                  <p className="text-xs text-charcoal-light mt-1">Le tout-en-un onduleur + batterie 2,56&nbsp;kWh avec secours</p>
                 </Link>
                 <Link href="/avis/jackery-solarvault-3-pro" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Jackery SolarVault 3 Pro</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Stockage LFP 2,52&nbsp;kWh &agrave; 719&nbsp;&euro; seul (prix promo au 05/11/2026)</p>
+                  <p className="text-xs text-charcoal-light mt-1">Stockage LFP 2,52&nbsp;kWh garanti 10 ans</p>
                 </Link>
-                <Link href="/avis/zendure-solarflow-mix" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Zendure SolarFlow Mix</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Le tout-en-un r&eacute;sidentiel 8-50&nbsp;kWh, 4&nbsp;kW, IA Zenki</p>
+                <Link href="/avis/ecoflow-stream-ultra" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis EcoFlow STREAM Ultra</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Le successeur du PowerStream, extensible &agrave; 11,52&nbsp;kWh</p>
+                </Link>
+                <Link href="/avis/sunology-play-max" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Sunology PLAY MAX</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Kit + batterie VAULT 700&nbsp;Wh dans un seul colis</p>
+                </Link>
+                <Link href="/guide/optimiser-autoconsommation-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Optimiser son autoconsommation solaire</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Talon, surplus, d&eacute;calage des usages&nbsp;: les leviers avant d&apos;acheter une batterie</p>
                 </Link>
                 <Link href="/comparatif/meilleur-kit-solaire-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Comparatif des meilleurs kits 2026</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Le comparatif complet</p>
-                </Link>
-                <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleure batterie solaire balcon 2026</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Zendure vs Bluetti Balco vs EcoFlow &mdash; tableau prix/kWh et verdict par profil</p>
+                  <p className="text-xs text-charcoal-light mt-1">Les kits sans batterie, class&eacute;s par profil</p>
                 </Link>
               </div>
             </section>
 
-            <OuAcheter rows={[{ item: BUY.solarflow800Pro2, note: "599 € sans panneaux (1,92 kWh), en stock le 23/11/2026 ; remplace le SolarFlow 800 Plus épuisé" }]} />
-
             <NewsletterBanner />
             <div className="mt-10 pt-8 border-t border-border-light">
-              <p className="text-xs text-stone leading-relaxed"><strong>Transparence :</strong> comparatif indépendant. <Link href="/a-propos" className="text-green hover:underline">En savoir plus</Link>.</p>
+              <p className="text-xs text-stone leading-relaxed"><strong>M&eacute;thodologie&nbsp;:</strong> tarif {KWH_PRICE_LABEL} (TRV EDF en vigueur depuis le {KWH_PRICE_SINCE}), inflation {KWH_INFLATION_LABEL}, d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL}, Performance Ratio 0,85, r&eacute;f&eacute;rence Lyon exposition sud, dur&eacute;e 25 ans. Taux d&apos;autoconsommation par profil indiqu&eacute;s dans chaque tableau. Produits analys&eacute;s sur fiches techniques et prix publics, pas test&eacute;s physiquement. <strong>Transparence&nbsp;:</strong> certains liens sont affili&eacute;s&nbsp;; si vous achetez via ces liens, nous percevons une commission sans surco&ucirc;t pour vous. Comparatif ind&eacute;pendant&nbsp;&mdash; <Link href="/a-propos" className="text-green hover:underline">en savoir plus</Link>.</p>
             </div>
           </div>
         </div>

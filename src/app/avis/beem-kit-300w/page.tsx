@@ -24,7 +24,7 @@ const faqData = [
   { question: 'Où acheter le kit Beem 300W ?', answer: 'Le canal principal est le site du fabricant (beemenergy.fr, page Beem Kit), qui affiche le modèle 300W à partir de 199 € mais indisponible au 5 novembre 2026, comme toutes les autres configurations (420W, DUO 600 Wc, MAX 900 Wc). Le revendeur Hello Watt le référence à 299 € TTC avec la mention « Victime de son succès ». Nous n\'avons trouvé aucune offre du Beem Kit chez Amazon.fr, Leroy Merlin, Boulanger ou Castorama. Méfiez-vous des annonces d\'occasion sans facture : la garantie est liée à l\'achat.' },
   { question: 'Quels sont les avis négatifs les plus fréquents sur Beem Energy ?', answer: 'Sur Trustpilot (4,3/5, 1 821 avis au 12 octobre 2026), 8 % des avis sont à 1 ou 2 étoiles. Les reproches récurrents en 2026 : SAV difficile à joindre (téléphone, délais de plusieurs semaines), production réelle inférieure aux promesses (un client cite ~180 kWh/an avec un Beem Kit 300W après 3 ans), pannes ou défauts d\'onduleur/Beembox, remboursements lents. Beem ne répond qu\'à environ 12 % des avis négatifs.' },
   { question: 'Beem Energy est-elle en faillite ? Que devient la garantie ?', answer: 'Non, pas à notre connaissance. Le tribunal de commerce de Nantes a placé Beem Energy en procédure de sauvegarde fin novembre 2025, avec un an pour se redresser. Aucune liquidation ni redressement judiciaire n\'a été annoncé au 5 novembre 2026. La procédure de sauvegarde protège l\'entreprise pendant sa restructuration, mais la garantie (25 ans annoncés) n\'a de valeur que si Beem reste en activité : c\'est le principal risque du kit.' },
-  { question: 'Quelle différence entre le Beem Kit 300W, le Beem Kit 420W et le Beem On ?', answer: 'Le Beem Kit 300W compte 4 panneaux de 75 Wc (70 × 70 cm, 5,6 kg chacun) pour 199 €. Le Beem Kit 420W reprend le même format avec 4 panneaux de 105 Wc (80,5 × 80,5 cm, 6,5 kg) pour 359 €. Le Beem On 500 Wc est un panneau unique bifacial à 429 €, avec des expéditions annoncées à partir de décembre 2026. Le Kit est plus souple pour les espaces étroits, le Beem On plus rapide à poser.' },
+  { question: 'Quelle différence entre le Beem Kit 300W, le Beem Kit 420W et le Beem On ?', answer: 'Le Beem Kit 300W compte 4 panneaux de 75 Wc (70 × 70 cm, 5,6 kg chacun) pour 199 €. Le Beem Kit 420W reprend le même format avec 4 panneaux de 105 Wc (80,5 × 80,5 cm, 6,5 kg) pour 359 €. Le Beem On 500 Wc est un panneau unique bifacial à 429 €, avec des expéditions annoncées à partir de janvier 2027 sur le site Beem (Leroy Merlin le livre en 3 jours ouvrés au même prix). Le Kit est plus souple pour les espaces étroits, le Beem On plus rapide à poser.' },
   { question: 'Le Beem Kit 300W suffit-il pour alimenter un appartement ?', answer: 'Non. 300 W couvrent environ le talon de consommation : frigo, box internet et appareils en veille. En région lyonnaise, ~306 kWh/an représentent environ 6 % d\'une consommation de 5 000 kWh/an. Pour aller plus loin, il faut passer à un kit de 450-500 W ou combiner plusieurs Beem Kit (dans la limite des recommandations de l\'ADEME par circuit).' },
   { question: 'Le Beem Kit 300W est-il compatible avec une batterie ?', answer: 'Beem indique une compatibilité, mais la Beem Battery (à partir de 5 390 €, 6,6 kWh) n\'est pas pensée pour un kit de 300 W : elle se pose via un électricien (couplage AC), pas en plug-and-play, et un seul petit kit ne produit pas assez pour la remplir. Sur un kit de 300 W, elle rallonge très fortement le retour sur investissement : voir notre avis dédié à la Beem Battery.' },
   { question: 'Les 4 panneaux du Beem Kit sont-ils difficiles à installer ?', answer: 'L\'installation prend environ 45 minutes à 1 heure (Beem annonce « moins d\'une heure »), contre quelques minutes pour les kits mono-panneau. Chaque panneau se fixe individuellement, au mur ou au sol. Ce n\'est pas compliqué, mais un client signale sur Trustpilot une erreur dans le manuel de montage : lisez le guide jusqu\'au bout avant de percer.' },
@@ -44,6 +44,7 @@ export default function BeemKit300WAvisPage() {
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Kit Beem 300W avis 2026 : le panneau solaire &agrave; 199&nbsp;&euro; vaut-il le coup&nbsp;?</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Le prix du Beem Kit 300W est pass&eacute; de 299&nbsp;&euro; &agrave; 199&nbsp;&euro;, ce qui en fait le kit de marque le moins cher au watt. Mais il est actuellement indisponible, et les avis n&eacute;gatifs sur Beem Energy (SAV, production) se multiplient. Specs, rentabilit&eacute;, points faibles signal&eacute;s par les clients et alternatives.</p>
+            <p className="text-sm text-charcoal-light mt-3">Pour la marque dans son ensemble (entreprise, gamme, garantie, SAV), voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem Energy</Link>.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>1er avril 2026 &middot; Mis &agrave; jour le 17 novembre 2026</span><span>&middot;</span><span>11 min de lecture</span></div>
           </div>
 
@@ -125,7 +126,7 @@ export default function BeemKit300WAvisPage() {
                       ['Tension circuit ouvert', '10,5 V DC'],
                       ['Fixation', 'Au mur (façade, palissade) ou au sol'],
                       ['Garantie de performance', '80 % de la puissance nominale après 23 ans (fiche Beem)'],
-                      ['Garantie commerciale annoncée', '25 ans'],
+                      ['Garantie commerciale annoncée', '25 ans (fiche produit) ; CGV : 3 ans par défaut, 10 ans onduleur*'],
                       ['Normes', 'Marquage CE, EN 61215 et EN 61730'],
                       ['Suivi', 'Application Beem (production en temps réel)'],
                       ['Fabrication', 'Conçu et assemblé à Nantes'],
@@ -139,6 +140,7 @@ export default function BeemKit300WAvisPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur la marque Beem</Link>.</p>
               <p className="text-xs text-stone">Source : fiche produit beemenergy.fr, relev&eacute;e le 5 novembre 2026. Rendement des panneaux et du micro-onduleur non communiqu&eacute;s par Beem sur la page produit.</p>
             </section>
 
@@ -197,7 +199,7 @@ export default function BeemKit300WAvisPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-charcoal-light leading-relaxed mt-4"><strong>Notre lecture :</strong> la majorit&eacute; des clients reste satisfaite, et les avis n&eacute;gatifs concernent toute la gamme Beem, pas seulement le Kit 300W. Mais un SAV qui se d&eacute;grade pendant une proc&eacute;dure de sauvegarde, c&apos;est un signal &agrave; prendre au s&eacute;rieux sur un produit vendu avec une garantie de 25 ans. Si votre production vous semble trop faible, commencez par notre guide <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline">panneau solaire qui produit moins que pr&eacute;vu</Link>. Pour comparer les deux marques fran&ccedil;aises, voir <Link href="/comparatif/sunology-vs-beem" className="text-green hover:underline">Sunology vs Beem</Link>.</p>
+              <p className="text-charcoal-light leading-relaxed mt-4"><strong>Notre lecture :</strong> la majorit&eacute; des clients reste satisfaite, et les avis n&eacute;gatifs concernent toute la gamme Beem, pas seulement le Kit 300W. Mais un SAV qui se d&eacute;grade pendant une proc&eacute;dure de sauvegarde, c&apos;est un signal &agrave; prendre au s&eacute;rieux sur un produit vendu avec une garantie de 25 ans. Si votre production vous semble trop faible, commencez par notre guide <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">panneau solaire qui produit moins que pr&eacute;vu</Link>. Pour comparer les deux marques fran&ccedil;aises, voir <Link href="/comparatif/sunology-vs-beem" className="text-green hover:underline">Sunology vs Beem</Link>.</p>
             </section>
 
             <div className="card text-center my-6"><p className="text-sm text-charcoal-light mb-3">Alternative disponible chez Sunology&nbsp;: le GO, 270&nbsp;W &agrave; 349&nbsp;&euro;.</p><Link href="/avis/sunology-go" className="btn-secondary text-sm inline-flex">Lire l&apos;avis Sunology GO &rarr;</Link></div>
@@ -287,7 +289,7 @@ export default function BeemKit300WAvisPage() {
                       ['Installation', '~1 heure', '5 minutes', '1 minute'],
                       ['Bifacial', 'Non', 'Oui', 'Oui'],
                       ['ROI (Lyon)', '3,7 ans', '4,7 ans', '6,2 ans'],
-                      ['Disponibilité (05/11/2026)', 'En rupture', 'Précommande, expédition à partir de décembre 2026', 'En stock'],
+                      ['Disponibilité (01/12/2026)', 'En rupture', 'Précommande, expédition à partir de janvier 2027', 'En stock'],
                       ['Garantie annoncée', '25 ans', '25 ans', '25 ans'],
                     ].map(([c, bk, bo, sp], i) => (
                       <tr key={i} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
@@ -362,7 +364,7 @@ export default function BeemKit300WAvisPage() {
                 </Link>
                 <Link href="/avis/beem-on-500w" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Beem On 500 Wc</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Le panneau unique de Beem &agrave; 429&nbsp;&euro;, exp&eacute;ditions &agrave; partir de d&eacute;cembre 2026</p>
+                  <p className="text-xs text-charcoal-light mt-1">Le panneau unique de Beem &agrave; 429&nbsp;&euro;, exp&eacute;ditions &agrave; partir de janvier 2027</p>
                 </Link>
                 <Link href="/comparatif/kit-solaire-petit-budget" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kits solaires petit budget</h3>

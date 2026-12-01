@@ -50,7 +50,7 @@ export default function AvisPage() {
           <div className="mb-10">
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Sunology PLAY 2 avis&nbsp;: devenu PLAY 515&nbsp;W, prix et verdict (2026)</h1>
-            <p className="text-lg text-charcoal-light leading-relaxed">Vous cherchez le <strong>Sunology PLAY 2</strong>&nbsp;? Il n&apos;est plus vendu sous ce nom&nbsp;: Sunology l&apos;a remplac&eacute; par le <strong>PLAY</strong>, au m&ecirc;me prix (599&nbsp;&euro;) mais avec un panneau back-contact de <strong>515&nbsp;W</strong> (d&eacute;nomination sunology.eu au 5 novembre 2026) au lieu de 450&nbsp;Wc. Ce qui a chang&eacute;, ce que &ccedil;a rapporte, l&apos;app STREAM, ce que reprochent les clients, et pourquoi se m&eacute;fier des PLAY2 encore en circulation.</p>
+            <p className="text-lg text-charcoal-light leading-relaxed">Vous cherchez le <strong>Sunology PLAY 2</strong>&nbsp;? Il n&apos;est plus vendu sous ce nom&nbsp;: Sunology l&apos;a remplac&eacute; par le <strong>PLAY</strong>, au m&ecirc;me prix (599&nbsp;&euro;) mais avec un panneau back-contact de <strong>515&nbsp;W</strong> (d&eacute;nomination sunology.eu au 5 novembre 2026) au lieu de 450&nbsp;Wc. Ce qui a chang&eacute;, ce que &ccedil;a rapporte, l&apos;app STREAM, ce que reprochent les clients, et pourquoi se m&eacute;fier des PLAY2 encore en circulation. Pour la marque dans son ensemble (gamme, SAV, garanties), lisez notre <Link href="/avis/sunology" className="text-green hover:underline">avis Sunology</Link>.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>19 mars 2026 &middot; <strong>Mis &agrave; jour le 20 novembre 2026</strong></span><span>&middot;</span><span>13 min de lecture</span></div>
           </div>
 
@@ -185,7 +185,7 @@ export default function AvisPage() {
               <div className="space-y-3">
                 {[
                   { t: 'Encombrant et lourd', d: 'Le panneau mesure 1,80 × 1,13 m et la station pèse 30 kg. Sur un petit balcon, ça prend de la place ; pour un garde-corps étroit, préférez un kit en panneaux plus petits.' },
-                  { t: 'Toujours plus cher au watt que Beem', d: 'À 1,16 €/W, le PLAY reste nettement au-dessus du Beem On 500 Wc (429 €, 0,86 €/Wc, mais en précommande jusqu\'en décembre 2026). Vous payez la simplicité, le châssis et les garanties longues.' },
+                  { t: 'Toujours plus cher au watt que Beem', d: 'À 1,16 €/W, le PLAY reste nettement au-dessus du Beem On 500 Wc (429 €, 0,86 €/Wc, mais en précommande jusqu\'en janvier 2027 chez Beem, ou livré en 3 jours ouvrés chez Leroy Merlin). Vous payez la simplicité, le châssis et les garanties longues.' },
                   { t: 'Pas de batterie', d: 'À 599 €, rien n\'est stocké. Si vous consommez surtout le soir, l\'autoconsommation chute et la rentabilité avec.' },
                   { t: 'Gain bifacial à relativiser', d: 'Sunology annonce jusqu\'à 30 % de gain en pic. En moyenne annuelle, sur un sol ou un mur sombre, le gain réel est de quelques pour cent. Nos calculs ne l\'intègrent pas.' },
                   { t: 'Gammes et noms confus', d: 'PLAY2 450, PLAY2 460, PLAY 480, PLAY 500 : quatre séries au même prix se sont succédé en un an. Chez un revendeur ou en occasion, vérifiez la puissance exacte avant de payer.' },
@@ -230,8 +230,8 @@ export default function AvisPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-stone mt-2 mb-3">&#9733; Notre recommandation pour la simplicit&eacute;. &Agrave; puissance proche, le Beem On 500 Wc est 170&nbsp;&euro; moins cher (en pr&eacute;commande, exp&eacute;dition &agrave; partir de d&eacute;cembre 2026), mais Beem Energy est en proc&eacute;dure de sauvegarde depuis novembre 2025 &mdash; SAV maintenu, risque long terme &agrave; peser.</p>
-              <Link href="/comparatif/sunology-play2-vs-beem-on-500w" className="text-green font-semibold text-sm hover:underline">&rarr; Le match d&eacute;taill&eacute; PLAY vs Beem On 500 Wc</Link>
+              <p className="text-xs text-stone mt-2 mb-3">&#9733; Notre recommandation pour la simplicit&eacute;. &Agrave; puissance proche, le Beem On 500 Wc est 170&nbsp;&euro; moins cher (en pr&eacute;commande chez Beem, exp&eacute;dition &agrave; partir de janvier 2027&nbsp;; 3 jours ouvr&eacute;s chez Leroy Merlin), mais Beem Energy est en proc&eacute;dure de sauvegarde depuis novembre 2025 &mdash; SAV maintenu, risque long terme &agrave; peser.</p>
+              <Link href="/comparatif/sunology-vs-beem" className="text-green font-semibold text-sm hover:underline">&rarr; Le match d&eacute;taill&eacute; PLAY vs Beem On 500 Wc</Link>
               <p className="text-sm text-charcoal-light mt-2">Et si vous h&eacute;sitez entre les deux marques plut&ocirc;t qu&apos;entre deux kits&nbsp;: <Link href="/comparatif/sunology-vs-beem" className="text-green font-semibold hover:underline">Sunology vs Beem, le comparatif des gammes</Link>.</p>
             </section>
 
@@ -314,7 +314,7 @@ export default function AvisPage() {
                   'Consommation concentrée le soir (pas de batterie)',
                   'Exposition nord ou très ombragée',
                   'Copropriété interdisant les installations visibles en façade',
-                  'Budget serré : le Beem On 500 Wc offre une puissance proche pour 170 € de moins (en précommande, expédition à partir de décembre 2026)',
+                  'Budget serré : le Beem On 500 Wc offre une puissance proche pour 170 € de moins (en précommande chez Beem, expédition à partir de janvier 2027 ; 3 jours ouvrés chez Leroy Merlin)',
                   'Wi-Fi qui ne porte pas jusqu\'au balcon, si le suivi dans l\'app compte pour vous',
                 ].map((point, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm text-charcoal-light">
@@ -350,7 +350,7 @@ export default function AvisPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/comparatif/sunology-play2-vs-beem-on-500w" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/sunology-vs-beem" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Sunology PLAY vs Beem On 500 Wc</h3>
                   <p className="text-xs text-charcoal-light mt-1">Deux kits d&apos;environ 500&nbsp;W, 170&nbsp;&euro; d&apos;&eacute;cart&nbsp;: lequel choisir</p>
                 </Link>

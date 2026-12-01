@@ -215,7 +215,7 @@ export default function IkeaSolstralePage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-bold text-sm group-hover:text-green transition-colors">Beem On 500 Wc</h3>
-                      <p className="text-xs text-charcoal-light mt-1">Le moins cher au watt. 429 &euro;, en pr&eacute;commande (exp&eacute;dition &agrave; partir de d&eacute;cembre 2026).</p>
+                      <p className="text-xs text-charcoal-light mt-1">Le moins cher au watt. 429 &euro;, en pr&eacute;commande chez Beem (exp&eacute;dition &agrave; partir de janvier 2027), livr&eacute; en 3 jours ouvr&eacute;s chez Leroy Merlin.</p>
                     </div>
                     <span className="font-mono font-bold text-green">ROI 4,7 ans</span>
                   </div>

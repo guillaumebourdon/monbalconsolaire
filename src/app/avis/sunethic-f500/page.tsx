@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SchemaArticle, SchemaFAQ, SchemaProduct, SchemaBreadcrumb } from '@/components/SchemaMarkup';
-import { KWH_PRICE_LABEL, KWH_INFLATION_LABEL, PANEL_DEGRADATION_LABEL } from '@/lib/pricing';
-import { PRODUCTS, SCHEMA_AVAILABILITY } from '@/data/products';
+import { KWH_PRICE_LABEL, KWH_INFLATION_LABEL, PANEL_DEGRADATION_LABEL, calculateROIYears } from '@/lib/pricing';
+import { PRODUCTS, SCHEMA_AVAILABILITY, priceLabel, type ProductId } from '@/data/products';
 import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { NewsletterBanner } from '@/components/ui/NewsletterBanner';
@@ -11,9 +11,18 @@ import { withCanonicalOg } from '@/lib/metadata';
 
 const PRODUCT_URL = 'https://www.sunethic.fr/product/station-solaire-sunethic-f500/';
 
+// ROI calculés avec src/lib/pricing.ts (Lyon, sud, autoconsommation 85 %), prix de src/data/products.ts.
+const roi = (id: ProductId) => calculateROIYears({ kitPriceEur: PRODUCTS[id].priceEur, kitPowerWc: PRODUCTS[id].powerWc }).toLocaleString('fr-FR');
+const ROI_F500 = roi('sunethic-f500');
+const ROI_PLAY = roi('sunology-play');
+const ROI_BEEM = roi('beem-on-500w');
+const F500 = PRODUCTS['sunethic-f500'];
+const GAP_PLAY = F500.priceEur - PRODUCTS['sunology-play'].priceEur;
+const GAP_BEEM = F500.priceEur - PRODUCTS['beem-on-500w'].priceEur;
+
 export const metadata: Metadata = withCanonicalOg({
-  title: 'Avis Sunethic F500 : kit français à 690 €, vaut-il le coup ?',
-  description: 'Avis Sunethic F500 : kit 500 Wc fabriqué en France, 690 € (prix vérifié en novembre 2026). Garanties, SAV, rentabilité face à Sunology et Beem.',
+  title: 'Sunethic avis : marque fiable ? Ce que vaut le kit F500',
+  description: `Avis Sunethic : PME d’Avignon sérieuse, panneau Voltec français. Le F500 coûte ${F500.priceEur} € et se rentabilise en ${ROI_F500} ans, contre ${ROI_PLAY} ans pour un Sunology PLAY.`,
   alternates: {
     canonical: 'https://monbalconsolaire.fr/avis/sunethic-f500',
   },
@@ -22,9 +31,9 @@ export const metadata: Metadata = withCanonicalOg({
 const faqData = [
   { question: 'Sunethic, c\'est une marque fiable ?', answer: 'Sunethic est une SAS française basée à Avignon (Vaucluse), société à mission fondée par Thomas Cautier, à l\'actionnariat familial. En octobre 2026, elle affiche 4,7/5 sur Trustpilot pour 1 234 avis (86 % de 5 étoiles). Les avis sont sollicités par la marque, comme chez la plupart des vendeurs en ligne. Les critiques récurrentes portent sur des délais de livraison et quelques e-mails restés sans réponse, pas sur la qualité du matériel.' },
   { question: 'Le Sunethic F500 est-il vraiment fabriqué en France ?', answer: 'Le panneau, oui : c\'est un module Voltec Solar de 500 Wc, assemblé à Dinsheim-sur-Bruche (Alsace). Le micro-onduleur, non : c\'est un APsystems EZ1, fabricant non français. Sunethic ne fabrique pas les panneaux lui-même : la marque conçoit et assemble les stations, et revend des modules français. « Panneau Made in France » est donc exact, « kit 100 % français » ne l\'est pas.' },
-  { question: 'Combien coûte le Sunethic F500 en 2026 ?', answer: '690 € TTC sur sunethic.fr (prix vérifié le 5 novembre 2026), livraison offerte, paiement en 3 ou 4 fois sans frais possible. Cela fait 1,38 €/Wc, contre 1,16 €/W pour le Sunology PLAY (599 €, 515 W) et 0,86 €/Wc pour le Beem On 500 Wc (429 €, en précommande).' },
+  { question: 'Combien coûte le Sunethic F500 en 2026 ?', answer: '690 € TTC sur sunethic.fr (prix vérifié le 1er décembre 2026, en stock), livraison offerte, paiement en 3 ou 4 fois sans frais possible. Cela fait 1,38 €/Wc, contre 1,16 €/W pour le Sunology PLAY (599 €, 515 W) et 0,86 €/Wc pour le Beem On 500 Wc (429 €, en précommande).' },
   { question: 'Quelle garantie offre Sunethic ?', answer: '25 ans sur le panneau et sur le micro-onduleur (pièces), plus 30 ans fabricant sur le panneau en parallèle. Câbles, connecteurs et gestionnaire de suivi : 2 ans. Points à connaître dans les conditions : réclamation écrite sous 15 jours après la découverte du défaut, main-d\'œuvre et déplacement exclus, et Sunethic peut remplacer un panneau par un modèle reconditionné.' },
-  { question: 'Sunethic F500 vs Sunology PLAY : lequel choisir ?', answer: 'Puissance proche (500 Wc contre 515 W) : 510 contre 525 kWh/an à Lyon plein sud. Le Sunethic coûte 91 € de plus (690 € contre 599 €), d\'où un retour sur investissement de 7,3 ans contre 6,2 ans. Choisissez Sunethic si le panneau français compte pour vous, Sunology sinon. Si seul le prix compte, le Beem On 500 Wc (429 €, 4,7 ans, en précommande jusqu\'en décembre 2026) est loin devant.' },
+  { question: 'Sunethic F500 vs Sunology PLAY : lequel choisir ?', answer: 'Puissance proche (500 Wc contre 515 W) : 510 contre 525 kWh/an à Lyon plein sud. Le Sunethic coûte 91 € de plus (690 € contre 599 €), d\'où un retour sur investissement de 7,3 ans contre 6,2 ans. Choisissez Sunethic si le panneau français compte pour vous, Sunology sinon. Si seul le prix compte, le Beem On 500 Wc (429 €, 4,7 ans, en précommande jusqu\'en janvier 2027 chez Beem) est loin devant.' },
   { question: 'Le F500 est-il rentable en moins de 6 ans comme l\'annonce Sunethic ?', answer: `Pas avec notre méthode standard. À Lyon, exposition sud, tarif ${KWH_PRICE_LABEL}, 85 % d\'autoconsommation, inflation de 3,3 %/an et dégradation des panneaux de 0,5 %/an, on obtient 7,3 ans (8,1 ans sans inflation). Moins de 6 ans est atteignable dans le Sud avec un fort taux d\'autoconsommation, pas dans le cas moyen.` },
 ];
 
@@ -51,7 +60,7 @@ const comparatif = [
 export default function SunethicAvisPage() {
   return (
     <>
-      <SchemaArticle title="Avis Sunethic : la marque et le kit F500 Made in France analysés" description="Avis sur la marque Sunethic (Trustpilot, SAV, garanties) et analyse du kit solaire F500 500 Wc à 690 €." url="https://monbalconsolaire.fr/avis/sunethic-f500" datePublished="2026-03-27" dateModified="2026-11-20" />
+      <SchemaArticle title="Avis Sunethic : la marque et le kit F500 Made in France analysés" description="Avis sur la marque Sunethic (Trustpilot, SAV, garanties) et analyse du kit solaire F500 500 Wc à 690 €." url="https://monbalconsolaire.fr/avis/sunethic-f500" datePublished="2026-03-27" dateModified="2026-12-01" />
       <SchemaFAQ questions={faqData} />
       <SchemaProduct image="/images/produits/sunethic-f500-2.webp" name="Sunethic F500" brand="Sunethic" description="Station solaire plug-and-play 500 Wc avec panneau Voltec Solar assemblé en France, micro-onduleur APsystems EZ1, garantie 25 ans." price={PRODUCTS['sunethic-f500'].priceEur} availability={SCHEMA_AVAILABILITY[PRODUCTS['sunethic-f500'].availability]} ratingValue={7.5} url="https://monbalconsolaire.fr/avis/sunethic-f500" />
       <SchemaBreadcrumb items={[{ label: 'Avis', href: '/avis' }, { label: 'Sunethic F500' }]} />
@@ -60,18 +69,17 @@ export default function SunethicAvisPage() {
           <Breadcrumbs items={[{ label: 'Avis', href: '/avis' }, { label: 'Sunethic F500' }]} />
           <div className="mb-10">
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Avis Sunethic : la marque et le kit F500 Made in France analys&eacute;s (2026)</h1>
-            <p className="text-lg text-charcoal-light leading-relaxed">Sunethic est l&apos;une des rares marques &agrave; vendre un kit plug-and-play avec un panneau fabriqu&eacute; en France. La marque est tr&egrave;s bien not&eacute;e, mais son F500 co&ucirc;te 690&nbsp;&euro;, soit 261&nbsp;&euro; de plus qu&apos;un Beem On de m&ecirc;me puissance. Qui est derri&egrave;re Sunethic, que disent les clients, et le surco&ucirc;t se justifie-t-il&nbsp;? Notre analyse, chiffres &agrave; l&apos;appui.</p>
-            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>27 mars 2026 &middot; Mis &agrave; jour le 20 novembre 2026</span><span>&middot;</span><span>10 min de lecture</span></div>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Avis Sunethic&nbsp;: une marque s&eacute;rieuse, un kit F500 cher pour ce qu&apos;il produit</h1>
+            <p className="text-lg text-charcoal-light leading-relaxed">Vous h&eacute;sitez &agrave; commander chez Sunethic&nbsp;? La soci&eacute;t&eacute; existe, r&eacute;pond au t&eacute;l&eacute;phone et ses clients en disent surtout du bien. La vraie question est le prix&nbsp;: {priceLabel('sunethic-f500')} pour un panneau de 500&nbsp;Wc, c&apos;est {GAP_PLAY}&nbsp;&euro; de plus qu&apos;un Sunology PLAY et {GAP_BEEM}&nbsp;&euro; de plus qu&apos;un Beem On, pour une production &eacute;quivalente. Ce que vous payez en plus, c&apos;est un panneau assembl&eacute; en Alsace.</p>
+            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>27 mars 2026 &middot; Mis &agrave; jour le 1er d&eacute;cembre 2026</span><span>&middot;</span><span>10 min de lecture</span></div>
           </div>
 
-          <div className="card-lg bg-cream/50 border-border mb-8">
-            <p className="text-sm font-bold mb-2">En bref</p>
-            <ul className="text-sm text-charcoal-light space-y-1">
-              <li><strong>La marque&nbsp;:</strong> PME d&apos;Avignon, soci&eacute;t&eacute; &agrave; mission, 4,7/5 sur Trustpilot (1&nbsp;234 avis). Fiable, avec quelques retards de livraison signal&eacute;s.</li>
-              <li><strong>Le F500&nbsp;:</strong> panneau Voltec Solar fran&ccedil;ais, micro-onduleur APsystems (non fran&ccedil;ais), 690&nbsp;&euro;.</li>
-              <li><strong>Rentabilit&eacute;&nbsp;:</strong> 7,3 ans &agrave; Lyon, contre 6,2 ans (Sunology PLAY) et 4,7 ans (Beem On 500 Wc, en pr&eacute;commande).</li>
-              <li><strong>Pour qui&nbsp;:</strong> ceux qui paient volontiers ~90 &agrave; 260&nbsp;&euro; de plus pour un panneau fran&ccedil;ais.</li>
+          <div className="card-lg border-2 border-green/20 bg-green-pale/20 mb-8">
+            <p className="text-sm font-bold mb-2">Notre verdict en 3 lignes <span className="font-normal text-stone">(note&nbsp;: 7,5/10)</span></p>
+            <ul className="text-sm text-charcoal-light space-y-2">
+              <li><strong>La marque&nbsp;:</strong> fiable. PME d&apos;Avignon, soci&eacute;t&eacute; &agrave; mission, SAV joignable par t&eacute;l&eacute;phone, 4,7/5 sur Trustpilot (1&nbsp;234 avis au 12 octobre 2026). Les critiques visent surtout les d&eacute;lais de livraison.</li>
+              <li><strong>Le kit F500&nbsp;:</strong> {priceLabel('sunethic-f500')}, en stock et livr&eacute; gratuitement au 1er d&eacute;cembre 2026. Panneau Voltec Solar fran&ccedil;ais, micro-onduleur APsystems (pas fran&ccedil;ais). Rentabilis&eacute; en {ROI_F500}&nbsp;ans &agrave; Lyon, contre {ROI_PLAY}&nbsp;ans pour le Sunology PLAY et {ROI_BEEM}&nbsp;ans pour le Beem On (en pr&eacute;commande).</li>
+              <li><strong>Pour qui&nbsp;:</strong> ceux pour qui l&apos;origine fran&ccedil;aise du panneau vaut {GAP_PLAY} &agrave; {GAP_BEEM}&nbsp;&euro;. Si vous cherchez la rentabilit&eacute;, prenez un <Link href="/avis/sunology-play-2" className="text-green hover:underline">Sunology PLAY</Link> ou un <Link href="/avis/beem-on-500w" className="text-green hover:underline">Beem On 500&nbsp;W</Link>.</li>
             </ul>
           </div>
 
@@ -88,7 +96,7 @@ export default function SunethicAvisPage() {
             image="/images/produits/sunethic-f500-2.webp"
             imageAlt="Sunethic F500 - panneau solaire 500 Wc Made in France"
           />
-          <p className="text-xs text-stone mt-2 italic">Prix v&eacute;rifi&eacute; le 12/10/2026 sur sunethic.fr &middot; Peut varier selon les promos</p>
+          <p className="text-xs text-stone mt-2 italic">Prix et disponibilit&eacute; v&eacute;rifi&eacute;s le 01/12/2026 sur sunethic.fr (en stock, livraison offerte) &middot; Peut varier selon les promos</p>
 
           <div className="space-y-10">
             <section>
@@ -126,7 +134,7 @@ export default function SunethicAvisPage() {
 
               <h3 className="text-lg font-bold mb-2">Garantie et SAV&nbsp;: ce qu&apos;il faut lire</h3>
               <p className="text-charcoal-light leading-relaxed mb-4">Sur la gamme F, Sunethic garantit le panneau et le micro-onduleur <strong>25 ans</strong> (pi&egrave;ces), en plus de la garantie fabricant de 30 ans sur le panneau. Mais les conditions de garantie contiennent trois clauses &agrave; conna&icirc;tre&nbsp;: r&eacute;clamation <strong>&eacute;crite sous 15 jours</strong> apr&egrave;s la d&eacute;couverte du d&eacute;faut, main-d&apos;&oelig;uvre et d&eacute;placement exclus, et possibilit&eacute; pour Sunethic de remplacer un panneau d&eacute;fectueux par un panneau <strong>d&apos;occasion ou r&eacute;par&eacute;</strong>. C&acirc;bles et connecteurs&nbsp;: 2 ans seulement.</p>
-              <p className="text-charcoal-light leading-relaxed">Contact SAV&nbsp;: sav@sunethic.fr, t&eacute;l&eacute;phone 04 12 30 01 00 (lundi-vendredi, 9h30-13h et 14h-17h30). Livraison offerte, annonc&eacute;e sous 15 jours. Avant tout achat de kit, quelle que soit la marque, notre <Link href="/guide/checklist-avant-achat-kit-solaire" className="text-green hover:underline">checklist avant achat</Link> et notre article sur les <Link href="/blog/kit-solaire-plug-and-play-arnaque" className="text-green hover:underline">arnaques au kit solaire plug-and-play</Link> restent utiles&nbsp;: Sunethic n&apos;en fait pas partie.</p>
+              <p className="text-charcoal-light leading-relaxed">Contact SAV&nbsp;: sav@sunethic.fr, t&eacute;l&eacute;phone 04 12 30 01 00 (lundi-vendredi, 9h30-13h et 14h-17h30). Livraison offerte, annonc&eacute;e sous 15 jours. Avant tout achat de kit, quelle que soit la marque, notre <Link href="/guide/panneau-solaire-balcon-debutant#checklist" className="text-green hover:underline">checklist avant achat</Link> et notre article sur les <Link href="/blog/kit-solaire-plug-and-play-arnaque" className="text-green hover:underline">arnaques au kit solaire plug-and-play</Link> restent utiles&nbsp;: Sunethic n&apos;en fait pas partie.</p>
             </section>
 
             <section>
@@ -253,7 +261,7 @@ export default function SunethicAvisPage() {
               <h2 className="text-2xl font-extrabold mb-4">&Agrave; &eacute;viter si&hellip;</h2>
               <div className="space-y-2">
                 {[
-                  'Votre critère principal est le prix : le Beem On 500 Wc produit autant pour 261 € de moins (en précommande, expédition à partir de décembre 2026)',
+                  `Votre critère principal est le prix : le Beem On 500 Wc produit autant pour ${GAP_BEEM} € de moins (en précommande chez Beem, ${PRODUCTS['beem-on-500w'].availabilityNote}, ou livré en quelques jours chez Leroy Merlin)`,
                   'Votre balcon est étroit : le panneau mesure 1,87 × 1,17 m',
                   'Vous voulez un kit 100 % français : le micro-onduleur ne l\'est pas',
                   'Vous êtes exposé nord ou très ombragé : le surcoût ne sera jamais amorti',
@@ -305,7 +313,7 @@ export default function SunethicAvisPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire pas cher&nbsp;: Beem vs Sunethic vs Sunology GO</h3>
                   <p className="text-xs text-charcoal-light mt-1">Le F500 face aux deux autres kits les moins chers du march&eacute;</p>
                 </Link>
-                <Link href="/guide/checklist-avant-achat-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#checklist" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Checklist avant d&apos;acheter un kit solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les points &agrave; v&eacute;rifier avant de commander</p>
                 </Link>

@@ -5,17 +5,25 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { NewsletterBanner } from '@/components/ui/NewsletterBanner';
 import { withCanonicalOg } from '@/lib/metadata';
 import { OuAcheter } from '@/components/ui/OuAcheter';
+import { AffLink } from '@/components/ui/AffLink';
 import { BUY } from '@/lib/affiliate';
-import { KWH_PRICE_EUR, KWH_PRICE_LABEL } from '@/lib/pricing';
+import { KWH_PRICE_EUR, KWH_PRICE_LABEL, KWH_PRICE_SHORT, AUTOCONSO_STANDARD, AUTOCONSO_BATTERY, calculateProductionKwh } from '@/lib/pricing';
 
 // Tarif de rachat EDF OA cité dans l'article (1,1 c€/kWh) comparé au tarif réglementé en vigueur.
 const RACHAT_OA = 0.011;
 const RATIO = Math.round(KWH_PRICE_EUR / RACHAT_OA);
 const TARIF_CTS = (Math.round(KWH_PRICE_EUR * 1000) / 10).toLocaleString('fr-FR');
+const fr = (n: number) => n.toLocaleString('fr-FR');
+// Hypothèse de revente « par l'absurde » : kit de 450 Wc à Lyon plein sud, méthode du site (pricing.ts).
+const PROD_450 = calculateProductionKwh({ kitPriceEur: 0, kitPowerWc: 450 });
+const AUTO_450 = Math.round(PROD_450 * AUTOCONSO_STANDARD);
+const SURPLUS_450 = PROD_450 - AUTO_450;
+const ECO_450 = Math.round(AUTO_450 * KWH_PRICE_EUR);
+const VENTE_450 = Math.round(SURPLUS_450 * RACHAT_OA * 100) / 100;
 
 export const metadata: Metadata = withCanonicalOg({
-  title: 'Linky et panneau solaire : injection, index, surplus (2026)',
-  description: 'Que voit vraiment le Linky avec un kit solaire ? Index injection vs soutirage, compteur qui tourne à l’envers (mythe), surplus cédé à Enedis : on explique.',
+  title: 'Linky et panneau solaire : injection, surplus et revente',
+  description: 'Ce que voit le Linky avec un kit solaire : index injection et soutirage, surplus cédé à Enedis, et pourquoi un kit de balcon ne peut pas revendre à EDF.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/blog/linky-panneau-solaire-injection',
   },
@@ -36,7 +44,15 @@ const faqData = [
   },
   {
     question: 'Mon surplus part gratuitement chez EDF ?',
-    answer: 'Pas chez EDF : chez Enedis, et seulement si vous l’avez déclaré ainsi. En CACSI (convention d’autoconsommation sans injection), vous vous engagez à ne rien injecter, grâce à un réglage « zéro injection » de l’onduleur, un compteur type Shelly, le boîtier du fabricant ou une batterie. Si votre kit renvoie du surplus, vous le déclarez en cession gratuite à Enedis (article L315-5 du Code de l’énergie, 3 kW maximum) : il part sur le réseau sans rémunération. Avec un contrat de revente EDF OA (1,1 c€/kWh depuis l’arrêté du 1er juin 2026), un kit 400 W rapporterait moins d’un euro par an. Dans tous les cas, l’objectif est d’autoconsommer un maximum.',
+    answer: 'Pas chez EDF : chez Enedis, et seulement si vous l’avez déclaré ainsi. En CACSI (convention d’autoconsommation sans injection), vous vous engagez à ne rien injecter, grâce à un réglage « zéro injection » de l’onduleur, un compteur type Shelly, le boîtier du fabricant ou une batterie. Si votre kit renvoie du surplus, vous le déclarez en cession gratuite à Enedis (article L315-5 du Code de l’énergie, 3 kW maximum en sortie d’onduleur) : il part sur le réseau sans rémunération. Dans tous les cas, l’objectif est d’autoconsommer un maximum.',
+  },
+  {
+    question: 'Peut-on revendre le surplus d’un kit solaire de balcon à EDF ?',
+    answer: `Non. Un kit branché sur une prise n’a ni raccordement producteur ni contrat d’achat : il relève de la CACSI ou de la cession gratuite du surplus, qui ne rapportent rien. Et même si c’était possible, au tarif de rachat de 1,1 c€/kWh HT fixé par l’arrêté du 1er juin 2026, un kit de 450 W à Lyon rapporterait environ ${fr(VENTE_450)} € par an, contre ${ECO_450} € d’économies grâce à l’autoconsommation.`,
+  },
+  {
+    question: 'Comment valoriser son surplus au lieu de l’injecter gratuitement ?',
+    answer: `En le consommant : programmer lave-linge, lave-vaisselle ou chauffe-eau aux heures de production, ou ajouter une batterie de balcon qui stocke le surplus de midi et le restitue le soir. Notre méthode passe alors de ${Math.round(AUTOCONSO_STANDARD * 100)} % à ${Math.round(AUTOCONSO_BATTERY * 100)} % d’autoconsommation, et chaque kWh stocké vaut ${KWH_PRICE_SHORT} au lieu de 0,011 € à la revente.`,
   },
   {
     question: 'Faut-il déclarer son kit solaire à Enedis ?',
@@ -52,10 +68,10 @@ export default function LinkyPanneauSolaireInjectionPage() {
   return (
     <>
       <SchemaArticle
-        title="Linky et panneau solaire : injection, index, surplus (2026)"
-        description="Que voit vraiment le Linky avec un kit solaire ? Index injection vs soutirage, CACSI ou cession du surplus à Enedis : tout compris en 10 minutes."
+        title="Linky et panneau solaire : injection, surplus et revente"
+        description="Ce que voit le Linky avec un kit solaire : index injection et soutirage, CACSI ou cession du surplus à Enedis, et pourquoi la revente à EDF est impossible."
         url="https://monbalconsolaire.fr/blog/linky-panneau-solaire-injection"
-        datePublished="2026-07-24" dateModified="2026-11-05"
+        datePublished="2026-07-24" dateModified="2026-12-01"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Linky et panneau solaire' }]} />
@@ -66,15 +82,15 @@ export default function LinkyPanneauSolaireInjectionPage() {
           <div className="mb-10">
             <div className="badge-amber mb-4 inline-block">Comprendre</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
-              Linky et panneau solaire : tout comprendre sur l&apos;injection, les index et le surplus
+              Linky et panneau solaire&nbsp;: injection, index, surplus et revente
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              &laquo;&nbsp;Est-ce que mon Linky va tourner &agrave; l&apos;envers&nbsp;?&nbsp;&raquo; &laquo;&nbsp;Mon surplus part-il gratuitement chez EDF&nbsp;?&nbsp;&raquo; &laquo;&nbsp;C&apos;est quoi l&apos;index injection&nbsp;?&nbsp;&raquo; Ce sont les trois questions que pose chaque d&eacute;butant. R&eacute;ponses factuelles, sans jargon.
+              &laquo;&nbsp;Est-ce que mon Linky va tourner &agrave; l&apos;envers&nbsp;?&nbsp;&raquo; &laquo;&nbsp;Mon surplus part-il gratuitement chez EDF&nbsp;?&nbsp;&raquo; &laquo;&nbsp;C&apos;est quoi l&apos;index injection&nbsp;?&nbsp;&raquo; &laquo;&nbsp;Puis-je revendre mon surplus&nbsp;?&nbsp;&raquo; Ce sont les questions que pose chaque d&eacute;butant. R&eacute;ponses factuelles, sans jargon.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>24 juillet 2026 &middot; Mis &agrave; jour le 5 novembre 2026</span>
+              <span>24 juillet 2026 &middot; Mis &agrave; jour le 1er d&eacute;cembre 2026</span>
               <span>&middot;</span>
-              <span>9 min de lecture</span>
+              <span>12 min de lecture</span>
             </div>
           </div>
 
@@ -86,6 +102,7 @@ export default function LinkyPanneauSolaireInjectionPage() {
               <li>&bull; Le mythe du &laquo;&nbsp;compteur qui tourne &agrave; l&apos;envers&nbsp;&raquo; ne s&apos;applique pas au Linky (num&eacute;rique et bidirectionnel)</li>
               <li>&bull; En CACSI, vous vous engagez &agrave; <strong>ne rien injecter</strong>&nbsp;; sinon, le surplus est <strong>c&eacute;d&eacute; gratuitement</strong> &agrave; Enedis, sans compensation</li>
               <li>&bull; Une <strong>d&eacute;claration &agrave; Enedis est obligatoire</strong> (CACSI ou cession du surplus), gratuite, en ligne</li>
+              <li>&bull; Un kit de balcon <strong>ne peut pas revendre</strong> son surplus &agrave; EDF&nbsp;; m&ecirc;me au tarif de rachat de 1,1&nbsp;c&euro;/kWh HT, un kit de 450&nbsp;W rapporterait &asymp;&nbsp;{fr(VENTE_450)}&nbsp;&euro;/an</li>
             </ul>
           </div>
 
@@ -182,7 +199,7 @@ export default function LinkyPanneauSolaireInjectionPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Le surplus&nbsp;: gratuit pour EDF ou pay&eacute; ?</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Trois sc&eacute;narios selon votre d&eacute;claration&nbsp;:
+                Deux sc&eacute;narios selon votre d&eacute;claration&nbsp;:
               </p>
               <div className="space-y-4 mb-6">
                 <div className="card-lg border-l-4 border-l-green">
@@ -199,20 +216,91 @@ export default function LinkyPanneauSolaireInjectionPage() {
                   </p>
                   <p className="text-xs text-stone">L&apos;index injection est relev&eacute; par Enedis mais ne donne lieu &agrave; aucun paiement. N&apos;injectez rien avant la mise en service par Enedis.</p>
                 </div>
+              </div>
+            </section>
+
+            <section id="revendre-surplus">
+              <h2 className="text-2xl font-extrabold mb-4">Peut-on revendre son surplus &agrave; EDF&nbsp;? Non</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">
+                C&apos;est la question qui revient avant chaque achat. Un kit branch&eacute; sur une prise n&apos;a <strong>ni raccordement producteur ni contrat d&apos;achat</strong>&nbsp;: il rel&egrave;ve de la CACSI ou de la cession gratuite du surplus, qui excluent toute r&eacute;mun&eacute;ration. L&apos;obligation d&apos;achat (EDF OA) ne concerne que les installations raccord&eacute;es comme producteur&nbsp;: pos&eacute;es par un installateur RGE, avec attestation Consuel et contrat d&apos;achat. On sort alors compl&egrave;tement du kit de balcon.
+              </p>
+              <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
+                <table className="w-full text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-green/20 bg-cream/50">
+                      <th className="p-3 text-left font-bold">Crit&egrave;re</th>
+                      <th className="p-3 text-left font-bold">Kit de balcon (CACSI ou cession gratuite)</th>
+                      <th className="p-3 text-left font-bold">Installation raccord&eacute;e avec EDF OA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ['Raccordement', 'Prise 230 V du logement', 'Raccordement producteur Enedis'],
+                      ['Installateur RGE', 'Non requis', 'Obligatoire'],
+                      ['Consuel', 'Dispense possible pour un kit assemblé conforme à la norme NF EN 50549-1-4 (attestation)', 'Attestation obligatoire'],
+                      ['Démarche', 'Déclaration en ligne sur Enedis-Connect, gratuite', 'Dossier de raccordement complet'],
+                      ['Surplus', 'Aucun (CACSI) ou cédé gratuitement à Enedis', 'Racheté 1,1 c€/kWh HT (demandes depuis le 5 juin 2026)'],
+                      ['Prime à l’autoconsommation', 'Jamais éligible', 'Supprimée (0-100 kWc) pour les demandes complètes de raccordement déposées depuis le 5 juin 2026'],
+                    ].map(([c, kit, oa], i) => (
+                      <tr key={c} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
+                        <td className="p-3 font-semibold text-xs">{c}</td>
+                        <td className="p-3 text-xs text-charcoal-light">{kit}</td>
+                        <td className="p-3 text-xs text-charcoal-light">{oa}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 className="text-lg font-bold mb-2">Le tarif de rachat 2026&nbsp;: 1,1&nbsp;c&euro;/kWh</h3>
+              <p className="text-charcoal-light leading-relaxed mb-4">
+                L&apos;<a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054190669" target="_blank" rel="noopener noreferrer" className="text-green hover:underline">arr&ecirc;t&eacute; du 1er juin 2026</a> (JO du 4 juin 2026) fixe un tarif unique de rachat du surplus de <strong>1,1&nbsp;c&euro;/kWh HT</strong> pour les demandes d&eacute;pos&eacute;es depuis le 5 juin 2026, index&eacute; de 2&nbsp;% par an&nbsp;: il n&apos;y a plus de grille r&eacute;vis&eacute;e chaque trimestre. Le m&ecirc;me arr&ecirc;t supprime la prime &agrave; l&apos;autoconsommation pour les installations de 0 &agrave; 100&nbsp;kWc dont la demande compl&egrave;te de raccordement est d&eacute;pos&eacute;e &agrave; partir du 5 juin 2026 (les demandes ant&eacute;rieures gardent l&apos;ancien r&eacute;gime). Un kit sur prise n&apos;a de toute fa&ccedil;on jamais &eacute;t&eacute; &eacute;ligible &agrave; cette prime.
+              </p>
+
+              <h3 className="text-lg font-bold mb-2">Le calcul, par l&apos;absurde</h3>
+              <p className="text-charcoal-light leading-relaxed mb-4">
+                Supposons qu&apos;un kit de <strong>450&nbsp;Wc &agrave; Lyon, plein sud</strong>, puisse revendre son surplus&nbsp;:
+              </p>
+              <div className="grid md:grid-cols-2 gap-4 mb-4">
+                <div className="card-lg border-l-4 border-l-green">
+                  <h4 className="font-bold text-sm mb-3 text-green">Autoconsommation</h4>
+                  <ul className="text-xs text-charcoal-light space-y-1.5">
+                    <li className="flex justify-between gap-2"><span>Production annuelle</span><span className="font-mono">{fr(PROD_450)} kWh</span></li>
+                    <li className="flex justify-between gap-2"><span>Autoconsomm&eacute;e ({Math.round(AUTOCONSO_STANDARD * 100)}&nbsp;%)</span><span className="font-mono">{fr(AUTO_450)} kWh</span></li>
+                    <li className="flex justify-between gap-2"><span>Tarif &eacute;vit&eacute;</span><span className="font-mono">{KWH_PRICE_LABEL}</span></li>
+                    <li className="flex justify-between gap-2 font-bold"><span>&Eacute;conomies</span><span className="font-mono text-green">{ECO_450}&nbsp;&euro;/an</span></li>
+                  </ul>
+                </div>
                 <div className="card-lg border-l-4 border-l-amber">
-                  <h3 className="font-bold text-base mb-2">Sc&eacute;nario 3 &mdash; Contrat de revente EDF OA</h3>
-                  <p className="text-sm text-charcoal-light leading-relaxed mb-2">
-                    Vous avez sign&eacute; un contrat de vente de surplus avec <strong>EDF OA</strong>. D&egrave;s lors, chaque kWh inject&eacute; est pay&eacute; au tarif en vigueur&nbsp;: <strong>1,1&nbsp;c&euro;/kWh</strong> depuis l&apos;arr&ecirc;t&eacute; du 1er juin 2026 pour les nouvelles installations.
-                  </p>
-                  <p className="text-xs text-stone">
-                    Pour un kit 400&nbsp;W &agrave; Paris (sud)&nbsp;: production annuelle &asymp; 415&nbsp;kWh &rarr; autoconso 85&nbsp;% = 353&nbsp;kWh autoconsomm&eacute;s + 62&nbsp;kWh inject&eacute;s &rarr; <strong>revente&nbsp;: 0,68&nbsp;&euro;/an</strong>. A peine rentable.
-                  </p>
+                  <h4 className="font-bold text-sm mb-3 text-amber-dark">Revente du surplus (hypoth&eacute;tique)</h4>
+                  <ul className="text-xs text-charcoal-light space-y-1.5">
+                    <li className="flex justify-between gap-2"><span>Surplus inject&eacute;</span><span className="font-mono">{fr(SURPLUS_450)} kWh</span></li>
+                    <li className="flex justify-between gap-2"><span>Tarif de rachat</span><span className="font-mono">0,011&nbsp;&euro;/kWh HT</span></li>
+                    <li className="flex justify-between gap-2 font-bold"><span>Recette</span><span className="font-mono">{fr(VENTE_450)}&nbsp;&euro;/an</span></li>
+                  </ul>
                 </div>
               </div>
               <div className="card-lg bg-amber-pale/30 border-amber/10">
                 <p className="text-sm text-charcoal-light leading-relaxed">
-                  <strong>Verdict&nbsp;:</strong> avec 1,1&nbsp;c&euro;/kWh de tarif de rachat contre {TARIF_CTS}&nbsp;c&euro;/kWh de tarif EDF Base, chaque kWh autoconsomm&eacute; vaut <strong>{RATIO}&times; plus</strong> qu&apos;un kWh revendu. Ne cherchez pas &agrave; maximiser l&apos;injection &mdash; maximisez l&apos;autoconsommation. C&apos;est l&agrave; que se construit la <Link href="/blog/combien-rapporte-panneau-solaire-balcon" className="text-green hover:underline">rentabilit&eacute; r&eacute;elle du kit</Link>.
+                  <strong>Verdict&nbsp;:</strong> avec 1,1&nbsp;c&euro;/kWh de tarif de rachat contre {TARIF_CTS}&nbsp;c&euro;/kWh de tarif EDF Base, chaque kWh autoconsomm&eacute; vaut <strong>{RATIO}&times; plus</strong> qu&apos;un kWh revendu. Ne cherchez pas &agrave; maximiser l&apos;injection&nbsp;: maximisez l&apos;autoconsommation. C&apos;est l&agrave; que se construit la <Link href="/blog/combien-rapporte-panneau-solaire-balcon" className="text-green hover:underline">rentabilit&eacute; r&eacute;elle du kit</Link>.
                 </p>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-extrabold mb-4">Que faire du surplus, alors&nbsp;?</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">
+                Si votre index injection grimpe, votre kit produit plus que ce que vous consommez en journ&eacute;e. Deux leviers pour r&eacute;cup&eacute;rer ces kWh&nbsp;:
+              </p>
+              <div className="space-y-3">
+                <div className="card border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm mb-1">D&eacute;caler les appareils &eacute;nergivores</h3>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Lave-linge, lave-vaisselle, chauffe-eau&nbsp;: programmez-les aux heures de production. Une prise connect&eacute;e programmable suffit. C&apos;est le levier le plus rentable si vous &ecirc;tes chez vous en journ&eacute;e (t&eacute;l&eacute;travail, retraite).</p>
+                </div>
+                <div className="card border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm mb-1">Ajouter une batterie de balcon</h3>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Elle stocke le surplus de midi et le restitue le soir&nbsp;: notre m&eacute;thode passe de {Math.round(AUTOCONSO_STANDARD * 100)}&nbsp;% &agrave; {Math.round(AUTOCONSO_BATTERY * 100)}&nbsp;% d&apos;autoconsommation. Pertinent si vous consommez surtout le soir. Exemple&nbsp;: <AffLink item={BUY.solarflow800Pro2} position="mid_article">Zendure SolarFlow 800 Pro 2</AffLink> (1,92&nbsp;kWh). Notre <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">comparatif des kits avec batterie</Link> d&eacute;taille les options.</p>
+                </div>
               </div>
             </section>
 
@@ -332,9 +420,9 @@ export default function LinkyPanneauSolaireInjectionPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/blog/revendre-surplus-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Peut-on revendre son surplus &agrave; EDF depuis un balcon&nbsp;?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">CACSI, cession du surplus ou EDF OA, tarif 1,1&nbsp;c&euro;/kWh, calcul r&eacute;el&nbsp;: la r&eacute;ponse d&eacute;taill&eacute;e</p>
+                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kits solaires avec batterie 2026</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Stocker le surplus au lieu de le c&eacute;der gratuitement</p>
                 </Link>
                 <Link href="/guide/optimiser-autoconsommation-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Autoconsommation solaire&nbsp;: comment &ccedil;a marche concr&egrave;tement&nbsp;?</h3>
@@ -382,7 +470,7 @@ export default function LinkyPanneauSolaireInjectionPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed">
-                <strong>Sources&nbsp;:</strong> Enedis, documentation technique Linky (janvier 2026), arr&ecirc;t&eacute; tarifaire EDF OA du 1er juin 2026, d&eacute;cret n&deg; 2021-1301 du 6 octobre 2021 relatif &agrave; l&apos;autoconsommation. Code de l&apos;&eacute;nergie, articles L315-5 et D315-10&nbsp;; Enedis, &laquo;&nbsp;Autoconsommer la totalit&eacute; de l&apos;&eacute;nergie produite par vos panneaux&nbsp;&raquo; (consult&eacute; le 5 novembre 2026). Tarif EDF Base&nbsp;: {KWH_PRICE_LABEL}.{' '}
+                <strong>Sources&nbsp;:</strong> Enedis, documentation technique Linky (janvier 2026), arr&ecirc;t&eacute; du 1er juin 2026 (JO du 4 juin 2026&nbsp;: tarif de rachat du surplus 1,1&nbsp;c&euro;/kWh HT, suppression de la prime &agrave; l&apos;autoconsommation), d&eacute;cret n&deg; 2021-1301 du 6 octobre 2021 relatif &agrave; l&apos;autoconsommation. Code de l&apos;&eacute;nergie, articles L315-5 et D315-10&nbsp;; Enedis, &laquo;&nbsp;Autoconsommer la totalit&eacute; de l&apos;&eacute;nergie produite par vos panneaux&nbsp;&raquo; (consult&eacute; le 5 novembre 2026). Tarif EDF Base&nbsp;: {KWH_PRICE_LABEL}.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus sur notre m&eacute;thode</Link>.
                 {' '}<strong>Transparence&nbsp;:</strong> certains liens de cette page sont des liens affili&eacute;s. Si vous achetez via ces liens, nous percevons une commission sans surco&ucirc;t pour vous. Cela n&apos;influence pas nos analyses.
               </p>

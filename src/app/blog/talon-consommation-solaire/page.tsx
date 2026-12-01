@@ -20,13 +20,25 @@ import {
   calculateROIYears,
   yearFactor,
 } from '@/lib/pricing';
-import { PRODUCTS, priceLabel } from '@/data/products';
+import { PRODUCTS, priceLabel, availabilityBadge } from '@/data/products';
 
 // Tous les montants sont calculés avec le tarif de pricing.ts (aucun prix du kWh en dur).
 const fr = (n: number) => n.toLocaleString('fr-FR');
 /** Coût annuel d'une puissance permanente (W) au tarif réglementé. */
 const costPerYear = (w: number, hoursPerDay = 24) => Math.round((w * hoursPerDay * 365 * KWH_PRICE_EUR) / 1000);
 const kwhCost = (kwh: number) => Math.round(kwh * KWH_PRICE_EUR);
+/** Consommation annuelle (kWh) et coût (€, 2 décimales) d'une veille permanente de w watts. */
+const veilleKwh = (w: number) => Math.round(w * 8.76 * 10) / 10;
+const veilleEur = (w: number) => (Math.round(w * 8.76 * KWH_PRICE_EUR * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// Consommation en veille relevée sur fiches techniques et mesures d'utilisateurs (juillet 2026).
+const veilleData = [
+  { kit: 'Sunology PLAY', detail: 'Micro-onduleur MX500, Wi-Fi intégré', min: 0.05, max: 0.05, prefix: '< ', note: 'Fiche MX500 : moins de 50 mW la nuit' },
+  { kit: 'Sunethic F500', detail: 'APsystems EZ1-H, Wi-Fi intégré', min: 0.5, max: 0.5, prefix: '~', note: 'Module Wi-Fi maintenu actif' },
+  { kit: 'DualSun PREASY', detail: 'Hoymiles HMS-400 + passerelle DTU-Lite', min: 1.3, max: 1.3, prefix: '~', note: 'La passerelle consomme ~1 W en permanence' },
+  { kit: 'Beem On', detail: 'Micro-onduleur + Beembox', min: 1.5, max: 2, prefix: '~', note: 'Beembox alimentée 24 h/24 (suivi Linky)' },
+  { kit: 'Batterie de balcon (Zendure, EcoFlow)', detail: 'Hub de gestion + Wi-Fi', min: 2, max: 4, prefix: '~', note: 'Hub actif en permanence : il pilote aussi la restitution de nuit' },
+];
 
 const PLAY = PRODUCTS['sunology-play'];
 const BEEM = PRODUCTS['beem-on-500w'];
@@ -58,7 +70,7 @@ const ecoZenYear3 = Math.round(ecoZenEx * yearFactor(3));
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Talon de consommation : le calculer et l\'effacer au solaire',
-  description: 'Qu\'est-ce que le talon de consommation, comment le mesurer avec Linky, et comment un kit solaire de balcon peut le couvrir entièrement. Méthode pas à pas.',
+  description: 'Mesurer son talon de consommation avec Linky, le réduire, le couvrir avec un kit solaire de balcon, et ce que le kit consomme lui-même en veille.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/blog/talon-consommation-solaire',
   },
@@ -89,6 +101,14 @@ const faqData = [
     question: 'Le talon existe-t-il la nuit aussi ?',
     answer: 'Oui, c\'est même là qu\'il est le plus visible : frigo, congélateur, box internet, VMC, veilles. Votre Linky montre la consommation la plus basse entre 2h et 5h du matin. Sans batterie, un panneau solaire ne couvre pas ce talon nocturne. Avec une batterie de balcon (Zendure SolarFlow 800 Pro 2, EcoFlow STREAM Ultra…), vous stockez le surplus du jour pour alimenter le talon de nuit.',
   },
+  {
+    question: 'Un kit solaire consomme-t-il de l\'électricité la nuit ?',
+    answer: `Oui, très peu. Un micro-onduleur avec Wi-Fi absorbe en général 0,05 à 0,5 W la nuit, soit au plus ${veilleKwh(0.5)} kWh et ${veilleEur(0.5)} € par an à ${KWH_PRICE_LABEL}. Une passerelle ou une box de suivi ajoute 1 à 2 W, un hub de batterie 2 à 4 W (jusqu'à ${veilleEur(4)} € par an). C'est négligeable face à la production d'un kit.`,
+  },
+  {
+    question: 'Faut-il débrancher son kit solaire la nuit ?',
+    answer: `Non. Pour un kit simple, le gain serait de quelques centimes à ${veilleEur(0.5)} € par an, et les branchements répétés usent la fiche et la prise. Pour une box de suivi type Beembox, la couper casse le suivi de consommation. Pour une batterie, c'est contre-productif : c'est la nuit qu'elle restitue l'énergie stockée.`,
+  },
 ];
 
 const appareils = [
@@ -107,10 +127,10 @@ export default function TalonConsommationPage() {
     <>
       <SchemaArticle
         title="Talon de consommation : comment le calculer et l'effacer avec le solaire"
-        description="Guide complet sur le talon de consommation et comment un kit solaire de balcon peut le couvrir."
+        description="Mesurer son talon de consommation, le réduire, le couvrir avec un kit solaire de balcon, et consommation en veille du kit lui-même."
         url="https://monbalconsolaire.fr/blog/talon-consommation-solaire"
         datePublished="2026-05-10"
-        dateModified="2026-11-23"
+        dateModified="2026-12-01"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Talon de consommation' }]} />
@@ -127,9 +147,9 @@ export default function TalonConsommationPage() {
               Le talon de consommation, c&apos;est l&apos;électricité que votre foyer brûle <strong>en permanence</strong>, même quand vous dormez. Frigo, box internet, VMC, veilles : ça tourne 24h/24 et ça vous coûte <strong>environ {kwhCost(1300)} à {kwhCost(3500)} € par an</strong> sans que vous le voyiez. Bonne nouvelle : c&apos;est exactement ce qu&apos;un kit solaire de balcon peut couvrir.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>10 mai 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span>
+              <span>10 mai 2026 &middot; Mis &agrave; jour le 1er d&eacute;cembre 2026</span>
               <span>&middot;</span>
-              <span>10 min de lecture</span>
+              <span>13 min de lecture</span>
             </div>
           </div>
 
@@ -141,6 +161,7 @@ export default function TalonConsommationPage() {
               <li>&bull; Vous pouvez le mesurer en 2 minutes avec votre <strong>compteur Linky</strong></li>
               <li>&bull; Un kit solaire de 400-460 W <strong>couvre le talon moyen</strong> pendant les heures ensoleillées</li>
               <li>&bull; Avec une batterie, vous effacez aussi le talon <strong>de nuit</strong></li>
+              <li>&bull; Le kit lui-m&ecirc;me consomme <strong>0,05 &agrave; 4&nbsp;W</strong> en veille selon l&apos;&eacute;quipement&nbsp;: inutile de le d&eacute;brancher la nuit</li>
             </ul>
           </div>
 
@@ -320,7 +341,7 @@ export default function TalonConsommationPage() {
                     </div>
                   </div>
                   <p className="text-sm text-charcoal-light leading-relaxed mb-2">
-                    Un kit mono-panneau suffit : <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">Sunology PLAY</Link> (ex-PLAY 2, {PLAY.powerWc}&nbsp;W, {priceLabel('sunology-play')}) ou <Link href="/avis/beem-on-500w" className="text-green hover:underline font-semibold">Beem On 500 Wc</Link> ({priceLabel('beem-on-500w')}, en précommande, expédition à partir de décembre 2026). Production moyenne de 150-200 W en journée, pile sur votre talon.
+                    Un kit mono-panneau suffit : <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">Sunology PLAY</Link> (ex-PLAY 2, {PLAY.powerWc}&nbsp;W, {priceLabel('sunology-play')}) ou <Link href="/avis/beem-on-500w" className="text-green hover:underline font-semibold">Beem On 500 Wc</Link> ({priceLabel('beem-on-500w')}, {availabilityBadge('beem-on-500w')?.toLowerCase() ?? 'disponible'}). Production moyenne de 150-200 W en journée, pile sur votre talon.
                   </p>
                   <p className="text-xs text-stone">ROI estimé (Lyon, plein sud, 85 % autoconsommés) : {fr(roiBeem)}-{fr(roiPlay)} ans · Économies : {ecoBeem}-{ecoPlay} €/an la 1<sup>re</sup> année</p>
                 </div>
@@ -381,6 +402,48 @@ export default function TalonConsommationPage() {
               </div>
               <p className="text-charcoal-light leading-relaxed mt-4 text-sm">
                 <strong>Notre recommandation :</strong> si vous êtes absent la journée et consommez surtout le soir/nuit, la batterie fait sens. Si vous êtes souvent chez vous (télétravail, retraite), un kit sans batterie suffit car vous autoconsommez déjà pendant la production.
+              </p>
+            </section>
+
+            <section id="veille-kit">
+              <h2 className="text-2xl font-extrabold mb-4">Et le kit lui-m&ecirc;me&nbsp;: combien consomme-t-il en veille&nbsp;?</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">
+                Branch&eacute; sur une prise, un kit reste aliment&eacute; la nuit. Le <Link href="/blog/micro-onduleur-solaire-fonctionnement" className="text-green hover:underline font-semibold">micro-onduleur</Link> n&apos;injecte plus rien mais reste en veille&nbsp;: il surveille la tension du panneau pour red&eacute;marrer au lever du soleil, et maintient sa liaison Wi-Fi ou Bluetooth avec l&apos;application. Selon les fiches APsystems, l&apos;&eacute;lectronique de conversion consomme moins de 20&nbsp;mW&nbsp;; c&apos;est le module de communication (0,3 &agrave; 0,5&nbsp;W) et, le cas &eacute;ch&eacute;ant, la passerelle, la box de suivi ou le hub de batterie qui p&egrave;sent. Ce petit talon s&apos;ajoute au v&ocirc;tre.
+              </p>
+              <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
+                <table className="w-full text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-green/20 bg-cream/50">
+                      <th className="p-3 text-left font-bold">Kit</th>
+                      <th className="p-3 text-left font-bold">Veille</th>
+                      <th className="p-3 text-left font-bold">kWh/an</th>
+                      <th className="p-3 text-left font-bold">Co&ucirc;t/an</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {veilleData.map((v, i) => (
+                      <tr key={v.kit} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
+                        <td className="p-3">
+                          <span className="font-semibold">{v.kit}</span>
+                          <span className="block text-xs text-stone">{v.detail}&nbsp;&middot; {v.note}</span>
+                        </td>
+                        <td className="p-3 font-mono text-xs whitespace-nowrap">{v.prefix}{v.min === v.max ? fr(v.min) : `${fr(v.min)}-${fr(v.max)}`}&nbsp;W</td>
+                        <td className="p-3 font-mono text-xs whitespace-nowrap">{v.min === v.max ? `${v.prefix}${fr(veilleKwh(v.min))}` : `${fr(veilleKwh(v.min))}-${fr(veilleKwh(v.max))}`}</td>
+                        <td className="p-3 font-mono text-xs whitespace-nowrap">{v.min === v.max ? `${v.prefix}${veilleEur(v.min)}` : `${veilleEur(v.min)}-${veilleEur(v.max)}`}&nbsp;&euro;</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-stone mb-4">Fiches techniques des fabricants et mesures d&apos;utilisateurs avec prise connect&eacute;e (relev&eacute;s de juillet 2026). Les valeurs varient avec le firmware et la qualit&eacute; du signal Wi-Fi. Tarif {KWH_PRICE_LABEL}.</p>
+              <h3 className="font-bold text-lg mb-2">Faut-il d&eacute;brancher le kit la nuit&nbsp;?</h3>
+              <ul className="text-sm text-charcoal-light space-y-2 mb-4">
+                <li>&bull; <strong>Kit simple&nbsp;:</strong> non. Le gain ne d&eacute;passe pas {veilleEur(0.5)}&nbsp;&euro; par an, et brancher-d&eacute;brancher chaque jour use la fiche et la prise.</li>
+                <li>&bull; <strong>Kit avec box de suivi (Beembox)&nbsp;:</strong> non plus. La box suit votre consommation Linky la nuit&nbsp;: c&apos;est justement elle qui mesure votre talon.</li>
+                <li>&bull; <strong>Batterie de balcon&nbsp;:</strong> surtout pas. Le hub consomme 2 &agrave; 4&nbsp;W, mais c&apos;est la nuit qu&apos;il restitue l&apos;&eacute;nergie stock&eacute;e pour couvrir votre talon.</li>
+              </ul>
+              <p className="text-charcoal-light leading-relaxed text-sm">
+                <strong>Pour mesurer&nbsp;:</strong> branchez une prise connect&eacute;e avec mesure (Tapo P110, Shelly Plug) entre le kit et la prise murale et lisez la valeur entre 23&nbsp;h et 6&nbsp;h. Plus de 2&nbsp;W la nuit pour un kit simple sans box&nbsp;: un composant consomme anormalement, contactez le fabricant. Notre comparatif des <Link href="/blog/prises-connectees-suivi-solaire" className="text-green hover:underline">prises connect&eacute;es pour le suivi solaire</Link> d&eacute;taille les mod&egrave;les.
               </p>
             </section>
 
@@ -450,17 +513,17 @@ export default function TalonConsommationPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Combien rapporte un panneau solaire de balcon ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Calcul réel de rentabilité par ville et par kit</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu : que faire ?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Pourquoi 0 W au Linky est souvent une bonne nouvelle</p>
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon kit produit moins que pr&eacute;vu&nbsp;: le diagnostic</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Pourquoi 0&nbsp;W au Linky est souvent une bonne nouvelle</p>
                 </Link>
                 <Link href="/guide/orientation-panneau-solaire-balcon#est-ouest" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Balcon est/ouest : pourquoi c&apos;est mieux pour le talon</h3>
                   <p className="text-xs text-charcoal-light mt-1">Production &eacute;tal&eacute;e = autoconsommation naturelle 50-60 %</p>
                 </Link>
-                <Link href="/blog/consommation-veille-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire balcon : combien &ccedil;a consomme en veille ?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Micro-onduleur, Beembox, WiFi : 0,5&ndash;4&nbsp;W selon le syst&egrave;me &mdash; impact r&eacute;el sur le ROI</p>
+                <Link href="/blog/prises-connectees-suivi-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Prises connect&eacute;es pour le suivi solaire</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Mesurer la production du kit et sa consommation en veille</p>
                 </Link>
               </div>
             </section>
@@ -484,7 +547,7 @@ export default function TalonConsommationPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed">
-                <strong>Méthodologie :</strong> données de consommation ADEME, fiches techniques constructeurs, relevés Linky communautaires forum-photovoltaique.fr (mai 2026). Tarif EDF Base 6 kVA en vigueur : {KWH_PRICE_LABEL}. Prix des kits vérifiés le 5 novembre 2026.{' '}
+                <strong>Méthodologie :</strong> données de consommation ADEME, fiches techniques constructeurs (APsystems EZ1-H, Sunology MX500, Hoymiles DTU-Lite, Zendure), relevés Linky communautaires forum-photovoltaique.fr (mai 2026). Tarif EDF Base 6 kVA en vigueur : {KWH_PRICE_LABEL}. Prix des kits vérifiés le 5 novembre 2026.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus sur notre méthode</Link>.
                 {' '}<strong>Transparence&nbsp;:</strong> certains liens de cette page sont des liens affili&eacute;s. Si vous achetez via ces liens, nous percevons une commission sans surco&ucirc;t pour vous. Cela n&apos;influence pas nos analyses.
               </p>

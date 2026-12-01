@@ -55,7 +55,7 @@ const faqData = (sunologyBlackFriday: boolean) => [
   {
     question: 'Comment fonctionne le parrainage Sunology ?',
     answer:
-      'Le programme S-Club de Sunology offre 7% de remise sur la première commande du filleul. Le parrain reçoit 3% du montant acheté par son filleul en Sunopoints, convertibles en carte cadeau ou en remise Sunology. Il suffit de choisir un parrain membre de la communauté Sunology au moment de la commande.',
+      'Le programme S-Club de Sunology offre 7% de remise sur la première commande du filleul. Le parrain reçoit 3% du montant acheté par son filleul en Sunopoints, convertibles à tout moment en chèques cadeaux ou en remises Sunology. Pas besoin de connaître un client : sur la page parrainage de sunology.eu, on entre son adresse et on choisit un parrain proche de chez soi (vérifié le 1er décembre 2026). La page n’indique ni date de fin, ni règle de cumul avec un code promo : vérifiez la remise au panier.',
   },
   {
     question: 'Les codes Sunology au format SUN_ trouvés en ligne sont-ils valables ?',
@@ -182,8 +182,9 @@ const sunologyOffers: Offer[] = [
   {
     label: 'Parrainage S-Club : -7% sur la 1re commande',
     detail:
-      'Le filleul obtient 7% de remise sur sa première commande en choisissant un parrain membre de la communauté Sunology. Le parrain touche 3% du montant en Sunopoints. Utile hors période de promo : vérifiez au panier si la remise se cumule avec l’opération en cours.',
+      'Le filleul obtient 7% de remise sur sa première commande en choisissant un parrain membre de la communauté Sunology. Le parrain touche 3% du montant en Sunopoints. Utile hors période de promo : vérifiez au panier si la remise se cumule avec l’opération en cours. Détails dans la section parrainage ci-dessous.',
     status: 'active',
+    verified: '01/12/2026',
     source: 'sunology.eu (page parrainage)',
     sourceUrl: 'https://sunology.eu/pages/parrainage',
   },
@@ -318,6 +319,7 @@ export default function CodesPromoPage() {
         <nav className="flex flex-wrap gap-2 text-sm mb-10" aria-label="Sommaire">
           <a href="#black-friday" className="badge-green">Black Friday 2026</a>
           <a href="#sunology" className="badge-green">Sunology</a>
+          <a href="#parrainage-sunology" className="badge-green">Parrainage Sunology</a>
           <a href="#sunethic" className="badge-amber">Sunethic</a>
           <a href="#beem" className="badge-amber">Beem</a>
           <a href="#ecoflow" className="badge-amber">EcoFlow</a>
@@ -381,6 +383,33 @@ export default function CodesPromoPage() {
             </p>
           </section>
 
+          {/* PARRAINAGE SUNOLOGY : conditions relevées sur sunology.eu/pages/parrainage le 01/12/2026 */}
+          <section id="parrainage-sunology" className="scroll-mt-24">
+            <h2 className="text-2xl font-extrabold mb-4">Parrainage Sunology&nbsp;: comment &ccedil;a marche</h2>
+            <p className="text-charcoal-light leading-relaxed mb-4">
+              Le parrainage Sunology passe par le <strong>S-Club</strong>, le programme de fid&eacute;lit&eacute; de la marque (Sunology pr&eacute;sente une &laquo;&nbsp;version&nbsp;2&nbsp;&raquo;). Voici ce qu&apos;affiche la <a href="https://sunology.eu/pages/parrainage" target="_blank" rel="noopener" className="text-green hover:underline">page parrainage de sunology.eu</a>, consult&eacute;e le 1er d&eacute;cembre 2026.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3 mb-6">
+              <div className="card border-l-4 border-l-green">
+                <h3 className="font-bold text-sm mb-1">Vous &ecirc;tes filleul</h3>
+                <p className="text-sm text-charcoal-light leading-relaxed"><strong>7&nbsp;% de remise sur votre premi&egrave;re commande.</strong> Pas besoin de conna&icirc;tre un client&nbsp;: sur la page parrainage, vous entrez votre adresse et choisissez un parrain Sunology proche de chez vous. Sur un PLAY &agrave; {PRODUCTS['sunology-play'].priceEur}&nbsp;&euro;, cela fait environ {Math.round(PRODUCTS['sunology-play'].priceEur * 0.07)}&nbsp;&euro; de moins, soit environ {Math.round(PRODUCTS['sunology-play'].priceEur * 0.93)}&nbsp;&euro;.</p>
+              </div>
+              <div className="card border-l-4 border-l-green">
+                <h3 className="font-bold text-sm mb-1">Vous &ecirc;tes d&eacute;j&agrave; client</h3>
+                <p className="text-sm text-charcoal-light leading-relaxed"><strong>3&nbsp;% du montant achet&eacute; par votre filleul</strong>, cr&eacute;dit&eacute;s en Sunopoints pour chaque parrainage valid&eacute;. Les Sunopoints se convertissent &agrave; tout moment en ch&egrave;ques cadeaux ou en remises Sunology. Pour obtenir votre lien&nbsp;: connectez-vous &agrave; votre espace client, puis cliquez sur &laquo;&nbsp;D&eacute;couvrir le S-Club&nbsp;&raquo;.</p>
+              </div>
+            </div>
+            <div className="card-lg bg-amber-pale/30 border-amber/10 text-sm text-charcoal-light leading-relaxed mb-4">
+              <h3 className="font-bold text-charcoal mb-2">Ce que la page ne pr&eacute;cise pas</h3>
+              <ul className="space-y-1">
+                <li>&bull; <strong>Aucune date de fin</strong> n&apos;est indiqu&eacute;e&nbsp;: le programme n&apos;est pas pr&eacute;sent&eacute; comme une op&eacute;ration limit&eacute;e dans le temps.</li>
+                <li>&bull; <strong>Le cumul avec un code promo</strong> (comme {SUNOLOGY_BLACKFRIDAY_CODE}) n&apos;est ni autoris&eacute; ni exclu par &eacute;crit.</li>
+                <li>&bull; <strong>Ni montant minimum, ni d&eacute;lai de validation</strong> d&apos;un parrainage, ni valeur en euros des Sunopoints.</li>
+              </ul>
+              <p className="mt-3">En pratique&nbsp;: comparez le total au panier avec et sans parrain avant de payer. Nous ne diffusons pas de lien de parrainage et ne touchons rien sur ce programme.</p>
+            </div>
+          </section>
+
           {/* OTHER BRANDS */}
           {otherBrands.map((b) => (
             <section key={b.id} id={b.id} className="scroll-mt-24">
@@ -409,7 +438,7 @@ export default function CodesPromoPage() {
               <li className="card border-l-4 border-l-green"><strong className="text-charcoal">Viser les temps forts :</strong> soldes d&apos;hiver et d&apos;&eacute;t&eacute;, French Days, rentr&eacute;e et surtout Black Friday. Les marques de kits balcon y concentrent leurs plus grosses remises.</li>
               <li className="card border-l-4 border-l-green"><strong className="text-charcoal">Utiliser le parrainage :</strong> si un proche a d&eacute;j&agrave; un kit Sunology, passez par lui (-7% pour vous, 3% pour lui) plut&ocirc;t que par un code trouv&eacute; sur un site de coupons.</li>
               <li className="card border-l-4 border-l-green"><strong className="text-charcoal">Comparer avec les grandes surfaces de bricolage :</strong> certains kits sont aussi vendus en GSB (Leroy Merlin, Castorama) ou sur Amazon, parfois &agrave; un prix diff&eacute;rent du site de la marque.</li>
-              <li className="card border-l-4 border-l-green"><strong className="text-charcoal">Choisir la bonne taille :</strong> un kit surdimensionn&eacute; co&ucirc;te plus cher qu&apos;il ne rapporte. Faites d&apos;abord le calcul avec notre <Link href="/calculateur" className="text-green font-semibold hover:underline">calculateur</Link> et consultez les <Link href="/blog/aides-subventions-panneau-solaire-balcon-2026" className="text-green font-semibold hover:underline">aides disponibles en 2026</Link>.</li>
+              <li className="card border-l-4 border-l-green"><strong className="text-charcoal">Choisir la bonne taille :</strong> un kit surdimensionn&eacute; co&ucirc;te plus cher qu&apos;il ne rapporte. Faites d&apos;abord le calcul avec notre <Link href="/calculateur" className="text-green font-semibold hover:underline">calculateur</Link> et consultez les <Link href="/guide/reglementation-panneau-solaire-balcon-2026" className="text-green font-semibold hover:underline">aides disponibles en 2026</Link>.</li>
             </ul>
           </section>
 

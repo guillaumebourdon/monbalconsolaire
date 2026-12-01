@@ -30,5 +30,5 @@
 - [Réglementation 2026](https://monbalconsolaire.fr/guide/reglementation-panneau-solaire-balcon-2026) : NF C 15-100, déclaration au gestionnaire de réseau, copropriété
 - [Déclaration CACSI Enedis](https://monbalconsolaire.fr/guide/declaration-cacsi-enedis-panneau-solaire)
 - [Installer un kit solaire de balcon](https://monbalconsolaire.fr/guide/installer-kit-solaire-balcon)
-- [Aides et TVA 2026](https://monbalconsolaire.fr/blog/aides-subventions-panneau-solaire-balcon-2026)
+- [Aides et TVA 2026](https://monbalconsolaire.fr/guide/reglementation-panneau-solaire-balcon-2026)
 - [Comment ça marche](https://monbalconsolaire.fr/comment-ca-marche)
