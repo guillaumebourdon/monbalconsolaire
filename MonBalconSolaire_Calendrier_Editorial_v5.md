@@ -155,8 +155,9 @@ Requête « kit solaire Leroy Merlin » forte ; s'appuyer sur avis/ikea-solstral
 
 ## Semaine 49 — 1-4 déc.
 
-### Mardi 01/12 — NOUVEL ARTICLE — AVIS
+### Mardi 01/12 — NOUVEL ARTICLE — AVIS — [x] publié
 **Beem On Duo 1000 W : avis** — slug `beem-on-duo-1000w` (vérifier disponibilité et prix sur beemenergy.fr).
+**01/12 :** sujet vérifié non dupliqué (aucune page ni entrée `products.ts` existante pour ce produit). `beemenergy.fr` inaccessible depuis cet environnement (même blocage réseau que la quasi-totalité des entrées du calendrier depuis le 2 octobre, confirmé par `curl` et `WebFetch` ce jour) : prix (858 €, soit exactement 2 × 429 € du Beem On 500W solo, aucune remise de volume) et statut « Précommande - Expédition à partir de décembre 2026 » recoupés par recherche web (fiche officielle indexée `kit-solaire-plug-and-play-beem-on-duo-1000w-sans-rallonge`, comparatif Sunethic qui cite le même prix). Specs secondaires (dimensions, poids, micro-onduleurs) reprises de l'avis déjà publié `beem-on-500w` (même matériel, doublé). Point réglementation ajouté : les 2 micro-onduleurs (550 W chacun, 1 100 W cumulés) dépassent le repère de 900 W par circuit si branchés ensemble — recommandation de 2 circuits distincts, ajoutée au tableau du guide réglementation. Situation Beem Energy (procédure de sauvegarde) : texte du 17/11 repris, en notant que l'échéance alors annoncée (~20/11/2026) est passée sans qu'aucune annonce publique plus récente n'ait été trouvée. ROI calculé via `pricing.ts` (858 €, 1 000 Wc : 4,7 ans, identique au solo, ~6 148 € sur 25 ans). 3 backlinks ajoutés (avis/beem-on-500w, comparatif/300w-vs-400w-vs-500w-puissance, guide/reglementation-panneau-solaire-balcon-2026).
 
 ### Jeudi 03/12 — NOUVEL ARTICLE — BLOG (saison) + codes-promo
 **Idées cadeaux solaires pour Noël (de 20 à 600 €)** — slug `idees-cadeaux-solaire-noel` — sélection Amazon + kits, par budget. Dans le même passage : codes-promo (fin Black Friday, offres de décembre).

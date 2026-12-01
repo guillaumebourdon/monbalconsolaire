@@ -57,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guide/declaration-cacsi-enedis-panneau-solaire`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Avis produits
+    { url: `${BASE_URL}/avis/beem-on-duo-1000w`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/beem-battery`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/sunology-vault`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/allpowers-bs2500-pro`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
