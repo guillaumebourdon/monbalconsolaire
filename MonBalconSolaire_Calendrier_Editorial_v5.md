@@ -1,5 +1,8 @@
 # Calendrier éditorial v5 — MonBalconSolaire (octobre → décembre 2026)
 
+> ## ⚠️ REMPLACÉ LE 01/12/2026 — lire d'abord CLAUDE.md, section « Stratégie éditoriale depuis le 01/12/2026 »
+> Audit trafic du 01/12 (`AUDIT-TRAFIC-2026-12-01.md`) : le rythme de 3 contenus par semaine n'a rien rapporté. **La routine tourne désormais le mardi seulement, 1 contenu au maximum**, dans 3 formats : avis d'un produit sorti dans les 30 derniers jours, duel « X vs Y » non couvert, contenu de saison publié avant le pic — sinon mise à jour factuelle (prix/dispo) ou rien. **Toutes les entrées datées ci-dessous à partir du 03/12 sont annulées.** Ne plus publier d'articles accessoires ni de blog généraliste ; ne plus faire de « MISE À JOUR SEO » de routine ; ne plus prolonger ce calendrier. Le Pipeline reste une liste d'idées, à filtrer avec ces règles.
+
 > Créé le 27 septembre 2026 (le v4 s'arrêtait au 28/08 : la routine n'avait plus rien à publier)
 > Rythme (**3 contenus par semaine depuis le 03/11/2026**, validé par Guillaume le 30/10) : **mardi = NOUVEL AVIS produit** · **jeudi = MISE À JOUR** (mise à jour SEO, codes promo, ou article de saison quand c'est indiqué) · **vendredi = NOUVEAU COMPARATIF** (« X vs Y » ou « meilleur … 2026 »). Avant : mardi = mise à jour SEO, jeudi = mise à jour, vendredi = seul nouvel article (7 nouveaux contenus en octobre, dont 1 avis).
 > Pourquoi (point du 30/10) : la page n°1 du site est un comparatif « X vs Y » (Zendure vs Sunology vs Beem, 22 des 58 clics Google d'octobre), suivie des avis produit ; les articles de blog généraux ramènent peu. Détail : ~/Desktop/missions-30-10/5-publications-mbs.md.
