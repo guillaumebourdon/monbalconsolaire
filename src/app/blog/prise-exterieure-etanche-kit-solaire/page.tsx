@@ -402,7 +402,7 @@ export default function PriseExterieureEtanchePage() {
                 <li><span className="text-amber-dark font-bold">&#10007;</span> Choisir une section de c&acirc;ble surdimensionn&eacute;e (2,5&nbsp;mm&sup2; &laquo;&nbsp;pro&nbsp;&raquo;) sans besoin r&eacute;el&nbsp;: un kit balcon consomme tr&egrave;s peu de courant.</li>
               </ul>
               <p className="text-sm text-charcoal-light leading-relaxed mt-3">
-                Pour le reste de l&apos;&eacute;quipement (fixation, wattm&egrave;tre, suivi de production), voir notre s&eacute;lection d&apos;<Link href="/blog/accessoires-kit-solaire-balcon" className="text-green hover:underline">accessoires pour kit solaire de balcon</Link>.
+                Pour le reste de l&apos;&eacute;quipement (fixation, wattm&egrave;tre, suivi de production), voir notre s&eacute;lection d&apos;<Link href="/accessoires" className="text-green hover:underline">accessoires pour kit solaire de balcon</Link>.
               </p>
             </section>
 

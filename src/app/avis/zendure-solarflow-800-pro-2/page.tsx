@@ -171,7 +171,7 @@ export default function ZendureSolarflow800Pro2Page() {
               Zendure SolarFlow 800 Pro 2 : avis, prix, ROI 2026
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Le <strong>Zendure SolarFlow 800 Pro 2</strong> prend la rel&egrave;ve du 800 Plus, &eacute;puis&eacute; chez Zendure depuis la mi-novembre 2026. M&ecirc;me batterie 1,92&nbsp;kWh, m&ecirc;me onduleur 800&nbsp;W, mais une nouveaut&eacute; de taille&nbsp;: une sortie de secours en cas de coupure. Fiche technique, prix v&eacute;rifi&eacute;s, calcul de rentabilit&eacute; et comparatif honn&ecirc;te avec son pr&eacute;d&eacute;cesseur.
+              Le <strong>Zendure SolarFlow 800 Pro 2</strong> prend la rel&egrave;ve du 800 Plus, &eacute;puis&eacute; chez Zendure depuis la mi-novembre 2026. M&ecirc;me batterie 1,92&nbsp;kWh, m&ecirc;me onduleur 800&nbsp;W, mais une nouveaut&eacute; de taille&nbsp;: une sortie de secours en cas de coupure. Fiche technique, prix v&eacute;rifi&eacute;s, calcul de rentabilit&eacute; et comparatif honn&ecirc;te avec son pr&eacute;d&eacute;cesseur. Pour un avis sur la marque elle-m&ecirc;me (gamme, garantie, SAV, avis clients), voir notre <Link href="/avis/zendure" className="text-green hover:underline">avis Zendure</Link>.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
               <span>24 novembre 2026</span>

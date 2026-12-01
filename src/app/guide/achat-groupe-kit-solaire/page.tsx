@@ -194,7 +194,7 @@ export default function AchatGroupePage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/guide/checklist-avant-achat-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#checklist" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Premier kit solaire : la checklist avant d&apos;acheter</h3>
                   <p className="text-xs text-charcoal-light mt-1">Orientation, prise, bail, copropri&eacute;t&eacute;, budget</p>
                 </Link>

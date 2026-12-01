@@ -275,7 +275,7 @@ export default function LampesSolairesPage() {
                 <li>&bull; <strong>Résistantes aux intempéries</strong> (avec bonne certification IP)</li>
               </ul>
               <p className="text-charcoal-light leading-relaxed">
-                Mais attention : toutes les lampes solaires ne se valent pas. Le marché est saturé de modèles chinois bas de gamme à 10-15 € qui grillent après 3 mois. L&apos;investissement intelligent se fait entre 25 et 60 € selon l&apos;usage. Et si vous cherchez d&apos;autres équipements pour votre balcon, découvrez nos <Link href="/blog/accessoires-kit-solaire-balcon" className="text-green font-semibold hover:underline">8 accessoires indispensables pour un kit solaire</Link>.
+                Mais attention : toutes les lampes solaires ne se valent pas. Le marché est saturé de modèles chinois bas de gamme à 10-15 € qui grillent après 3 mois. L&apos;investissement intelligent se fait entre 25 et 60 € selon l&apos;usage. Et si vous cherchez d&apos;autres équipements pour votre balcon, découvrez nos <Link href="/accessoires" className="text-green font-semibold hover:underline">8 accessoires indispensables pour un kit solaire</Link>.
               </p>
             </section>
 
@@ -445,7 +445,7 @@ export default function LampesSolairesPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles liés</h2>
               <div className="space-y-3">
-                <Link href="/blog/accessoires-kit-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/accessoires" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">8 accessoires indispensables</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les équipements pour optimiser votre installation solaire</p>
                 </Link>

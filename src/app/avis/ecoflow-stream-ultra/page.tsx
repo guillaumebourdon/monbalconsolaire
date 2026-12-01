@@ -398,13 +398,9 @@ export default function EcoflowStreamUltraPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis ALLPOWERS BS2500 PRO</h3>
                   <p className="text-xs text-charcoal-light mt-1">L&apos;autre batterie avec secours (2 400 W) : 2,6 kWh &agrave; 999 &euro;, mais aucun test ind&eacute;pendant</p>
                 </Link>
-                <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleure batterie solaire balcon 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">Toutes les solutions de stockage comparées : Zendure, Bluetti, Jackery, EcoFlow</p>
-                </Link>
-                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit avec ou sans batterie : lequel choisir ?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Sunology PLAY MAX, Beem Battery, EcoFlow : la rentabilité du stockage comparée</p>
                 </Link>
               </div>
             </section>

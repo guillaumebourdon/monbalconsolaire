@@ -249,7 +249,7 @@ export default function Bilan6MoisPage() {
                 Beaucoup de kits de balcon sont fix&eacute;s &agrave; la verticale sur le garde-corps. Toujours selon PVGIS pour Lyon plein sud, l&apos;irradiation annuelle re&ccedil;ue &agrave; 90&deg; est d&apos;environ <strong>1 130 kWh/m&sup2;</strong>, contre <strong>1 630 kWh/m&sup2;</strong> &agrave; 35&deg;. Mais elle est bien mieux r&eacute;partie : en vertical, d&eacute;cembre re&ccedil;oit environ 70 % de l&apos;irradiation de juillet, contre ~30 % &agrave; 35&deg;.
               </p>
               <p className="text-charcoal-light leading-relaxed text-sm">
-                Cons&eacute;quence : un panneau vertical produit moins sur l&apos;ann&eacute;e, mais son bilan d&apos;hiver est moins d&eacute;cevant. Un panneau inclin&eacute; produit davantage, surtout d&apos;avril &agrave; septembre. <Link href="/blog/panneau-solaire-hiver-production" className={extLink}>Production hivernale expliqu&eacute;e</Link>.
+                Cons&eacute;quence : un panneau vertical produit moins sur l&apos;ann&eacute;e, mais son bilan d&apos;hiver est moins d&eacute;cevant. Un panneau inclin&eacute; produit davantage, surtout d&apos;avril &agrave; septembre. <Link href="/blog/production-solaire-ete-vs-hiver" className={extLink}>Production hivernale expliqu&eacute;e</Link>.
               </p>
             </section>
 
@@ -279,7 +279,7 @@ export default function Bilan6MoisPage() {
                 </div>
               </div>
               <p className="text-xs text-stone mt-3">
-                Voir aussi notre <Link href="/blog/kit-solaire-balcon-avis-2026" className={extLink}>synth&egrave;se des avis utilisateurs 2026</Link>.
+                Voir aussi notre <Link href="/comparatif/meilleur-kit-solaire-2026" className={extLink}>synth&egrave;se des avis utilisateurs 2026</Link>.
               </p>
             </section>
 
@@ -288,7 +288,7 @@ export default function Bilan6MoisPage() {
               <div className="space-y-3">
                 <div className="card border-l-4 border-l-amber bg-amber-pale/10">
                   <h3 className="font-bold text-sm mb-1 text-amber-dark">L&apos;hiver d&eacute;courage</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">~{DEC} kWh en d&eacute;cembre, c&apos;est environ {Math.round(productionMensuelle[11].eur)} &euro; d&apos;&eacute;conomies sur le mois. Ce n&apos;est pas une panne : c&apos;est int&eacute;gr&eacute; au calcul annuel. <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className={extLink}>Que faire si votre kit produit moins que pr&eacute;vu</Link>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">~{DEC} kWh en d&eacute;cembre, c&apos;est environ {Math.round(productionMensuelle[11].eur)} &euro; d&apos;&eacute;conomies sur le mois. Ce n&apos;est pas une panne : c&apos;est int&eacute;gr&eacute; au calcul annuel. <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className={extLink}>Que faire si votre kit produit moins que pr&eacute;vu</Link>.</p>
                 </div>
                 <div className="card border-l-4 border-l-amber bg-amber-pale/10">
                   <h3 className="font-bold text-sm mb-1 text-amber-dark">L&apos;autoconsommation n&apos;est pas automatique</h3>
@@ -379,15 +379,11 @@ export default function Bilan6MoisPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Optimiser son autoconsommation au quotidien</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les astuces pour viser 85 % d&apos;autoconsommation</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-hiver-production" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Panneau solaire en hiver : quelle production ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Pourquoi d&eacute;cembre-janvier est d&eacute;cevant (et c&apos;est normal)</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Diagnostic si vos chiffres s&apos;&eacute;cartent des pr&eacute;visions</p>
-                </Link>
-                <Link href="/blog/kit-solaire-balcon-avis-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/meilleur-kit-solaire-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire balcon : tous les avis 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">Synth&egrave;se Trustpilot, forums et retours d&apos;utilisateurs</p>
                 </Link>

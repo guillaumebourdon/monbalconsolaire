@@ -255,7 +255,7 @@ export default function MicroOnduleurPage() {
                 ))}
               </div>
               <p className="text-sm text-charcoal-light leading-relaxed mt-4">
-                Autres points pratiques&nbsp;: aucune pi&egrave;ce mobile, donc <strong>silencieux</strong> et sans entretien&nbsp;; bo&icirc;tier g&eacute;n&eacute;ralement <strong>IP67</strong>&nbsp;; plage MPPT typique de 16 &agrave; 60&nbsp;V avec un d&eacute;marrage autour de 20-22&nbsp;V&nbsp;; consommation nocturne de quelques dixi&egrave;mes de watt (<Link href="/blog/consommation-veille-kit-solaire" className="text-green hover:underline">chiffres d&eacute;taill&eacute;s par kit</Link>).
+                Autres points pratiques&nbsp;: aucune pi&egrave;ce mobile, donc <strong>silencieux</strong> et sans entretien&nbsp;; bo&icirc;tier g&eacute;n&eacute;ralement <strong>IP67</strong>&nbsp;; plage MPPT typique de 16 &agrave; 60&nbsp;V avec un d&eacute;marrage autour de 20-22&nbsp;V&nbsp;; consommation nocturne de quelques dixi&egrave;mes de watt (<Link href="/blog/talon-consommation-solaire#veille-kit" className="text-green hover:underline">chiffres d&eacute;taill&eacute;s par kit</Link>).
               </p>
             </section>
 
@@ -573,7 +573,7 @@ export default function MicroOnduleurPage() {
                 </table>
               </div>
               <p className="text-sm text-charcoal-light">
-                Pour un diagnostic complet (orientation, ombrage, param&eacute;trage)&nbsp;: <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline">mon panneau produit moins que pr&eacute;vu</Link>.
+                Pour un diagnostic complet (orientation, ombrage, param&eacute;trage)&nbsp;: <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">mon panneau produit moins que pr&eacute;vu</Link>.
               </p>
             </section>
 
@@ -649,11 +649,11 @@ export default function MicroOnduleurPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">R&eacute;glementation panneau solaire balcon 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">NF C 15-100, CACSI, copropri&eacute;t&eacute;&nbsp;: ce que dit la loi</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu&nbsp;: que faire&nbsp;?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Onduleur brid&eacute;, ombrage, orientation&nbsp;: le diagnostic complet</p>
                 </Link>
-                <Link href="/blog/consommation-veille-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/talon-consommation-solaire#veille-kit" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Consommation en veille d&apos;un kit solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Ce que consomment micro-onduleur et passerelle la nuit</p>
                 </Link>

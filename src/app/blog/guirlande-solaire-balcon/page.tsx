@@ -653,7 +653,7 @@ export default function GuirlandeSolaireBalconPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Panneau solaire balcon nord : est-ce rentable ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Ce que produit vraiment une fa&ccedil;ade nord, chiffres &agrave; l&apos;appui</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-hiver-production" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Panneau solaire en hiver : combien &ccedil;a produit vraiment ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Ce qu&apos;un kit de balcon produit de novembre &agrave; f&eacute;vrier</p>
                 </Link>

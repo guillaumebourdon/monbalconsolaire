@@ -196,7 +196,7 @@ export default function MiniKitsAmazonPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles liés</h2>
               <div className="space-y-3">
-                <Link href="/blog/accessoires-kit-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/accessoires" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">8 accessoires indispensables</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les équipements pour optimiser votre installation</p>
                 </Link>

@@ -82,6 +82,7 @@ export default function BeemBatteryAvisPage() {
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Beem Battery avis : la batterie domestique de Beem, vraiment faite pour un balcon&nbsp;?</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">La Beem Battery est cit&eacute;e sur des dizaines de pages du site comme option de stockage pour les kits Beem, sans avis d&eacute;di&eacute;. En la regardant de pr&egrave;s&nbsp;: ce n&apos;est pas une batterie de balcon, mais une v&eacute;ritable batterie domestique, avec une installation et un prix qui n&apos;ont rien &agrave; voir avec un Beem On ou un Beem Kit.</p>
+            <p className="text-sm text-charcoal-light mt-3">Pour l&apos;entreprise et le reste de la gamme, voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur la marque Beem Energy</Link>.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>17 novembre 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span><span>&middot;</span><span>8 min de lecture</span></div>
           </div>
 
@@ -242,7 +243,7 @@ export default function BeemBatteryAvisPage() {
                 ))}
               </div>
               <p className="text-charcoal-light leading-relaxed mb-4">Le Beem On seul se rentabilise en {fr(beemOnAlone.roi)}&nbsp;ans ({fr(beemOnAlone.savings)}&nbsp;&euro; la premi&egrave;re ann&eacute;e). En ajoutant la Beem Battery ({fr(BATTERY.priceEur)}&nbsp;&euro; de plus), l&apos;autoconsommation passe de 85&nbsp;% &agrave; 95&nbsp;%, mais les &eacute;conomies suppl&eacute;mentaires ({fr(beemOnPlusBattery.savings - beemOnAlone.savings)}&nbsp;&euro;/an) sont d&eacute;risoires face au surco&ucirc;t&nbsp;: un seul panneau de 500&nbsp;Wc ne produit tout simplement pas assez pour remplir r&eacute;guli&egrave;rement 6,6&nbsp;kWh de stockage. Notre seuil d&apos;honn&ecirc;tet&eacute; (ROI &gt; 12&nbsp;ans&nbsp;= pas rentable) est largement d&eacute;pass&eacute;&nbsp;: la combinaison n&apos;est pas recommand&eacute;e par notre <Link href="/calculateur" className="text-green hover:underline">calculateur</Link>.</p>
-              <p className="text-charcoal-light leading-relaxed">La Beem Battery redevient pertinente dans un sc&eacute;nario tr&egrave;s diff&eacute;rent&nbsp;: une installation en toiture de plusieurs kWc (type <Link href="/comparatif/kit-solaire-balcon-vs-toiture" className="text-green hover:underline">Beem Roof</Link>) qui produit assez pour remplir la batterie chaque jour. Ce n&apos;est pas le cas de figure de ce site.</p>
+              <p className="text-charcoal-light leading-relaxed">La Beem Battery redevient pertinente dans un sc&eacute;nario tr&egrave;s diff&eacute;rent&nbsp;: une installation en toiture de plusieurs kWc (type <Link href="/guide/panneau-solaire-balcon-debutant#balcon-ou-toiture" className="text-green hover:underline">Beem Roof</Link>) qui produit assez pour remplir la batterie chaque jour. Ce n&apos;est pas le cas de figure de ce site.</p>
             </section>
 
             <section>
@@ -305,7 +306,7 @@ export default function BeemBatteryAvisPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Zendure SolarFlow 800 Plus</h3>
                   <p className="text-xs text-charcoal-light mt-1">Une vraie batterie de balcon, plug-and-play (&eacute;puis&eacute;e chez Zendure au 23/11/2026)</p>
                 </Link>
-                <Link href="/comparatif/kit-solaire-balcon-vs-toiture" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#balcon-ou-toiture" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire balcon vs toiture</h3>
                   <p className="text-xs text-charcoal-light mt-1">Quand une installation en toiture devient pertinente</p>
                 </Link>

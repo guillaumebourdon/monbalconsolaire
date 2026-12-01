@@ -172,7 +172,7 @@ export default function ZendureSolarflowPage() {
               Zendure SolarFlow 800 Plus avis 2026 : prix, ROI, 800 Pro
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Batterie 1,92 kWh + onduleur 800 W intégrés dans un seul boîtier pour 539 €. Le <strong>Zendure SolarFlow 800 Plus</strong> casse les prix du stockage solaire plug-and-play. Mais à ce tarif, où est le piège ? Analyse compl&egrave;te, calcul de rentabilité, diff&eacute;rence avec le 800 Pro et verdict honnête.
+              Batterie 1,92 kWh + onduleur 800 W intégrés dans un seul boîtier pour 539 €. Le <strong>Zendure SolarFlow 800 Plus</strong> casse les prix du stockage solaire plug-and-play. Mais à ce tarif, où est le piège ? Analyse compl&egrave;te, calcul de rentabilité, diff&eacute;rence avec le 800 Pro et verdict honnête. Pour un avis sur la marque elle-m&ecirc;me (gamme, garantie, SAV, avis clients), voir notre <Link href="/avis/zendure" className="text-green hover:underline">avis Zendure</Link>.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
               <span>7 mai 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span>

@@ -421,7 +421,7 @@ export default function AllpowersBs2500ProPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis EcoFlow STREAM Ultra</h3>
                   <p className="text-xs text-charcoal-light mt-1">L&apos;autre batterie avec secours (2 300 W), application plus aboutie</p>
                 </Link>
-                <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleure batterie solaire balcon 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">Toutes les solutions de stockage compar&eacute;es</p>
                 </Link>

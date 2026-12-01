@@ -77,7 +77,7 @@ export default function SunologyVaultAvisPage() {
           <div className="mb-10">
             <div className="badge-amber mb-4 inline-block">Avis &middot; Analyse</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Sunology VAULT avis : la batterie 700&nbsp;Wh vendue seule, vraiment utile&nbsp;?</h1>
-            <p className="text-lg text-charcoal-light leading-relaxed">La VAULT est la batterie nomade de Sunology, int&eacute;gr&eacute;e de s&eacute;rie au PLAY MAX mais aussi vendue seule &agrave; {VAULT_PRICE}. Elle est cit&eacute;e sur des dizaines de pages du site sans avis d&eacute;di&eacute; : voici ce qu&apos;elle vaut, seule.</p>
+            <p className="text-lg text-charcoal-light leading-relaxed">La VAULT est la batterie nomade de Sunology, int&eacute;gr&eacute;e de s&eacute;rie au PLAY MAX mais aussi vendue seule &agrave; {VAULT_PRICE}. Elle est cit&eacute;e sur des dizaines de pages du site sans avis d&eacute;di&eacute; : voici ce qu&apos;elle vaut, seule. Pour la gamme compl&egrave;te et le SAV, voir notre <Link href="/avis/sunology" className="text-green hover:underline">avis sur la marque Sunology</Link>.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>10 novembre 2026 &middot; Mis &agrave; jour le 23 novembre 2026</span><span>&middot;</span><span>7 min de lecture</span></div>
           </div>
 

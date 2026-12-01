@@ -280,7 +280,7 @@ export default function FactureEdfKitSolairePage() {
                 </div>
               </div>
               <p className="text-charcoal-light leading-relaxed mb-3">
-                Le paradoxe de l&apos;&eacute;t&eacute;&nbsp;: c&apos;est quand votre kit produit le plus (juillet, ao&ucirc;t) que vous &ecirc;tes souvent le moins pr&eacute;sent (vacances). Une partie de la production estivale n&apos;est pas consomm&eacute;e&nbsp;: elle est bloqu&eacute;e (z&eacute;ro injection) ou c&eacute;d&eacute;e gratuitement &agrave; Enedis. C&apos;est pour cela qu&apos;une <Link href="/guide/batterie-solaire-balcon-guide" className="text-green hover:underline font-semibold">batterie solaire de balcon</Link> am&eacute;liore significativement le taux d&apos;autoconsommation.
+                Le paradoxe de l&apos;&eacute;t&eacute;&nbsp;: c&apos;est quand votre kit produit le plus (juillet, ao&ucirc;t) que vous &ecirc;tes souvent le moins pr&eacute;sent (vacances). Une partie de la production estivale n&apos;est pas consomm&eacute;e&nbsp;: elle est bloqu&eacute;e (z&eacute;ro injection) ou c&eacute;d&eacute;e gratuitement &agrave; Enedis. C&apos;est pour cela qu&apos;une <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline font-semibold">batterie solaire de balcon</Link> am&eacute;liore significativement le taux d&apos;autoconsommation.
               </p>
               <p className="text-charcoal-light leading-relaxed">
                 Pour maximiser vos &eacute;conomies, lisez notre guide sur <Link href="/guide/optimiser-autoconsommation-solaire" className="text-green hover:underline font-semibold">comment optimiser l&apos;autoconsommation solaire</Link>.
@@ -428,10 +428,6 @@ export default function FactureEdfKitSolairePage() {
                 <Link href="/blog/linky-panneau-solaire-injection" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Linky et panneau solaire&nbsp;: injection, index, surplus (2026)</h3>
                   <p className="text-xs text-charcoal-light mt-1">Que voit vraiment le Linky&nbsp;? Index injection vs soutirage, mythe du compteur &agrave; l&apos;envers, surplus gratuit EDF expliqu&eacute; clairement.</p>
-                </Link>
-                <Link href="/blog/revendre-surplus-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Panneau solaire balcon&nbsp;: peut-on revendre son surplus &agrave; EDF&nbsp;?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">La r&eacute;ponse est non — les kits balcon sont d&eacute;clar&eacute;s en CACSI ou en cession gratuite du surplus, pas en EDF OA.</p>
                 </Link>
                 <Link href="/blog/talon-consommation-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Talon de consommation&nbsp;: comment le calculer et l&apos;effacer avec le solaire</h3>

@@ -170,7 +170,7 @@ export default function LocatairePage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire en location meubl&eacute;e et Airbnb</h3>
                   <p className="text-xs text-charcoal-light mt-1">Autorisations r&eacute;elles, CACSI, ROI et avantage fiscal LMNP</p>
                 </Link>
-                <Link href="/guide/checklist-avant-achat-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#checklist" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Checklist avant d&apos;acheter : 15 points &agrave; v&eacute;rifier</h3>
                   <p className="text-xs text-charcoal-light mt-1">Bail, copro, Linky, prise, CACSI, assurance — tout ce qu&apos;il faut v&eacute;rifier avant de commander</p>
                 </Link>
@@ -181,10 +181,6 @@ export default function LocatairePage() {
                 <Link href="/guide/panneau-solaire-copropriete" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Solaire en copropriété</h3>
                   <p className="text-xs text-charcoal-light mt-1">Règles, votes, modèle de courrier</p>
-                </Link>
-                <Link href="/guide/panneau-solaire-balcon-debutant" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Guide d&eacute;butants</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Le guide complet pour d&eacute;marrer</p>
                 </Link>
                 <Link href="/guide/panneau-solaire-assurance-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Que couvre votre assurance ?</h3>

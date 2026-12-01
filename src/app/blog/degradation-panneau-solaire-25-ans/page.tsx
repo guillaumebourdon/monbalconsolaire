@@ -105,7 +105,7 @@ export default function DegradationPanneauSolairePage() {
                 Un panneau solaire est garanti pour produire de l&apos;&eacute;lectricit&eacute; pendant 25 &agrave; 30 ans, mais pas &agrave; puissance constante. Chaque ann&eacute;e, l&apos;exposition aux UV, les cycles de chauffe et de refroidissement et le vieillissement naturel du silicium lui font perdre une petite fraction de sa puissance initiale &mdash; de l&apos;ordre de 0,3 &agrave; 0,5&nbsp;% par an selon la technologie. C&apos;est un ph&eacute;nom&egrave;ne connu, pris en compte dans la garantie de puissance de tous les fabricants s&eacute;rieux.
               </p>
               <p className="text-charcoal-light leading-relaxed">
-                Il ne faut pas confondre cette d&eacute;gradation lente et normale avec une <strong>panne</strong> (micro-onduleur, connecteur, cellule d&eacute;faillante) ou avec les variations saisonni&egrave;res de production (hiver vs &eacute;t&eacute;, <Link href="/blog/panneau-solaire-canicule-production" className="text-green hover:underline">effet de la canicule</Link>), qui n&apos;ont rien &agrave; voir avec le vieillissement du panneau et sont totalement r&eacute;versibles d&apos;une saison &agrave; l&apos;autre.
+                Il ne faut pas confondre cette d&eacute;gradation lente et normale avec une <strong>panne</strong> (micro-onduleur, connecteur, cellule d&eacute;faillante) ou avec les variations saisonni&egrave;res de production (hiver vs &eacute;t&eacute;, <Link href="/blog/production-solaire-ete-vs-hiver" className="text-green hover:underline">effet de la canicule</Link>), qui n&apos;ont rien &agrave; voir avec le vieillissement du panneau et sont totalement r&eacute;versibles d&apos;une saison &agrave; l&apos;autre.
               </p>
             </section>
 
@@ -271,7 +271,7 @@ export default function DegradationPanneauSolairePage() {
                 </div>
               </div>
               <p className="text-charcoal-light leading-relaxed text-sm">
-                Si votre kit produit moins que pr&eacute;vu sans explication &eacute;vidente (ombre, orientation, salissure, saison), notre diagnostic en 7 points &mdash; <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green font-semibold hover:underline">panneau solaire qui produit moins que pr&eacute;vu</Link> &mdash; passe en revue les causes les plus fr&eacute;quentes avant de suspecter une d&eacute;faillance.
+                Si votre kit produit moins que pr&eacute;vu sans explication &eacute;vidente (ombre, orientation, salissure, saison), notre diagnostic en 7 points &mdash; <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green font-semibold hover:underline">panneau solaire qui produit moins que pr&eacute;vu</Link> &mdash; passe en revue les causes les plus fr&eacute;quentes avant de suspecter une d&eacute;faillance.
               </p>
             </section>
 
@@ -282,7 +282,7 @@ export default function DegradationPanneauSolairePage() {
                 La seule mani&egrave;re fiable de rep&eacute;rer une d&eacute;gradation (normale ou acc&eacute;l&eacute;r&eacute;e) est de comparer la production <strong>du m&ecirc;me mois, plusieurs ann&eacute;es de suite</strong>, via l&apos;application de suivi fournie avec le kit (app Beem, Sunology, EcoFlow, Zendure selon votre mod&egrave;le). Comparer juillet 2026 &agrave; ao&ucirc;t 2026 n&apos;a pas de sens&nbsp;: l&apos;ensoleillement et la temp&eacute;rature changent d&apos;un mois &agrave; l&apos;autre, ind&eacute;pendamment du vieillissement du panneau.
               </p>
               <p className="text-charcoal-light leading-relaxed text-sm">
-                Attention &agrave; ne pas confondre d&eacute;gradation et effet temp&eacute;rature&nbsp;: un panneau produit aussi moins par forte chaleur, de mani&egrave;re totalement r&eacute;versible (voir <Link href="/blog/panneau-solaire-canicule-production" className="text-green font-semibold hover:underline">panneau solaire et canicule</Link>). Pour isoler la vraie d&eacute;gradation, comparez des mois &agrave; m&eacute;t&eacute;o comparable, sur plusieurs ann&eacute;es.
+                Attention &agrave; ne pas confondre d&eacute;gradation et effet temp&eacute;rature&nbsp;: un panneau produit aussi moins par forte chaleur, de mani&egrave;re totalement r&eacute;versible (voir <Link href="/blog/production-solaire-ete-vs-hiver" className="text-green font-semibold hover:underline">panneau solaire et canicule</Link>). Pour isoler la vraie d&eacute;gradation, comparez des mois &agrave; m&eacute;t&eacute;o comparable, sur plusieurs ann&eacute;es.
               </p>
             </section>
 
@@ -313,7 +313,7 @@ export default function DegradationPanneauSolairePage() {
                 {[
                   { href: '/avis/sunology-play-2', label: 'Avis Sunology PLAY (garantie 30 ans)', badge: 'Avis' },
                   { href: '/avis/dualsun-preasy', label: 'Avis DualSun PREASY (panneau TOPCon)', badge: 'Avis' },
-                  { href: '/blog/panneau-solaire-produit-moins-que-prevu', label: 'Mon panneau produit moins que pr&eacute;vu', badge: 'Diagnostic' },
+                  { href: '/blog/production-solaire-ete-vs-hiver#moins-que-prevu', label: 'Mon panneau produit moins que pr&eacute;vu', badge: 'Diagnostic' },
                   { href: '/comparatif/meilleur-kit-solaire-2026', label: 'Meilleur kit solaire balcon 2026', badge: 'Comparatif' },
                 ].map((link, i) => (
                   <Link key={i} href={link.href} className="card border-l-4 border-l-green hover:shadow-md transition-shadow">

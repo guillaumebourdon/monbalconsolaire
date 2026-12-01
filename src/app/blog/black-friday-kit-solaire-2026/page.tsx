@@ -492,7 +492,7 @@ export default function BlackFridayKitSolairePage() {
                 Sans code, les prix ne bougent pas : le SolarFlow 800 Plus &eacute;tait affich&eacute; &agrave; {eur(D.plus.ref)} le 2 septembre comme le 18 novembre, avant sa rupture, le <AffLink item={BUY.solarflow2400AcPlus} position="bf-batteries">SolarFlow 2400 AC+</AffLink> &agrave; {eur(D['2400'].ref)} le 2 septembre, en octobre et aujourd&apos;hui. L&apos;<AffLink item={BUY.streamUltra} position="bf-batteries">EcoFlow STREAM Ultra</AffLink> est &agrave; {eur(D.stream.bf)}, son prix du 5 novembre, avant le d&eacute;but de l&apos;op&eacute;ration EcoFlow (10 au 30 novembre). L&apos;<AffLink item={BUY.bs2500Pro} position="bf-batteries">ALLPOWERS BS2500 PRO</AffLink> co&ucirc;te {eur(D.bs2500.bf)} : c&apos;est 150 &euro; de moins que le 8 octobre (1 149 &euro;), mais le m&ecirc;me prix que le 5 novembre.
               </p>
               <p className="text-charcoal-light leading-relaxed">
-                Pour choisir la capacit&eacute; avant de regarder le prix : <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="text-green hover:underline">comparatif des batteries de balcon 2026</Link> et <Link href="/guide/batterie-solaire-balcon-guide" className="text-green hover:underline">guide batterie solaire</Link>.
+                Pour choisir la capacit&eacute; avant de regarder le prix : <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">comparatif des batteries de balcon 2026</Link> et <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">guide batterie solaire</Link>.
               </p>
             </section>
 
@@ -632,7 +632,7 @@ export default function BlackFridayKitSolairePage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleur kit solaire 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">Le comparatif complet des kits de balcon</p>
                 </Link>
-                <Link href="/comparatif/meilleure-batterie-solaire-balcon-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleure batterie solaire de balcon</h3>
                   <p className="text-xs text-charcoal-light mt-1">Prix au kWh, autonomie, compatibilit&eacute;</p>
                 </Link>

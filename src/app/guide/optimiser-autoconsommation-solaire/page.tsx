@@ -233,7 +233,7 @@ export default function OptimiserAutoconsommationPage() {
             <section id="surplus">
               <h2 className="text-2xl font-extrabold mb-4">Le surplus&nbsp;: ce que vous ne valorisez pas</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Avec un kit plug-and-play, le surplus n&apos;est jamais pay&eacute;. Soit vous le bloquez&nbsp;: c&apos;est l&apos;engagement de la CACSI (convention d&apos;autoconsommation sans injection), tenu par un r&eacute;glage &laquo;&nbsp;z&eacute;ro injection&nbsp;&raquo; de l&apos;onduleur, un compteur type Shelly, le bo&icirc;tier du fabricant ou une batterie. Soit vous d&eacute;clarez la cession gratuite de votre surplus &agrave; Enedis (article L315-5 du Code de l&apos;&eacute;nergie, installations de 3&nbsp;kW maximum)&nbsp;: il part alors sur le r&eacute;seau sans r&eacute;mun&eacute;ration. Revendre ce surplus &agrave; EDF OA suppose une autre installation et un contrat&nbsp;: <Link href="/blog/revendre-surplus-solaire-balcon" className="text-green hover:underline">pourquoi ce n&apos;est pas int&eacute;ressant depuis un balcon</Link>.
+                Avec un kit plug-and-play, le surplus n&apos;est jamais pay&eacute;. Soit vous le bloquez&nbsp;: c&apos;est l&apos;engagement de la CACSI (convention d&apos;autoconsommation sans injection), tenu par un r&eacute;glage &laquo;&nbsp;z&eacute;ro injection&nbsp;&raquo; de l&apos;onduleur, un compteur type Shelly, le bo&icirc;tier du fabricant ou une batterie. Soit vous d&eacute;clarez la cession gratuite de votre surplus &agrave; Enedis (article L315-5 du Code de l&apos;&eacute;nergie, installations de 3&nbsp;kW maximum)&nbsp;: il part alors sur le r&eacute;seau sans r&eacute;mun&eacute;ration. Revendre ce surplus &agrave; EDF OA suppose une autre installation et un contrat&nbsp;: <Link href="/blog/linky-panneau-solaire-injection#revendre-surplus" className="text-green hover:underline">pourquoi ce n&apos;est pas int&eacute;ressant depuis un balcon</Link>.
               </p>
             </section>
 
@@ -343,7 +343,7 @@ export default function OptimiserAutoconsommationPage() {
                 </table>
               </div>
               <p className="text-charcoal-light leading-relaxed">
-                Le kit ne remplace pas une installation en toiture&nbsp;: il sert quand elle n&apos;est pas possible (appartement, location, petit budget). Comparaison compl&egrave;te&nbsp;: <Link href="/comparatif/kit-solaire-balcon-vs-toiture" className="text-green hover:underline">kit de balcon ou toiture</Link>.
+                Le kit ne remplace pas une installation en toiture&nbsp;: il sert quand elle n&apos;est pas possible (appartement, location, petit budget). Comparaison compl&egrave;te&nbsp;: <Link href="/guide/panneau-solaire-balcon-debutant#balcon-ou-toiture" className="text-green hover:underline">kit de balcon ou toiture</Link>.
               </p>
             </section>
 
@@ -388,7 +388,7 @@ export default function OptimiserAutoconsommationPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/guide/batterie-solaire-balcon-guide" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/comparatif/kit-solaire-batterie-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Guide : choisir la bonne capacité de batterie solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Seuils 700 Wh, 2 kWh, 5 kWh — le calcul ROI honnête selon votre profil de présence</p>
                 </Link>
@@ -404,7 +404,7 @@ export default function OptimiserAutoconsommationPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Meilleures prises connect&eacute;es pour suivi solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Tapo P110, Shelly : mesurez votre production en temps r&eacute;el</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu : que faire ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Diagnostic si votre autoconsommation semble anormale</p>
                 </Link>

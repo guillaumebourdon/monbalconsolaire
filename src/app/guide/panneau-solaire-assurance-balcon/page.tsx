@@ -290,7 +290,7 @@ export default function AssuranceBalconPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">D&eacute;claration CACSI Enedis : guide pas &agrave; pas</h3>
                   <p className="text-xs text-charcoal-light mt-1">L&apos;autre d&eacute;claration obligatoire (gratuite, 25 min)</p>
                 </Link>
-                <Link href="/blog/kit-solaire-pluie-grele" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/entretien-nettoyage-panneau-solaire-balcon#pluie-grele" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire : que faire quand il pleut ou gr&ecirc;le ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">R&eacute;sistance, norme IEC 61215, production sous la pluie</p>
                 </Link>

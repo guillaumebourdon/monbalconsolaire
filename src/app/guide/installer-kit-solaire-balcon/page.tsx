@@ -389,7 +389,7 @@ export default function InstallerKitPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Multi-panneaux&nbsp;: s&eacute;rie ou parall&egrave;le&nbsp;?</h3>
                   <p className="text-xs text-charcoal-light mt-1">C&acirc;blage MC4, double MPPT, disjoncteur</p>
                 </Link>
-                <Link href="/blog/accessoires-kit-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/accessoires" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Les accessoires utiles pour un kit solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Fixations, prises connect&eacute;es, passe-c&acirc;bles</p>
                 </Link>

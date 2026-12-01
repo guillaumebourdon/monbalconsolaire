@@ -459,7 +459,7 @@ export default function WattmetrePrisePage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Linky et panneau solaire : comprendre l&apos;injection</h3>
                   <p className="text-xs text-charcoal-light mt-1">Index soutirage, index injection et lecture de l&apos;&eacute;cran</p>
                 </Link>
-                <Link href="/guide/checklist-avant-achat-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/guide/panneau-solaire-balcon-debutant#checklist" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Checklist avant d&apos;acheter un kit solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les v&eacute;rifications &agrave; faire avant de commander</p>
                 </Link>

@@ -174,7 +174,7 @@ export default function PrisesConnecteesPage() {
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Diagnostic des probl&egrave;mes</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">Si votre production chute, la prise le montre imm&eacute;diatement : 0 W en plein soleil = micro-onduleur en panne. 50 W au lieu de 300 W = ombre ou salissure. <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline">Guide diagnostic complet</Link>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Si votre production chute, la prise le montre imm&eacute;diatement : 0 W en plein soleil = micro-onduleur en panne. 50 W au lieu de 300 W = ombre ou salissure. <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">Guide diagnostic complet</Link>.</p>
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Historique long terme</h3>
@@ -280,7 +280,7 @@ export default function PrisesConnecteesPage() {
                 </ul>
               </div>
               <p className="text-xs text-stone mt-3">
-                Si vos chiffres sont nettement inf&eacute;rieurs, consultez notre <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline">guide de diagnostic en 7 points</Link>.
+                Si vos chiffres sont nettement inf&eacute;rieurs, consultez notre <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">guide de diagnostic en 7 points</Link>.
               </p>
             </section>
 
@@ -306,21 +306,17 @@ export default function PrisesConnecteesPage() {
             <section className="mb-10">
               <h2 className="text-2xl font-extrabold mb-4">Articles li&eacute;s</h2>
               <div className="space-y-3">
-                <Link href="/blog/accessoires-kit-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/accessoires" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">8 accessoires indispensables pour votre kit solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Prise connect&eacute;e, rallonge, parafoudre, support</p>
                 </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Mon panneau produit moins que pr&eacute;vu : que faire ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Diagnostic en 7 points avec une prise connect&eacute;e</p>
                 </Link>
                 <Link href="/blog/talon-consommation-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Talon de consommation : le calculer et l&apos;effacer</h3>
                   <p className="text-xs text-charcoal-light mt-1">Utilisez votre prise pour mesurer votre talon</p>
-                </Link>
-                <Link href="/blog/consommation-veille-kit-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Consommation en veille du kit solaire : mesure et impact ROI</h3>
-                  <p className="text-xs text-charcoal-light mt-1">La prise connect&eacute;e pour mesurer la veille nocturne du micro-onduleur et du hub</p>
                 </Link>
                 <Link href="/comparatif/application-suivi-production-solaire" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-amber">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Applis de suivi solaire : Beem vs Sunology vs EcoFlow vs Zendure vs Shelly</h3>

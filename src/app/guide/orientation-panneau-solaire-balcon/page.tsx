@@ -210,7 +210,7 @@ export default function OrientationPage() {
                   <li>Si le panneau est masqu&eacute; aux heures o&ugrave; il devrait le plus produire (autour de midi pour un balcon sud), revoyez l&apos;emplacement avant de revoir l&apos;orientation.</li>
                 </ol>
               </div>
-              <p className="text-sm text-charcoal-light mt-4">Votre kit est d&eacute;j&agrave; install&eacute; et produit moins que pr&eacute;vu&nbsp;? Notre <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="text-green hover:underline">diagnostic en 7 points</Link> passe en revue l&apos;ombre, l&apos;angle, la salissure et le compteur.</p>
+              <p className="text-sm text-charcoal-light mt-4">Votre kit est d&eacute;j&agrave; install&eacute; et produit moins que pr&eacute;vu&nbsp;? Notre <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="text-green hover:underline">diagnostic en 7 points</Link> passe en revue l&apos;ombre, l&apos;angle, la salissure et le compteur.</p>
             </section>
 
             <section>
@@ -263,7 +263,7 @@ export default function OrientationPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Carte de la rentabilit&eacute; par d&eacute;partement (exposition sud)</h3>
                   <p className="text-xs text-charcoal-light mt-1">Le potentiel de votre d&eacute;partement avant correction d&apos;orientation&nbsp;: 96 d&eacute;partements class&eacute;s</p>
                 </Link>
-                <Link href="/guide/erreurs-production-solaire-ete" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/production-solaire-ete-vs-hiver#moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">5 erreurs qui tuent votre production en &eacute;t&eacute;</h3>
                   <p className="text-xs text-charcoal-light mt-1">Mauvais angle estival, ombre saisonni&egrave;re, surchauffe : guide pratique juillet-ao&ucirc;t</p>
                 </Link>
@@ -271,21 +271,9 @@ export default function OrientationPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Comment installer un kit</h3>
                   <p className="text-xs text-charcoal-light mt-1">Guide d'installation pas à pas</p>
                 </Link>
-                <Link href="/blog/production-solaire-ete-vs-hiver" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Production été vs hiver : données PVGIS pour 5 villes</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Courbes mensuelles et paradoxe chaleur estivale : mai/juin souvent plus efficace que juillet</p>
-                </Link>
-                <Link href="/blog/panneau-solaire-hiver-production" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Production en hiver</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Les données réelles</p>
-                </Link>
                 <Link href="/blog/combien-rapporte-panneau-solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Combien ça rapporte ?</h3>
                   <p className="text-xs text-charcoal-light mt-1">Le calcul détaillé de rentabilité</p>
-                </Link>
-                <Link href="/blog/panneau-solaire-produit-moins-que-prevu" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Production inf&eacute;rieure aux attentes ?</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Diagnostic en 7 points : ombre, orientation, salissure, Linky</p>
                 </Link>
                 <Link href="/solaire-balcon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Production mois par mois dans votre r&eacute;gion</h3>

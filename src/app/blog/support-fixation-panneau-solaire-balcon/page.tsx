@@ -532,7 +532,7 @@ export default function SupportFixationPanneauPage() {
                 <li><span className="text-amber-dark font-bold">&#10007;</span> Oublier le resserrage&nbsp;: contr&ocirc;le apr&egrave;s chaque temp&ecirc;te et au moins une fois par an.</li>
               </ul>
               <p className="text-sm text-charcoal-light leading-relaxed mt-3">
-                Pour le reste de l&apos;&eacute;quipement (prise connect&eacute;e, rallonge, parafoudre), voir notre s&eacute;lection d&apos;<Link href="/blog/accessoires-kit-solaire-balcon" className="text-green hover:underline">accessoires pour kit solaire de balcon</Link>.
+                Pour le reste de l&apos;&eacute;quipement (prise connect&eacute;e, rallonge, parafoudre), voir notre s&eacute;lection d&apos;<Link href="/accessoires" className="text-green hover:underline">accessoires pour kit solaire de balcon</Link>.
               </p>
             </section>
 
@@ -566,7 +566,7 @@ export default function SupportFixationPanneauPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Sunology CITY</h3>
                   <p className="text-xs text-charcoal-light mt-1">Le kit con&ccedil;u pour le garde-corps, avec fixation int&eacute;gr&eacute;e</p>
                 </Link>
-                <Link href="/blog/proteger-panneau-solaire-oiseaux-intemperies" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                <Link href="/blog/entretien-nettoyage-panneau-solaire-balcon#oiseaux" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Prot&eacute;ger son panneau solaire des oiseaux et intemp&eacute;ries</h3>
                   <p className="text-xs text-charcoal-light mt-1">Vent, gr&ecirc;le, pigeons&nbsp;: les protections utiles</p>
                 </Link>

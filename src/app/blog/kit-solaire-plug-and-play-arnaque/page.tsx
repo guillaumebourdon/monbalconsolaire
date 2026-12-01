@@ -219,10 +219,6 @@ export default function ArnaqueInvestissementPage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Réglementation 2026</h3>
                   <p className="text-xs text-charcoal-light mt-1">NF C 15-100, CACSI, 900W — tout ce qui est légal</p>
                 </Link>
-                <Link href="/blog/kit-solaire-balcon-avis-2026" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Kit solaire balcon : avis et retours 2026</h3>
-                  <p className="text-xs text-charcoal-light mt-1">Ce que pensent vraiment les utilisateurs</p>
-                </Link>
               </div>
             </section>
 

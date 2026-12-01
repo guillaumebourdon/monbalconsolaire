@@ -194,7 +194,7 @@ export default function SunologyCityPage() {
               Sunology CITY avis : le kit pensé pour les balcons étroits (2026)
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Le CITY est le seul kit solaire plug-and-play du marché conçu spécifiquement pour s&apos;accrocher au garde-corps d&apos;un balcon urbain. Analyse compl&egrave;te : prix, production estim&eacute;e, installation, et les vrais cas où il vaut le coup.
+              Le CITY est le seul kit solaire plug-and-play du marché conçu spécifiquement pour s&apos;accrocher au garde-corps d&apos;un balcon urbain. Analyse compl&egrave;te : prix, production estim&eacute;e, installation, et les vrais cas où il vaut le coup. Pour situer le CITY dans le reste de la gamme, lisez notre <Link href="/avis/sunology" className="text-green hover:underline">avis sur la marque Sunology</Link>.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
               <span>27 avril 2026 &middot; <strong>Mis &agrave; jour le 5 novembre 2026</strong></span>
