@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { SchemaFAQ } from '@/components/SchemaMarkup';
+import { SchemaFAQ, SchemaItemList } from '@/components/SchemaMarkup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmailCapture } from '@/components/ui/EmailCapture';
 import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
@@ -294,6 +294,14 @@ export default function CodesPromoPage() {
   return (
     <section className="section-padding">
       <SchemaFAQ questions={faqData(sunologyBlackFriday)} />
+      <SchemaItemList
+        name="Codes promo kits solaires de balcon"
+        url="https://monbalconsolaire.fr/codes-promo"
+        items={[
+          { name: 'Sunology', url: 'https://monbalconsolaire.fr/codes-promo#sunology' },
+          ...otherBrands.map(b => ({ name: b.brand, url: `https://monbalconsolaire.fr/codes-promo#${b.id}` })),
+        ]}
+      />
       <div className="container-brand max-w-3xl">
         <Breadcrumbs items={[{ label: 'Codes promo' }]} />
 

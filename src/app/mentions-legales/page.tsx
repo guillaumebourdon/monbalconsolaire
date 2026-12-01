@@ -3,7 +3,7 @@ import { withCanonicalOg } from '@/lib/metadata';
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Mentions légales',
-  description: 'Mentions légales du site MonBalconSolaire, édité par Beeleven SASU.',
+  description: 'Mentions légales de MonBalconSolaire, site indépendant édité par Beeleven SASU (Paris) : éditeur, hébergement, affiliation, propriété intellectuelle et contact.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/mentions-legales',
   },

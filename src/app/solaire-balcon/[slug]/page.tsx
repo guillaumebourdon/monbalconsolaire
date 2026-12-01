@@ -85,7 +85,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const piloteMeta = DEPARTEMENTS_PILOTES[dept.code];
   const agMeta = achatsGroupesDuDepartement(dept.code)[0];
   const title = piloteMeta?.titreSeo
-    ?? (agMeta ? `Kit solaire balcon ${dept.name} : l'achat groupé ${agMeta.nom}` : `Kit solaire balcon ${dept.name} (${dept.code}) : production et rentabilité 2026`);
+    ?? (agMeta ? `Kit solaire balcon ${dept.name} : l'achat groupé ${agMeta.nom}` : `Kit solaire balcon ${dept.name} (${dept.code}) : production 2026`);
   const description = piloteMeta?.descriptionSeo
     ?? (agMeta
       ? `${dept.name} (${dept.code}) : l'achat groupé de kits solaires ${agMeta.nom} (${agMeta.ville}), son déroulé et ses prix constatés. Production PVGIS et rentabilité.`

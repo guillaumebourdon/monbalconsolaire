@@ -1,3 +1,4 @@
+import { SchemaArticle } from '@/components/SchemaMarkup';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { withCanonicalOg } from '@/lib/metadata';
@@ -33,6 +34,13 @@ const comingSoon: { title: string; desc: string }[] = [];
 export default function ComparatifIndexPage() {
   return (
     <section className="section-padding">
+      <SchemaArticle
+        title={'Comparatifs kits solaires balcon 2026 : Sunology, Beem…'}
+        description={'Comparatifs indépendants des kits solaires plug-and-play pour balcon en 2026. Prix, puissance, rentabilité : trouvez le kit adapté à votre situation.'}
+        url="https://monbalconsolaire.fr/comparatif"
+        datePublished="2026-03-30"
+        dateModified="2026-11-27"
+      />
       <div className="container-brand max-w-4xl">
         <div className="badge-green mb-4 inline-block">Comparatifs</div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Comparatifs de kits solaires</h1>

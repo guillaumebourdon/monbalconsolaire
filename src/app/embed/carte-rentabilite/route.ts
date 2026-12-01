@@ -42,6 +42,7 @@ export function GET() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Rentabilité d’un kit solaire de balcon par département — MonBalconSolaire</title>
+<meta name="description" content="Carte à intégrer : nombre d’années pour rentabiliser un kit solaire de balcon dans chaque département, calculé avec PVGIS par MonBalconSolaire.">
 <link rel="canonical" href="${ETUDE_URL}">
 <style>
 *{box-sizing:border-box}

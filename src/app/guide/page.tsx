@@ -1,3 +1,4 @@
+import { SchemaArticle } from '@/components/SchemaMarkup';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { withCanonicalOg } from '@/lib/metadata';
@@ -128,6 +129,13 @@ const articles = [
 export default function GuideIndexPage() {
   return (
     <section className="section-padding">
+      <SchemaArticle
+        title={'Guides solaire de balcon : installation et réglementation'}
+        description={'Guides pas à pas pour un kit solaire de balcon : réglementation 2026, locataires, copropriété, déclaration Enedis, orientation.'}
+        url="https://monbalconsolaire.fr/guide"
+        datePublished="2026-03-30"
+        dateModified="2026-11-23"
+      />
       <div className="container-brand max-w-4xl">
         <div className="badge-green mb-4 inline-block">Guides pratiques</div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Guides du solaire de balcon</h1>

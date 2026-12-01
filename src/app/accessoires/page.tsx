@@ -1,5 +1,6 @@
 'use client';
 
+import { SchemaItemList } from '@/components/SchemaMarkup';
 import { useState } from 'react';
 import Link from 'next/link';
 import { BUY, type BuyLink } from '@/lib/affiliate';
@@ -147,6 +148,11 @@ export default function AccessoiresPage() {
 
   return (
     <section className="section-padding">
+      <SchemaItemList
+        name="Accessoires pour kit solaire de balcon"
+        url="https://monbalconsolaire.fr/accessoires"
+        items={ARTICLES.map(a => ({ name: a.title, url: `https://monbalconsolaire.fr${a.slug}` }))}
+      />
       <div className="container-brand max-w-4xl">
         <div className="text-center mb-8">
           <div className="badge-green mb-4 inline-block">Accessoires &amp; compléments</div>
