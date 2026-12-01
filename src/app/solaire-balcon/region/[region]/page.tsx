@@ -42,7 +42,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const s = getRegionStats(params.region);
   if (!s) return {};
   return withCanonicalOg({
-    title: { absolute: `Solaire de balcon ${s.region.nom} : production PVGIS` },
+    title: { absolute: `Solaire balcon ${s.region.nom} : production PVGIS` },
     description: `Production PVGIS mois par mois d'un kit de 800 W ${s.region.dans}, incliné ou vertical, préfecture par préfecture : ${pc(s.ecart30)} par rapport à la moyenne nationale.`.slice(0, 155),
     alternates: { canonical: `${BASE}/solaire-balcon/region/${s.region.slug}` },
   });
