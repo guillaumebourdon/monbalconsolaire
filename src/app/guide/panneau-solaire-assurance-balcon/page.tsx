@@ -121,7 +121,7 @@ export default function AssuranceBalconPage() {
                       ['Vandalisme', '\u2713 Oui*', 'Selon les conditions du contrat. *Parfois exclus pour les biens ext\u00e9rieurs.'],
                       ['Chute du panneau (d\u00e9g\u00e2ts tiers)', '\u2713 Oui', 'Responsabilit\u00e9 civile : couvre les blessures et d\u00e9g\u00e2ts mat\u00e9riels caus\u00e9s \u00e0 un tiers.'],
                       ['Chute du panneau (d\u00e9g\u00e2ts propres)', '\u2713 Oui', 'Garantie \u00ab dommages aux biens \u00bb de la MRH.'],
-                      ['Panne du micro-onduleur', '\u2717 Non', 'C\u2019est la garantie constructeur (25 ans chez Sunology/Beem), pas l\u2019assurance.'],
+                      ['Panne du micro-onduleur', '\u2717 Non', 'C\u2019est la garantie constructeur (25 ans chez Sunology ; chez Beem, 25 ans annonc\u00e9s sur la fiche, mais 3 ans par d\u00e9faut et 10 ans sur l\u2019onduleur dans ses CGV), pas l\u2019assurance.'],
                       ['Usure / d\u00e9gradation normale', '\u2717 Non', 'Pas un sinistre. D\u00e9gradation de performance = garantie constructeur.'],
                     ].map(([risque, couvert, details], i) => (
                       <tr key={i} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
@@ -133,6 +133,7 @@ export default function AssuranceBalconPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">Sur l&apos;&eacute;cart entre la fiche produit et les CGV de Beem, voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
             </section>
 
             <section>

@@ -19,7 +19,7 @@ export const metadata: Metadata = withCanonicalOg({
 
 const faqData = [
   { question: 'Peut-on encore acheter le Beem On 460W comme premier kit ?', answer: 'Non. En octobre 2026, Beem ne le vendait déjà plus qu\'en extension (429 €, sans Beembox). Au 5 novembre 2026, il n\'est plus du tout au catalogue : son ancienne fiche renvoie vers le Beem On 500 Wc. Pour un premier achat, voir notre avis du Beem On 500 Wc (429 €, en précommande chez Beem avec expédition à partir de janvier 2027, ou livré en 3 jours ouvrés chez Leroy Merlin au même prix).' },
-  { question: 'Le Beem On 460W reste-t-il un bon kit solaire ?', answer: 'Sur le plan technique, oui : panneau bifacial TOPCon de 460 Wc, 4,7/5 sur Trustpilot, garantie 25 ans. Mais il n\'est plus vendu : retiré comme station autonome, puis du catalogue Beem (vérifié le 5 novembre 2026). Son successeur est le Beem On 500 Wc.' },
+  { question: 'Le Beem On 460W reste-t-il un bon kit solaire ?', answer: 'Sur le plan technique, oui : panneau bifacial TOPCon de 460 Wc, 4,7/5 sur Trustpilot, garantie de 25 ans annoncée sur la fiche (3 ans par défaut dans les CGV, 10 ans sur l\'onduleur). Mais il n\'est plus vendu : retiré comme station autonome, puis du catalogue Beem (vérifié le 5 novembre 2026). Son successeur est le Beem On 500 Wc.' },
   { question: 'Beem On 460W vs Sunology PLAY2 : lequel choisir ?', answer: 'Cette comparaison n\'est plus pertinente pour un premier achat : le 460W n\'est plus vendu. Pour comparer un premier kit, voir Beem On 500 Wc (429 €) contre Sunology PLAY (599 €).' },
   { question: 'Combien produit le Beem On 460W ?', answer: 'Entre 420 et 630 kWh/an selon la région et l\'orientation. En région lyonnaise, exposition sud, comptez ~469 kWh/an soit environ 80 € d\'économies la première année et environ 2 830 € sur 25 ans (inflation 3,3 %/an, dégradation des panneaux 0,5 %/an). Le produit n\'étant plus vendu, nous ne calculons plus de retour sur investissement.' },
 ];
@@ -88,7 +88,7 @@ export default function BeemOnAvisPage() {
                   { t: 'Paiement en 10x sans frais', d: 'Beem propose le paiement fractionné jusqu\'à 10x sans frais sur ses produits, extension comprise.' },
                   { t: 'Option Beem ZEN', d: 'Pour 49€ de plus, Beem s\'occupe de toutes les démarches administratives : déclaration CACSI Enedis, convention d\'autoconsommation. Pratique pour les non-initiés.' },
                   { t: 'Compatible avec l\'écosystème Beem', d: 'L\'extension se connecte à une Beembox déjà installée : suivi en temps réel, historique de production et économies cumulées sur une seule app pour toutes vos stations.' },
-                  { t: 'Technique solide', d: 'Panneau bifacial TOPCon, micro-onduleur APSystems, garantie 25 ans et 4,7/5 sur Trustpilot : la qualité du produit n\'a pas changé, seul son positionnement commercial a évolué.' },
+                  { t: 'Technique solide', d: 'Panneau bifacial TOPCon, micro-onduleur APSystems, garantie de 25 ans annoncée (CGV : 3 ans par défaut) et 4,7/5 sur Trustpilot : la qualité du produit n\'a pas changé, seul son positionnement commercial a évolué.' },
                 ].map((p, i) => (
                   <div key={i} className="card border-l-4 border-l-green">
                     <h3 className="font-bold text-sm mb-1">{p.t}</h3>
@@ -146,7 +146,7 @@ export default function BeemOnAvisPage() {
 
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Notre verdict</h2>
-              <p className="text-charcoal-light leading-relaxed mb-4">Le Beem On 460W reste techniquement un bon panneau solaire : bifacial TOPCon, garantie 25 ans, 4,7/5 sur Trustpilot. Mais il n&apos;est plus vendu&nbsp;: Beem Energy l&apos;a retir&eacute; de son catalogue (v&eacute;rifi&eacute; le 5 novembre 2026).</p>
+              <p className="text-charcoal-light leading-relaxed mb-4">Le Beem On 460W reste techniquement un bon panneau solaire : bifacial TOPCon, garantie de 25 ans annonc&eacute;e (3 ans par d&eacute;faut dans les CGV), 4,7/5 sur Trustpilot. Mais il n&apos;est plus vendu&nbsp;: Beem Energy l&apos;a retir&eacute; de son catalogue (v&eacute;rifi&eacute; le 5 novembre 2026).</p>
               <p className="text-charcoal-light leading-relaxed mb-4">Pour un premier achat, ce n&apos;est donc plus l&apos;option à considérer : regardez plutôt le <Link href="/avis/beem-on-500w" className="text-green hover:underline">Beem On 500 Wc</Link> (429€, en pr&eacute;commande, qui l&apos;a remplac&eacute;) ou le <Link href="/avis/sunology-play-2" className="text-green hover:underline">Sunology PLAY</Link> (599€, 515&nbsp;W).</p>
               <p className="text-charcoal-light leading-relaxed"><strong>Note finale : <span className="text-amber-dark text-xl font-extrabold">8/10</span></strong> — pour le produit ; à réserver aux propriétaires d&apos;une installation Beem existante.</p>
               <a href="https://beemenergy.fr/products/kit-solaire-plug-and-play-beem-on-solo-500w-sans-rallonge" target="_blank" rel="sponsored noopener" className="btn-affiliate inline-flex mt-4">Voir le successeur : Beem On 500 Wc &rarr;</a>

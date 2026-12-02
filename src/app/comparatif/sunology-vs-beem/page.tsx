@@ -178,7 +178,7 @@ export default function SunologyVsBeemPage() {
                   { t: 'L’installation la plus simple', d: 'Le châssis est pré-assemblé en usine : on le déplie, on remplit les lests, on branche. Le Beem demande d’assembler son support et de brancher un Smart Plug pour le suivi.' },
                   { t: 'Wi-Fi intégré au micro-onduleur', d: 'Le MX500 se connecte directement à la box : pas d’appareil supplémentaire à placer entre le kit et la prise. L’application Sunology affiche la production dès la mise en service.' },
                   { t: 'Panneau plus court', d: 'Grâce aux cellules back-contact, le PLAY mesure 1,80 m de long contre 1,96 m pour le Beem On, pour une puissance supérieure. Sur un balcon étroit, 16 cm peuvent faire la différence.' },
-                  { t: 'Des garanties plus longues', d: 'Garantie intégrale de 25 ans (panneau, micro-onduleur, châssis) et garantie de puissance de 30 ans sur le panneau, contre 25 ans chez Beem.' },
+                  { t: 'Des garanties plus longues', d: 'Garantie intégrale de 25 ans (panneau, micro-onduleur, châssis) et garantie de puissance de 30 ans sur le panneau, contre 25 ans annoncés chez Beem (3 ans par défaut dans ses CGV, 10 ans sur l\'onduleur).' },
                   { t: 'Disponible tout de suite', d: `En stock chez Sunology (vérifié le ${verifiedLabel('sunology-play')}), sans procédure collective à notre connaissance. Pour un achat censé durer 25 ans, la solidité du vendeur compte.` },
                 ].map((p) => (
                   <div key={p.t} className="card border-l-4 border-l-green">

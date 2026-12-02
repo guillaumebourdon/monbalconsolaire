@@ -313,7 +313,7 @@ export default function SunologyGoPage() {
                       ['Installation', '~16 min', '~1 min', '~1 heure'],
                       ['ROI (Lyon sud)', '6,9 ans', '6,2 ans', '3,7 ans'],
                       ['Batterie', 'Non (VAULT en option)', 'Non (PLAY MAX avec batterie)', 'Non'],
-                      ['Garantie', '25 ans', '25-30 ans', '25 ans'],
+                      ['Garantie', '25 ans', '25-30 ans', '25 ans annoncés*'],
                     ].map(([c, go, play, beem], i) => (
                       <tr key={i} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-green-pale/30' : 'bg-cream/50'}`}>
                         <td className="p-3 font-semibold">{c}</td>
@@ -325,6 +325,7 @@ export default function SunologyGoPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
               <p className="text-charcoal-light leading-relaxed">Pour comparer tous les kits du marché&nbsp;: <Link href="/comparatif/meilleur-kit-solaire-2026" className="text-green hover:underline">voir notre comparatif complet →</Link></p>
             </section>
 

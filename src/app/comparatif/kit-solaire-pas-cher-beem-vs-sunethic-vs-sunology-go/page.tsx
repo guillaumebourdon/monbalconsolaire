@@ -40,7 +40,7 @@ const faqData = [
   },
   {
     question: 'Un kit solaire pas cher, c\'est moins fiable ?',
-    answer: 'Pas forcément, mais le prix bas ne doit jamais se faire au détriment de la garantie et du SAV. Les trois kits de cette comparaison ont une garantie de 25 ans sur le panneau et un interlocuteur en France. Méfiez-vous plutôt des kits génériques sans marque à 150-250 € sur Amazon : garantie courte ou inexistante, SAV aléatoire, et la puissance annoncée n\'est pas toujours celle livrée.',
+    answer: 'Pas forcément, mais le prix bas ne doit jamais se faire au détriment de la garantie et du SAV. Les trois kits de cette comparaison affichent une garantie de 25 ans sur le panneau et un interlocuteur en France. Pour Beem, ces 25 ans figurent sur la fiche produit : ses CGV prévoient 3 ans par défaut et 10 ans pour l\'onduleur (voir notre avis sur Beem). Méfiez-vous plutôt des kits génériques sans marque à 150-250 € sur Amazon : garantie courte ou inexistante, SAV aléatoire, et la puissance annoncée n\'est pas toujours celle livrée.',
   },
   {
     question: 'Avec un petit budget, vaut-il mieux attendre le retour du Beem Kit 300W ?',
@@ -63,7 +63,7 @@ const rows: Row[] = [
   { c: 'ROI (méthodologie du site)', beem: '3,7 ans', sunethic: '7,3 ans', go: '6,9 ans' },
   { c: 'Pose', beem: '4 panneaux indépendants (mur/sol)', sunethic: '1 panneau, support inclinable', go: 'Sol ou garde-corps, sans percer' },
   { c: 'Origine du panneau', beem: 'Conçu et assemblé à Nantes', sunethic: 'Voltec Solar, Alsace', go: 'Hors France' },
-  { c: 'Garantie panneau', beem: '25 ans (80 % à 23 ans)', sunethic: '25-30 ans', go: '25 ans' },
+  { c: 'Garantie panneau', beem: '25 ans annoncés* (80 % à 23 ans)', sunethic: '25-30 ans', go: '25 ans' },
   { c: 'Batterie compatible', beem: 'Beem Battery (non adaptée)', sunethic: 'Non native', go: 'Sunology VAULT (compatibilité non confirmée)' },
 ];
 
@@ -138,6 +138,7 @@ export default function KitSolairePasCherPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
               <p className="text-xs text-stone mt-4 leading-relaxed">
                 Prix Beem Kit 300W v&eacute;rifi&eacute; le 5 novembre 2026 sur beemenergy.fr ({availabilityBadge('beem-kit-300w')}) ; Sunethic F500 v&eacute;rifi&eacute; le 18 novembre 2026 sur sunethic.fr ; Sunology GO v&eacute;rifi&eacute; le 5 novembre 2026 sur sunology.eu. egress r&eacute;seau vers ces trois sites bloqu&eacute; depuis cet environnement le 20 novembre 2026 (m&ecirc;me blocage que les entr&eacute;es pr&eacute;c&eacute;dentes du calendrier) : recherche web compl&eacute;mentaire effectu&eacute;e ce jour (Dealabs, Tom&apos;s Guide, Neozone, HelloWatt, Selectra), aucune offre Black Friday 2026 dat&eacute;e et confirm&eacute;e trouv&eacute;e sp&eacute;cifiquement sur ces trois produits &agrave; cette date : les valeurs v&eacute;rifi&eacute;es ci-dessus sont conserv&eacute;es sans changement. Production et ROI calcul&eacute;s via notre m&eacute;thodologie standard (Lyon, sud, Performance Ratio 0,85, autoconsommation 85&nbsp;%).
               </p>

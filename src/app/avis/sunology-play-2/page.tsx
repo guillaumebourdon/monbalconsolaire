@@ -216,7 +216,7 @@ export default function AvisPage() {
                       ['ROI (méthodologie)', `${ROI} ans`, '4,7 ans', '7,3 ans'],
                       ['Installation', 'Châssis pré-assemblé', '~5 min', '~10 min'],
                       ['App suivi', 'STREAM (Wi-Fi natif)', 'Beem (Beembox)', 'Non précisé'],
-                      ['Garantie', '25 ans intégrale + 30 ans puissance', '25 ans', '25 ans'],
+                      ['Garantie', '25 ans intégrale + 30 ans puissance', '25 ans annoncés*', '25 ans'],
                       ['Made in France', 'Assemblé en France', 'Non', 'Oui'],
                       ['Solidité financière', 'Bonne', '⚠️ Proc. sauvegarde', 'Bonne'],
                     ].map(([c, s, b, su], i) => (
@@ -230,6 +230,7 @@ export default function AvisPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
               <p className="text-xs text-stone mt-2 mb-3">&#9733; Notre recommandation pour la simplicit&eacute;. &Agrave; puissance proche, le Beem On 500 Wc est 170&nbsp;&euro; moins cher (en pr&eacute;commande chez Beem, exp&eacute;dition &agrave; partir de janvier 2027&nbsp;; 3 jours ouvr&eacute;s chez Leroy Merlin), mais Beem Energy est en proc&eacute;dure de sauvegarde depuis novembre 2025 &mdash; SAV maintenu, risque long terme &agrave; peser.</p>
               <Link href="/comparatif/sunology-vs-beem" className="text-green font-semibold text-sm hover:underline">&rarr; Le match d&eacute;taill&eacute; PLAY vs Beem On 500 Wc</Link>
               <p className="text-sm text-charcoal-light mt-2">Et si vous h&eacute;sitez entre les deux marques plut&ocirc;t qu&apos;entre deux kits&nbsp;: <Link href="/comparatif/sunology-vs-beem" className="text-green font-semibold hover:underline">Sunology vs Beem, le comparatif des gammes</Link>.</p>

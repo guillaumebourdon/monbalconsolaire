@@ -106,7 +106,7 @@ const comparaison = [
   ['Assemblé en France', 'Oui', 'Non', 'Non'],
   ['App', 'MyDualSun', 'STREAM', 'Beem App'],
   ['Batterie compatible', 'Non', 'VAULT (option)', 'Beem Battery (option)'],
-  ['Garantie', '25 ans + 30 ans perf.', 'Panneau 30 ans + 30 ans perf., onduleur 25 ans', '25 ans'],
+  ['Garantie', '25 ans + 30 ans perf.', 'Panneau 30 ans + 30 ans perf., onduleur 25 ans', '25 ans annoncés*'],
   ['Vente en ligne', 'Non (revendeurs)', 'Oui (direct)', 'Oui (direct)'],
   ['Paiement fractionné', 'Selon revendeur', 'Non', '4x ou 10x sans frais'],
 ];
@@ -349,6 +349,7 @@ export default function DualsunPreasyPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
               <p className="text-charcoal-light leading-relaxed text-sm">
                 Le PREASY perd sur presque tous les critères objectifs : prix, puissance, poids, facilité d&apos;installation. Il ne gagne que sur le design et le Made in France. La question est : combien êtes-vous prêt à payer pour ces deux critères ?
               </p>

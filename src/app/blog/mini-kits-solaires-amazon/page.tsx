@@ -151,13 +151,14 @@ export default function MiniKitsAmazonPage() {
                     <tr className="bg-white border-b border-border-light"><td className="p-3 font-semibold">Prix</td><td className="text-center p-3">280 €</td><td className="text-center p-3">199 € (rupture)</td></tr>
                     <tr className="bg-cream/50 border-b border-border-light"><td className="p-3 font-semibold">Production estimée</td><td className="text-center p-3">~280 kWh/an</td><td className="text-center p-3">~320 kWh/an</td></tr>
                     <tr className="bg-white border-b border-border-light"><td className="p-3 font-semibold">Micro-onduleur</td><td className="text-center p-3">Chinois non certifié</td><td className="text-center p-3">Deye certifié CE</td></tr>
-                    <tr className="bg-cream/50 border-b border-border-light"><td className="p-3 font-semibold">Garantie panneau</td><td className="text-center p-3">10 ans</td><td className="text-center p-3">25 ans</td></tr>
+                    <tr className="bg-cream/50 border-b border-border-light"><td className="p-3 font-semibold">Garantie panneau</td><td className="text-center p-3">10 ans</td><td className="text-center p-3">25 ans annonc&eacute;s*</td></tr>
                     <tr className="bg-white border-b border-border-light"><td className="p-3 font-semibold">SAV français</td><td className="text-center p-3">Via Amazon</td><td className="text-center p-3">Direct Beem</td></tr>
                     <tr className="bg-cream/50 border-b border-border-light"><td className="p-3 font-semibold">Déclaration CACSI</td><td className="text-center p-3">À faire soi-même</td><td className="text-center p-3">Pré-remplie fournie</td></tr>
                     <tr className="bg-white"><td className="p-3 font-semibold">Verdict</td><td className="text-center p-3 text-xs">Bon pour tester</td><td className="text-center p-3 text-xs font-bold text-green">Meilleur rapport long terme</td></tr>
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur. Voir notre <Link href="/avis/beem" className="text-green hover:underline">avis sur Beem</Link>.</p>
               <p className="text-charcoal-light leading-relaxed">Sur 25 ans, la différence de 40 kWh/an (soit ~8 €/an) représente 200 € de production en plus côté Beem, qui est aussi moins cher à l&apos;achat (199 € contre 280 €) quand il est en stock. Avec la meilleure garantie et le SAV direct, le Beem Kit 300W serait le meilleur choix pour un usage permanent — mais il est indisponible (rupture chez Beem au 5 novembre 2026). Si vous voulez <em>tester</em> le solaire tout de suite ou pour un usage mixte (balcon/camping), un Jackery reste une option valable.</p>
             </section>
 

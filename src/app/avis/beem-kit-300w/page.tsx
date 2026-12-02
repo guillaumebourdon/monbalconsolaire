@@ -290,7 +290,7 @@ export default function BeemKit300WAvisPage() {
                       ['Bifacial', 'Non', 'Oui', 'Oui'],
                       ['ROI (Lyon)', '3,7 ans', '4,7 ans', '6,2 ans'],
                       ['Disponibilité (01/12/2026)', 'En rupture', 'Précommande, expédition à partir de janvier 2027', 'En stock'],
-                      ['Garantie annoncée', '25 ans', '25 ans', '25 ans'],
+                      ['Garantie annoncée', '25 ans*', '25 ans*', '25 ans'],
                     ].map(([c, bk, bo, sp], i) => (
                       <tr key={i} className={`border-b border-border-light ${i % 2 === 0 ? 'bg-white' : 'bg-cream/50'}`}>
                         <td className="p-3 font-semibold">{c}</td>
@@ -302,6 +302,7 @@ export default function BeemKit300WAvisPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone mt-2">* Beem&nbsp;: 25 ans annonc&eacute;s sur la fiche produit&nbsp;; les CGV de Beem pr&eacute;voient 3 ans par d&eacute;faut, 10 ans sur l&apos;onduleur.</p>
               <p className="text-charcoal-light leading-relaxed">Pour une comparaison d&eacute;taill&eacute;e de tous les kits : <Link href="/comparatif/meilleur-kit-solaire-2026" className="text-green hover:underline">voir notre comparatif complet &rarr;</Link></p>
             </section>
 

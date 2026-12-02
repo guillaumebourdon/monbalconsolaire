@@ -112,7 +112,7 @@ export default function BeemOn500WcAvisPage() {
                       ['Micro-onduleur', '500 W sortie, rendement > 96,5 %, MPPT > 99,8 %'],
                       ['Dimensions', '1 962 x 1 134 x 30 mm'],
                       ['Poids', '27,4 kg'],
-                      ['Garantie', '25 ans (Beem) ; panneau : 80 % de la puissance après 25 ans'],
+                      ['Garantie', '25 ans annoncés sur la fiche (CGV : 3 ans par défaut, 10 ans onduleur) ; panneau : 80 % de la puissance après 25 ans'],
                       ['Certifications', 'CE, EN 61215, EN 61730'],
                       ['Suivi', 'Smart Plug Wi-Fi 2,4 GHz + app Beem (inclus)'],
                       ['Câble', '5 m fourni'],

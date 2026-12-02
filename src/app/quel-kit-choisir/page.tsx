@@ -626,7 +626,7 @@ export default function QuelKitChoisirPage() {
                 </Link>
               </p>
               <p className="text-sm text-charcoal-light leading-relaxed">
-                500 Wc bifacial TOPCon, micro-onduleur int&eacute;gr&eacute;, app Beem, garantie 25 ans syst&egrave;me. La r&eacute;f&eacute;rence &laquo;&thinsp;meilleur prix&thinsp;&raquo; pour un balcon standard, mais en pr&eacute;commande&nbsp;: {BEEM.availabilityNote} (v&eacute;rifi&eacute; le 5 novembre 2026).
+                500 Wc bifacial TOPCon, micro-onduleur int&eacute;gr&eacute;, app Beem, garantie 25 ans annonc&eacute;e sur la fiche (CGV&nbsp;: 3 ans par d&eacute;faut, 10 ans onduleur, voir <Link href="/avis/beem" className="text-green hover:underline">notre avis sur Beem</Link>). La r&eacute;f&eacute;rence &laquo;&thinsp;meilleur prix&thinsp;&raquo; pour un balcon standard, mais en pr&eacute;commande&nbsp;: {BEEM.availabilityNote} (v&eacute;rifi&eacute; le 5 novembre 2026).
               </p>
             </div>
             <Link href="/avis/beem-on-500w" className="btn-primary text-sm flex-shrink-0">
