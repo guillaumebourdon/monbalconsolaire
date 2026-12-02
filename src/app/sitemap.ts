@@ -28,17 +28,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/comparatif/meilleur-micro-onduleur-2026`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-2026`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/comparatif/sunology-vs-beem`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-11-24', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/kit-solaire-batterie-2026`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/300w-vs-400w-vs-500w-puissance`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/zendure-vs-sunology-vs-beem`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-terrasse-2026`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-terrasse-2026`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
 
     // Études (données ouvertes)
     { url: `${BASE_URL}/etude/rentabilite-kit-solaire-balcon-departement`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Guides
-    { url: `${BASE_URL}/guide/achat-groupe-kit-solaire`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/guide/achat-groupe-kit-solaire`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/guide/demenager-kit-solaire-balcon`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/guide/panneau-solaire-balcon-debutant`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/guide/panneau-solaire-balcon-locataire`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
