@@ -27,8 +27,8 @@ const faqData = [
     answer: `Oui, mais modestement. Avec notre méthodologie (Lyon, plein sud, PR 0,85, autoconsommation 85 %, ${KWH_PRICE_LABEL}), le GO produit environ 275 kWh/an pour environ 47 € d\'économies la première année. Le retour sur investissement est de 6,9 ans avec l\'inflation tarifaire de 3,3 %/an et une dégradation des panneaux de 0,5 %/an, soit 7,6 ans sans inflation. Sur 25 ans, les économies cumulées atteignent environ 1 660 €. C\'est plus long que le Sunology PLAY (6,2 ans) et le Beem Kit 300W (3,7 ans, mais en rupture de stock), car le GO coûte plus cher au watt-crête.`,
   },
   {
-    question: 'Quelle différence entre le Sunology GO et le Sunology CITY (arrêté) ?',
-    answer: 'Le CITY (300 W au total en 2 panneaux, 599 € au dernier prix public relevé sur sunology.eu en octobre 2025) était conçu exclusivement pour le garde-corps et n\'est plus commercialisé par Sunology. Le GO (270 W, 349 €) le remplace sur ce segment mais avec une puissance plus faible et un prix nettement inférieur. Contrairement au CITY, le GO se pose aussi bien au sol (avec ballasts) que sur un garde-corps, ce qui en fait un kit plus polyvalent, pas un simple remplaçant à l\'identique.',
+    question: 'Quelle différence entre le Sunology GO et le Sunology CITY ?',
+    answer: 'Le CITY (300 W au total en 2 panneaux, 599 € sur sunology.eu) est conçu exclusivement pour le garde-corps ; sa fiche reste commandable (vérifié le 2 décembre 2026), mais il n\'apparaît plus dans la gamme présentée par Sunology. Le GO (270 W, 349 €) prend sa place sur ce segment mais avec une puissance plus faible et un prix nettement inférieur. Contrairement au CITY, le GO se pose aussi bien au sol (avec ballasts) que sur un garde-corps, ce qui en fait un kit plus polyvalent, pas un simple remplaçant à l\'identique.',
   },
   {
     question: 'Le GO peut-il se fixer sur un garde-corps sans percer ?',
@@ -70,8 +70,8 @@ const points_forts = [
     detail: 'Alignée sur le reste de la gamme Sunology (Nantes). Garantie panneau 25 ans, délai de réponse SAV annoncé de 24-48h.',
   },
   {
-    titre: 'Comble le vide laissé par le CITY',
-    detail: 'Depuis le retrait du CITY du catalogue, Sunology n\'avait plus d\'offre pensée pour les très petits balcons. Le GO reprend ce rôle, à un prix d\'entrée plus accessible.',
+    titre: 'Prend la place du CITY dans la gamme',
+    detail: 'Le CITY n\'apparaît plus dans la gamme présentée par Sunology (sa fiche reste commandable, à 599 €). Le GO devient l\'offre mise en avant pour les très petits balcons, à un prix d\'entrée bien plus accessible.',
   },
 ];
 
@@ -185,7 +185,7 @@ export default function SunologyGoPage() {
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">Notre avis en résumé</h2>
             <p className="text-charcoal-light text-sm leading-relaxed">
-              Le Sunology GO (349 &euro;, 270 W) est le kit le plus accessible et le plus compact de la gamme Sunology. Il comble le vide laiss&eacute; par le <Link href="/avis/sunology-city" className="text-green hover:underline font-semibold">CITY</Link> (d&eacute;sormais arr&ecirc;t&eacute;) en offrant une pose au sol <strong>ou</strong> sur garde-corps, pour un prix plus accessible. <strong>Mais</strong> sa puissance modeste (270 W) et son prix au watt &eacute;lev&eacute; (1,29 &euro;/Wc) en font un choix de niche&nbsp;: tr&egrave;s pertinent pour un balcon vraiment exigu, moins rentable qu&apos;un <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">PLAY</Link> ou qu&apos;un <Link href="/avis/beem-kit-300w" className="text-green hover:underline font-semibold">Beem Kit 300W</Link> dès que vous avez un peu plus de place.
+              Le Sunology GO (349 &euro;, 270 W) est le kit le plus accessible et le plus compact de la gamme Sunology. Il comble le vide laiss&eacute; par le <Link href="/avis/sunology-city" className="text-green hover:underline font-semibold">CITY</Link> (absent de la gamme pr&eacute;sent&eacute;e, m&ecirc;me si sa fiche reste commandable) en offrant une pose au sol <strong>ou</strong> sur garde-corps, pour un prix plus accessible. <strong>Mais</strong> sa puissance modeste (270 W) et son prix au watt &eacute;lev&eacute; (1,29 &euro;/Wc) en font un choix de niche&nbsp;: tr&egrave;s pertinent pour un balcon vraiment exigu, moins rentable qu&apos;un <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">PLAY</Link> ou qu&apos;un <Link href="/avis/beem-kit-300w" className="text-green hover:underline font-semibold">Beem Kit 300W</Link> dès que vous avez un peu plus de place.
             </p>
           </div>
 
@@ -193,10 +193,10 @@ export default function SunologyGoPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Pourquoi un kit encore plus compact ?</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                La gamme Sunology s&apos;est jusqu&apos;ici construite autour du <Link href="/avis/sunology-play-2" className="text-green hover:underline">PLAY</Link> (515 W, pose au sol) et de sa version batterie, le PLAY MAX. Le <Link href="/avis/sunology-city" className="text-green hover:underline">CITY</Link> occupait le segment des balcons étroits avec une fixation garde-corps dédiée, avant d&apos;être retiré du catalogue en 2026.
+                La gamme Sunology s&apos;est jusqu&apos;ici construite autour du <Link href="/avis/sunology-play-2" className="text-green hover:underline">PLAY</Link> (515 W, pose au sol) et de sa version batterie, le PLAY MAX. Le <Link href="/avis/sunology-city" className="text-green hover:underline">CITY</Link> occupait le segment des balcons étroits avec une fixation garde-corps dédiée, avant de dispara&icirc;tre de la gamme pr&eacute;sent&eacute;e par Sunology en 2026 (sa fiche reste commandable au 2 d&eacute;cembre 2026).
               </p>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Le GO reprend ce rôle de kit d&apos;entrée pour petit espace, mais avec une approche différente&nbsp;: au lieu de se spécialiser uniquement sur le garde-corps comme le CITY, Sunology le présente comme un kit « passe-partout », compatible à la fois avec une pose au sol (ballasts) et une pose sur rambarde (cadre 30 mm, sans perçage). Sa puissance de 270 W et son prix de 349 &euro; en font surtout le ticket d&apos;entrée le plus bas de la marque, sous les 599 &euro; du PLAY (et de l&apos;ancien CITY, 300&nbsp;W).
+                Le GO reprend ce rôle de kit d&apos;entrée pour petit espace, mais avec une approche différente&nbsp;: au lieu de se spécialiser uniquement sur le garde-corps comme le CITY, Sunology le présente comme un kit « passe-partout », compatible à la fois avec une pose au sol (ballasts) et une pose sur rambarde (cadre 30 mm, sans perçage). Sa puissance de 270 W et son prix de 349 &euro; en font surtout le ticket d&apos;entrée le plus bas de la marque, sous les 599 &euro; du PLAY (et du CITY, 300&nbsp;W).
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
                 {[
@@ -439,7 +439,7 @@ export default function SunologyGoPage() {
                   <p className="text-xs text-charcoal-light mt-1">Le kit posé au sol de Sunology, plus rentable mais plus encombrant</p>
                 </Link>
                 <Link href="/avis/sunology-city" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Sunology CITY (arrêté)</h3>
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Avis Sunology CITY</h3>
                   <p className="text-xs text-charcoal-light mt-1">L&apos;ancien kit garde-corps que le GO vient remplacer</p>
                 </Link>
                 <Link href="/avis/beem-kit-300w" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">

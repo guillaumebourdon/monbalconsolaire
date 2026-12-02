@@ -38,6 +38,7 @@ const playCalc = sim(PLAY.priceEur, PLAY.powerWc, false);
 const goCalc = sim(GO.priceEur, GO.powerWc, false);
 const maxCalc = sim(MAX.priceEur, MAX_OUTPUT_W, true);
 const playVaultCalc = sim(PLAY.priceEur + VAULT.priceEur, PLAY.powerWc, true);
+const cityCalc = sim(CITY.priceEur, CITY.powerWc, false);
 
 const PLAY_PRICE = priceLabel('sunology-play');
 const GO_PRICE = priceLabel('sunology-go');
@@ -64,7 +65,7 @@ const faqData = [
   },
   {
     question: 'Le Sunology PLAY 2 et le CITY sont-ils encore vendus ?',
-    answer: `Le PLAY 2 a été remplacé par le PLAY ${PLAY.powerWc} W, au même prix (${PLAY_PRICE}). Le CITY (kit garde-corps 300 W, ${CITY_PRICE} au dernier prix relevé en octobre 2025) n'apparaît plus dans la gamme présentée sur sunology.eu : le GO a repris ce rôle. Des PLAY 2 et des CITY circulent encore en occasion ou chez des revendeurs : vérifiez la puissance et la garantie avant d'acheter.`,
+    answer: `Le PLAY 2 a été remplacé par le PLAY ${PLAY.powerWc} W, au même prix (${PLAY_PRICE}). Le CITY (kit garde-corps ${CITY.powerWc} W, ${CITY_PRICE}) reste commandable sur sa fiche sunology.eu (vérifié le 2 décembre 2026), mais n'apparaît plus dans la gamme présentée : au même prix, le PLAY fournit ${PLAY.powerWc} W. Des PLAY 2 circulent encore en occasion ou chez des revendeurs : vérifiez la puissance et la garantie avant d'acheter.`,
   },
   {
     question: 'Comment contacter le SAV Sunology ?',
@@ -123,13 +124,13 @@ const gamme = [
   },
   {
     nom: 'CITY',
-    statut: 'Arrêté',
-    puissance: '300 W',
-    prix: `${CITY_PRICE} (dernier prix, oct. 2025)`,
-    roi: '—',
+    statut: 'En vente (hors gamme présentée)',
+    puissance: `${CITY.powerWc} W`,
+    prix: CITY_PRICE,
+    roi: `${fr(cityCalc.roi)} ans`,
     note: '7,5/10',
     href: '/avis/sunology-city',
-    commentaire: 'Ancien kit garde-corps, remplacé de fait par le GO.',
+    commentaire: 'Kit garde-corps encore sur sunology.eu, au prix du PLAY pour bien moins de puissance.',
   },
 ];
 
@@ -189,7 +190,7 @@ export default function AvisSunologyPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">La gamme Sunology en d&eacute;cembre 2026</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Les noms ont beaucoup chang&eacute; en deux ans, d&apos;o&ugrave; une partie de la confusion dans les recherches&nbsp;: le <strong>PLAY 2</strong> est devenu le <strong>PLAY</strong> ({PLAY.powerWc}&nbsp;W, m&ecirc;me prix), le <strong>CITY</strong> n&apos;appara&icirc;t plus dans la gamme et le <strong>GO</strong> (affich&eacute; &laquo;&nbsp;GO!&nbsp;&raquo; sur le site) a pris sa place sur les petits balcons. Le tableau ci-dessous reprend nos avis d&eacute;taill&eacute;s&nbsp;; le retour sur investissement est calcul&eacute; avec notre m&eacute;thodologie standard (Lyon, plein sud, {KWH_PRICE_LABEL}).
+                Les noms ont beaucoup chang&eacute; en deux ans, d&apos;o&ugrave; une partie de la confusion dans les recherches&nbsp;: le <strong>PLAY 2</strong> est devenu le <strong>PLAY</strong> ({PLAY.powerWc}&nbsp;W, m&ecirc;me prix), le <strong>CITY</strong> n&apos;appara&icirc;t plus dans la gamme pr&eacute;sent&eacute;e (sa fiche reste commandable) et le <strong>GO</strong> (affich&eacute; &laquo;&nbsp;GO!&nbsp;&raquo; sur le site) a pris sa place sur les petits balcons. Le tableau ci-dessous reprend nos avis d&eacute;taill&eacute;s&nbsp;; le retour sur investissement est calcul&eacute; avec notre m&eacute;thodologie standard (Lyon, plein sud, {KWH_PRICE_LABEL}).
               </p>
               <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
                 <table className="w-full text-sm border-collapse min-w-[640px]">
@@ -349,7 +350,7 @@ export default function AvisSunologyPage() {
                   { href: '/avis/sunology-go', t: `GO (${GO.powerWc} W, ${GO_PRICE}) : 7/10`, d: `Pour un balcon exigu ou une pose sur garde-corps sans perçage. ROI de ${fr(goCalc.roi)} ans : plus long que le PLAY car plus cher au watt.` },
                   { href: '/avis/sunology-play-max', t: `PLAY MAX (${MAX_PRICE}) : 7/10`, d: `Station ${MAX.powerWc} W + batterie VAULT 700 Wh. Pratique pour consommer le soir, mais ROI de ${fr(maxCalc.roi)} ans, chimie Li-Ion non LFP et onduleur plafonné à ${MAX_OUTPUT_W} W.` },
                   { href: '/avis/sunology-vault', t: `VAULT (${VAULT_PRICE}) : 6/10`, d: `Batterie nomade 700 Wh. Compatibilité avec un PLAY ou un GO existant non documentée : demandez une confirmation écrite avant d’acheter.` },
-                  { href: '/avis/sunology-city', t: 'CITY (arrêté) : 7,5/10', d: 'Le kit garde-corps historique de la marque. À n’acheter qu’en occasion bien décotée ; le GO est l’alternative actuelle.' },
+                  { href: '/avis/sunology-city', t: 'CITY : 7,5/10', d: 'Le kit garde-corps historique de la marque, encore commandable sur sunology.eu mais absent de la gamme présentée. Même prix que le PLAY pour bien moins de puissance ; le GO est l’alternative compacte.' },
                 ].map((v) => (
                   <Link key={v.href} href={v.href} className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                     <h3 className="font-bold text-sm group-hover:text-green transition-colors">{v.t}</h3>
@@ -387,7 +388,7 @@ export default function AvisSunologyPage() {
                   'Votre priorité est le prix au watt : Beem et Sunethic coûtent nettement moins cher à puissance égale',
                   'Vous voulez surtout du stockage rentable : le PLAY MAX se rembourse bien plus lentement que le PLAY seul',
                   'Vous avez besoin d’un SAV joignable rapidement par téléphone : 4 heures de créneaux par jour ouvré',
-                  'Vous envisagez un PLAY 2 ou un CITY d’occasion sans décote nette ni garantie transmissible',
+                  'Vous envisagez un PLAY 2 d’occasion sans décote nette ni garantie transmissible',
                 ].map((point) => (
                   <div key={point} className="flex items-start gap-2 text-sm text-charcoal-light">
                     <span className="text-amber-dark font-bold">&#10007;</span>

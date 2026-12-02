@@ -44,7 +44,7 @@ const reviews = [
   { slug: 'beem-kit-300w', title: 'Beem Kit 300W : avis du kit petit budget', excerpt: `4 panneaux modulaires, ${priceLabel('beem-kit-300w')}, mais en rupture chez Beem au 05/11/2026. Avis négatifs analysés.`, badge: 'En rupture', score: '7.5/10', price: cardPriceLabel('beem-kit-300w') },
   { slug: 'sunology-play-max', title: 'Sunology PLAY MAX : kit + batterie, ça vaut le coup ?', excerpt: `Station ${PRODUCTS['sunology-play-max'].powerWc}\u00a0W + batterie 700 Wh à ${priceLabel('sunology-play-max')} (1\u00a0079\u00a0€ en promotion jusqu\u2019au 4 décembre 2026). Stockez le solaire pour le soir.`, badge: 'Kit + batterie', score: '7/10', price: cardPriceLabel('sunology-play-max') },
   { slug: 'ecoflow-powerstream', title: 'EcoFlow PowerStream : analyse complète (arrêté)', excerpt: 'Plus vendu par EcoFlow France (remplacé par la gamme STREAM). Notre analyse et les alternatives.', badge: 'Arrêté', score: '8/10', price: 'Arrêté' },
-  { slug: 'sunology-city', title: 'Sunology CITY : le kit pour balcons étroits (arrêté)', excerpt: 'Plus vendu par Sunology (remplacé par le GO). Notre analyse du kit garde-corps et les alternatives actuelles.', badge: 'Arrêté', score: '7.5/10', price: 'Arrêté' },
+  { slug: 'sunology-city', title: 'Sunology CITY : le kit pour balcons étroits', excerpt: `Encore commandable sur sunology.eu mais absent de la gamme présentée : ${PRODUCTS['sunology-city'].powerWc} W au prix du PLAY ${PRODUCTS['sunology-play'].powerWc} W.`, badge: 'Garde-corps', score: '7.5/10', price: priceLabel('sunology-city') },
 ];
 
 export default function AvisIndexPage() {

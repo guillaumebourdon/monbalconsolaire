@@ -289,9 +289,9 @@ const ARTICLES: Article[] = [
   {
     slug: '/avis/sunology-city',
     title: 'Sunology CITY',
-    excerpt: 'Plus vendu par Sunology depuis 2026. Analyse du kit garde-corps et alternatives actuelles.',
+    excerpt: 'Kit garde-corps encore commandable sur sunology.eu, mais absent de la gamme présentée et cher au watt.',
     type: 'avis',
-    badge: 'Arrêté',
+    badge: 'Garde-corps',
     tags: ['marque', 'compact'],
     brands: ['Sunology'],
     powers: ['moins-400'],

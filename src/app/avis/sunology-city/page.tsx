@@ -11,21 +11,13 @@ import {
   calculateROIYears,
   calculateTotalSavings25Years,
 } from '@/lib/pricing';
-import { PRODUCTS, priceLabel } from '@/data/products';
+import { PRODUCTS, priceLabel, verifiedLabel, SCHEMA_AVAILABILITY } from '@/data/products';
 import { DEPARTMENTS } from '@/data/departments';
 import { productibleSite } from '@/lib/rentabilite-departements';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { NewsletterBanner } from '@/components/ui/NewsletterBanner';
 import { ProductHero } from '@/components/ui/ProductHero';
 import { withCanonicalOg } from '@/lib/metadata';
-
-export const metadata: Metadata = withCanonicalOg({
-  title: 'Sunology CITY avis (arrêté) : quelles alternatives en 2026 ?',
-  description: 'Sunology CITY : le kit garde-corps n\'est plus vendu par Sunology (sept. 2026). Notre analyse, où le trouver encore et les alternatives (GO, PLAY, Beem).',
-  alternates: {
-    canonical: 'https://monbalconsolaire.fr/avis/sunology-city',
-  },
-});
 
 // ─── Chiffres du CITY : tout vient de products.ts et pricing.ts ───
 const CITY = PRODUCTS['sunology-city'];
@@ -37,6 +29,15 @@ const CITY_PRICE = priceLabel('sunology-city');
 const CITY_W = CITY.powerWc;
 const fr = (n: number, d = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\u202f|\u00a0/g, '\u00a0');
 const euroPerWc = (priceEur: number, powerWc: number) => fr(priceEur / powerWc, 2);
+const CITY_VERIFIED = verifiedLabel('sunology-city');
+
+export const metadata: Metadata = withCanonicalOg({
+  title: `Sunology CITY avis : ${CITY_W} W au prix d'un PLAY ${PLAY.powerWc} W`,
+  description: `Sunology CITY : encore commandable sur sunology.eu (${CITY_PRICE}) mais absent de la gamme. ${CITY_W} W au prix du PLAY ${PLAY.powerWc} W : notre analyse.`,
+  alternates: {
+    canonical: 'https://monbalconsolaire.fr/avis/sunology-city',
+  },
+});
 
 const cityInput = { kitPriceEur: CITY.priceEur, kitPowerWc: CITY_W };
 const CITY_PROD = calculateProductionKwh(cityInput);
@@ -95,7 +96,7 @@ const faqData = [
   },
   {
     question: 'Pourquoi choisir un CITY plutôt qu\'un kit Beem ?',
-    answer: `Le CITY est mieux adapté au garde-corps grâce à son système de fixation dédié (les Beem sont conçus pour la pose au sol). Mais à puissance équivalente, Beem est bien moins cher : Beem Kit ${BEEM_KIT.powerWc} W à ${priceLabel('beem-kit-300w')} (en rupture de stock au ${new Date(BEEM_KIT.verifiedOn).toLocaleDateString('fr-FR')}) contre ${CITY_PRICE} pour le CITY à son dernier prix relevé (octobre 2025). Et le CITY n'est plus vendu par Sunology : aujourd'hui, la vraie alternative garde-corps de la marque est le GO (${GO.powerWc} W, ${priceLabel('sunology-go')}).`,
+    answer: `Le CITY est mieux adapté au garde-corps grâce à son système de fixation dédié (les Beem sont conçus pour la pose au sol). Mais à puissance équivalente, Beem est bien moins cher : Beem Kit ${BEEM_KIT.powerWc} W à ${priceLabel('beem-kit-300w')} (en rupture de stock au ${new Date(BEEM_KIT.verifiedOn).toLocaleDateString('fr-FR')}) contre ${CITY_PRICE} pour le CITY sur sunology.eu (relevé du ${CITY_VERIFIED}). Le CITY reste commandable sur sa fiche, mais Sunology ne le présente plus dans sa gamme : l'autre option garde-corps de la marque est le GO (${GO.powerWc} W, ${priceLabel('sunology-go')}).`,
   },
 ];
 
@@ -129,7 +130,7 @@ const points_faibles = [
   },
   {
     titre: 'Prix au watt très élevé',
-    detail: `Au dernier prix relevé, le CITY coûtait ${CITY_PRICE} pour ${CITY_W} W, soit ${euroPerWc(CITY.priceEur, CITY_W)} €/Wc. Un Sunology PLAY (${PLAY.powerWc} W, ${priceLabel('sunology-play')}) est à ${euroPerWc(PLAY.priceEur, PLAY.powerWc)} €/Wc, un Beem Kit à ${euroPerWc(BEEM_KIT.priceEur, BEEM_KIT.powerWc)} €/Wc (en rupture de stock). Vous payez la spécialisation balcon étroit.`,
+    detail: `Le CITY coûte ${CITY_PRICE} pour ${CITY_W} W sur sunology.eu, soit ${euroPerWc(CITY.priceEur, CITY_W)} €/Wc. Le Sunology PLAY (${PLAY.powerWc} W, ${priceLabel('sunology-play')}) est au même prix pour ${PLAY.powerWc - CITY_W} W de plus, soit ${euroPerWc(PLAY.priceEur, PLAY.powerWc)} €/Wc ; un Beem Kit est à ${euroPerWc(BEEM_KIT.priceEur, BEEM_KIT.powerWc)} €/Wc (en rupture de stock). Vous payez cher la spécialisation balcon étroit.`,
   },
   {
     titre: 'Pas de batterie compatible directement',
@@ -179,10 +180,10 @@ export default function SunologyCityPage() {
         description="Avis complet sur le Sunology CITY en 2026."
         url="https://monbalconsolaire.fr/avis/sunology-city"
         datePublished="2026-04-27"
-        dateModified="2026-11-05"
+        dateModified="2026-12-02"
       />
       <SchemaFAQ questions={faqData} />
-      <SchemaProduct name="Sunology CITY" brand="Sunology" description={`Kit solaire ${CITY_W} W (2 panneaux) conçu pour fixation sur garde-corps de balcon étroit, sans perçage. Produit arrêté.`} price={CITY.priceEur} ratingValue={7.5} availability="Discontinued" url="https://monbalconsolaire.fr/avis/sunology-city" />
+      <SchemaProduct name="Sunology CITY" brand="Sunology" description={`Kit solaire ${CITY_W} W (2 panneaux) conçu pour fixation sur garde-corps de balcon étroit, sans perçage.`} price={CITY.priceEur} ratingValue={7.5} availability={SCHEMA_AVAILABILITY[CITY.availability]} url="https://monbalconsolaire.fr/avis/sunology-city" />
       <SchemaBreadcrumb items={[{ label: 'Avis', href: '/avis' }, { label: 'Sunology CITY' }]} />
       <article className="section-padding">
         <div className="container-brand max-w-3xl">
@@ -197,25 +198,21 @@ export default function SunologyCityPage() {
               Le CITY est le seul kit solaire plug-and-play du marché conçu spécifiquement pour s&apos;accrocher au garde-corps d&apos;un balcon urbain. Analyse compl&egrave;te : prix, production estim&eacute;e, installation, et les vrais cas où il vaut le coup. Pour situer le CITY dans le reste de la gamme, lisez notre <Link href="/avis/sunology" className="text-green hover:underline">avis sur la marque Sunology</Link>.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>27 avril 2026 &middot; <strong>Mis &agrave; jour le 5 novembre 2026</strong></span>
+              <span>27 avril 2026 &middot; <strong>Mis &agrave; jour le 2 d&eacute;cembre 2026</strong></span>
               <span>&middot;</span>
               <span>9 min de lecture</span>
             </div>
           </div>
 
           <div className="card-lg border-2 border-amber bg-amber-pale/40 mb-8" role="note">
-            <p className="badge-amber inline-block mb-3">Produit arr&ecirc;t&eacute;</p>
-            <h2 className="font-extrabold text-lg mb-2">Produit plus commercialis&eacute; par le fabricant (constat&eacute; le 27/09/2026)</h2>
+            <p className="badge-amber inline-block mb-3">Statut au {CITY_VERIFIED}</p>
+            <h2 className="font-extrabold text-lg mb-2">Toujours en vente sur sunology.eu, mais absent de la gamme pr&eacute;sent&eacute;e</h2>
             <p className="text-sm text-charcoal-light leading-relaxed mb-3">
-              Le CITY n&apos;appara&icirc;t plus dans le catalogue de la boutique officielle Sunology&nbsp;: son ancienne fiche produit redirige d&eacute;sormais vers la page d&apos;accueil (statut inchang&eacute; au 29/10/2026). Quelques revendeurs tiers l&apos;affichent encore (autour de 570&ndash;600&nbsp;&euro;), parfois en rupture de stock. Si vous en trouvez un, v&eacute;rifiez le stock r&eacute;el et qui assure la garantie avant de commander.
+              La <a href={CITY.url} className="text-green hover:underline" target="_blank" rel="noopener">fiche officielle du CITY</a> est de nouveau en ligne et commandable&nbsp;: {CITY_PRICE}, variantes &laquo;&nbsp;1 station CITY &ndash; {CITY_W}W&nbsp;&raquo; indiqu&eacute;es disponibles (v&eacute;rifi&eacute; le {CITY_VERIFIED}). En revanche, le CITY n&apos;appara&icirc;t plus dans la gamme que Sunology met en avant sur son site (PLAY, PLAY MAX, GO, batteries). Nous l&apos;avions class&eacute; comme arr&ecirc;t&eacute; en septembre 2026, quand son ancienne fiche redirigeait vers l&apos;accueil&nbsp;: ce n&apos;est plus le cas.
             </p>
-            <p className="text-sm font-semibold mb-2">Alternatives actuelles&nbsp;:</p>
-            <ul className="text-sm text-charcoal-light space-y-1.5 mb-4">
-              <li>&bull; <Link href="/avis/sunology-go" className="text-green hover:underline font-semibold">Sunology GO</Link> (349&nbsp;&euro;, 270&nbsp;W)&nbsp;: le kit compact de Sunology qui s&apos;accroche lui aussi &agrave; la rambarde (ou se pose au sol), pour une puissance plus faible.</li>
-              <li>&bull; <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">Sunology PLAY 2</Link>&nbsp;: plus rentable si vous avez la place de le poser au sol.</li>
-              <li>&bull; <Link href="/avis/beem-kit-300w" className="text-green hover:underline font-semibold">Beem Kit 300W</Link>&nbsp;: panneaux modulaires, le plus petit budget du march&eacute;.</li>
-            </ul>
-            <Link href="/avis/sunology-go" className="btn-secondary text-sm inline-flex">Voir le successeur&nbsp;: Sunology GO &rarr;</Link>
+            <p className="text-sm text-charcoal-light leading-relaxed mb-3">
+              Notre r&eacute;serve porte sur le prix&nbsp;: {CITY_W}&nbsp;W pour {CITY_PRICE}, c&apos;est le prix du <Link href="/avis/sunology-play-2" className="text-green hover:underline font-semibold">Sunology PLAY</Link> qui fournit {PLAY.powerWc}&nbsp;W. Si vous pouvez poser au sol, le PLAY est le meilleur achat&nbsp;; si seule la rambarde est disponible, comparez avec le <Link href="/avis/sunology-go" className="text-green hover:underline font-semibold">Sunology GO</Link> ({GO.powerWc}&nbsp;W, {priceLabel('sunology-go')}).
+            </p>
           </div>
 
           <ProductHero
@@ -225,16 +222,16 @@ export default function SunologyCityPage() {
             price={CITY_PRICE}
             score="7,5/10"
             tagline="Le kit pensé pour s'accrocher au garde-corps des balcons urbains."
-            affiliateUrl="/avis/sunology-go"
-            affiliateLabel="Voir le successeur : Sunology GO"
+            affiliateUrl={CITY.url}
+            affiliateLabel="Voir le CITY sur sunology.eu"
             accentColor="amber"
           />
-          <p className="text-xs text-stone mt-2 italic">Dernier prix public relev&eacute; sur sunology.eu&nbsp;: {CITY_PRICE}, d&apos;apr&egrave;s une <a href={CITY.url} className="text-green hover:underline" target="_blank" rel="noopener">copie d&apos;archive du 11/10/2025</a> (&laquo;&nbsp;Stocks &eacute;puis&eacute;s&nbsp;&raquo;) &middot; Produit toujours retir&eacute; de la boutique Sunology (statut v&eacute;rifi&eacute; le 29/10/2026)</p>
+          <p className="text-xs text-stone mt-2 italic">Prix relev&eacute; sur la <a href={CITY.url} className="text-green hover:underline" target="_blank" rel="noopener">fiche sunology.eu</a> le {CITY_VERIFIED}&nbsp;: {CITY_PRICE}, en stock &middot; Le CITY ne figure plus dans la gamme pr&eacute;sent&eacute;e par Sunology</p>
 
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">Notre avis en résumé</h2>
             <p className="text-charcoal-light text-sm leading-relaxed">
-              Le Sunology CITY ({CITY_PRICE} au dernier prix relevé, {CITY_W}&nbsp;W en 2 panneaux) était <strong>le seul vrai choix</strong> pour un balcon étroit où la pose au sol est impossible. Son système de fixation breveté sans perçage et son design soigné en faisaient un produit unique. <strong>Mais</strong> il était cher au watt ({euroPerWc(CITY.priceEur, CITY_W)}&nbsp;&euro;/Wc) et, à exposition équivalente, un Sunology PLAY ou un Beem Kit posé au sol produit 15-20&nbsp;% de plus à puissance égale. <strong>Depuis son retrait du catalogue Sunology</strong>, nous ne le conseillons plus qu&apos;en déstockage sous ~330&nbsp;&euro; (soit ~1,10&nbsp;&euro;/Wc, le niveau des kits actuels), en vérifiant que la garantie est bien assurée. À son ancien prix ({CITY_PRICE}), un kit encore vendu par son fabricant est un bien meilleur achat.
+              Le Sunology CITY ({CITY_PRICE}, {CITY_W}&nbsp;W en 2 panneaux) reste <strong>le kit le plus abouti pour un garde-corps</strong> o&ugrave; la pose au sol est impossible&nbsp;: fixation brevet&eacute;e sans per&ccedil;age, design soign&eacute;. <strong>Mais</strong> il co&ucirc;te {euroPerWc(CITY.priceEur, CITY_W)}&nbsp;&euro;/Wc, le m&ecirc;me prix que le Sunology PLAY pour {PLAY.powerWc - CITY_W}&nbsp;W de moins, et, accroch&eacute; verticalement, il produit encore 15-20&nbsp;% de moins qu&apos;un panneau inclin&eacute;. R&eacute;sultat&nbsp;: un retour sur investissement de {fr(CITY_ROI, 1)}&nbsp;ans en pose inclin&eacute;e de r&eacute;f&eacute;rence, contre {fr(PLAY_ROI, 1)}&nbsp;ans pour le PLAY. Nous ne le conseillons que si la rambarde est votre seule option et que le GO ({GO.powerWc}&nbsp;W) ne vous suffit pas. Il reste commandable sur sunology.eu, mais n&apos;appara&icirc;t plus dans la gamme pr&eacute;sent&eacute;e par la marque&nbsp;: un signe qu&apos;il n&apos;est plus prioritaire.
             </p>
           </div>
 
@@ -294,8 +291,8 @@ export default function SunologyCityPage() {
                       <td className="p-3">12 ans</td>
                     </tr>
                     <tr className="bg-cream/50">
-                      <td className="p-3 font-semibold">Dernier prix relev&eacute;</td>
-                      <td className="p-3 font-mono font-bold text-green">{CITY_PRICE} (sunology.eu, octobre 2025)</td>
+                      <td className="p-3 font-semibold">Prix</td>
+                      <td className="p-3 font-mono font-bold text-green">{CITY_PRICE} (sunology.eu, {CITY_VERIFIED})</td>
                     </tr>
                   </tbody>
                 </table>
@@ -362,7 +359,7 @@ export default function SunologyCityPage() {
               <p className="text-sm font-semibold mb-1">Pas sûr que ce kit soit fait pour vous ?</p>
               <p className="text-xs text-charcoal-light mb-3">Calculez votre ROI personnalisé selon votre département et exposition.</p>
               <Link href="/calculateur" className="btn-secondary text-sm inline-flex">
-                Calculer mon ROI avec un kit actuel →
+                Calculer mon ROI →
               </Link>
             </div>
 
@@ -385,7 +382,7 @@ export default function SunologyCityPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Le calcul de rentabilité</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Prenons notre cas type : Lyon, balcon étroit exposé sud, kit Sunology CITY au dernier prix public relevé ({CITY_PRICE} sur sunology.eu, octobre 2025).
+                Prenons notre cas type : Lyon, balcon étroit exposé sud, kit Sunology CITY au prix de sa fiche sunology.eu ({CITY_PRICE}, relevé le {CITY_VERIFIED}).
               </p>
               <div className="card-lg bg-cream/40 mb-4">
                 <ul className="text-sm text-charcoal-light space-y-2">

@@ -99,7 +99,7 @@ export default function LocatairePage() {
                 </div>
                 <div className="card-lg">
                   <div className="flex justify-between items-start flex-wrap gap-3">
-                    <div><div className="badge-amber mb-1">Petit balcon</div><h3 className="font-bold"><Link href="/avis/sunology-go" className="hover:text-green">Sunology GO</Link></h3><p className="text-xs text-stone">{PRODUCTS['sunology-go'].powerWc}&nbsp;W, pos&eacute; au sol ou sur garde-corps sans per&ccedil;age. Il remplace le Sunology CITY, arr&ecirc;t&eacute;. Prix v&eacute;rifi&eacute; le 5 novembre 2026.</p></div>
+                    <div><div className="badge-amber mb-1">Petit balcon</div><h3 className="font-bold"><Link href="/avis/sunology-go" className="hover:text-green">Sunology GO</Link></h3><p className="text-xs text-stone">{PRODUCTS['sunology-go'].powerWc}&nbsp;W, pos&eacute; au sol ou sur garde-corps sans per&ccedil;age. Il remplace dans la gamme le Sunology CITY, dont la fiche reste commandable. Prix v&eacute;rifi&eacute; le 5 novembre 2026.</p></div>
                     <span className="font-mono font-bold text-amber-dark text-lg">{priceLabel('sunology-go')}</span>
                   </div>
                 </div>

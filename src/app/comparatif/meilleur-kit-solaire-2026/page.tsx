@@ -309,7 +309,7 @@ export default function ComparatifPage() {
               <h2 className="text-2xl font-extrabold mb-4">Sunology GO : pour les tout petits balcons et les petits budgets</h2>
               <div className="card-lg mb-6">
                 <div className="flex items-start justify-between flex-wrap gap-4">
-                  <div><div className="badge-amber mb-2">Niche &mdash; petit balcon</div><h3 className="font-bold text-xl">Sunology GO</h3><p className="text-sm text-stone">par Sunology &middot; lanc&eacute; en octobre 2026, remplace le CITY</p></div>
+                  <div><div className="badge-amber mb-2">Niche &mdash; petit balcon</div><h3 className="font-bold text-xl">Sunology GO</h3><p className="text-sm text-stone">par Sunology &middot; lanc&eacute; en octobre 2026, remplace le CITY dans la gamme pr&eacute;sent&eacute;e</p></div>
                   <div className="text-right"><div className="font-mono text-2xl font-bold text-amber-dark">349 &euro;</div><div className="text-xs text-stone">270 Wc</div></div>
                 </div>
               </div>
