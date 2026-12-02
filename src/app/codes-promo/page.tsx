@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { SchemaFAQ, SchemaItemList } from '@/components/SchemaMarkup';
+import { SchemaCollectionPage, SchemaFAQ, SchemaItemList } from '@/components/SchemaMarkup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmailCapture } from '@/components/ui/EmailCapture';
 import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
@@ -294,6 +294,7 @@ export default function CodesPromoPage() {
   const sunologyBlackFriday = !isOver(SUNOLOGY_BLACKFRIDAY_END);
   return (
     <section className="section-padding">
+      <SchemaCollectionPage name="Codes promo kits solaires de balcon" url="https://monbalconsolaire.fr/codes-promo" dateModified="2026-12-01" />
       <SchemaFAQ questions={faqData(sunologyBlackFriday)} />
       <SchemaItemList
         name="Codes promo kits solaires de balcon"

@@ -1,6 +1,6 @@
 'use client';
 
-import { SchemaItemList } from '@/components/SchemaMarkup';
+import { SchemaCollectionPage, SchemaItemList } from '@/components/SchemaMarkup';
 import { useState } from 'react';
 import Link from 'next/link';
 import { BUY, type BuyLink } from '@/lib/affiliate';
@@ -137,6 +137,7 @@ export default function AccessoiresPage() {
 
   return (
     <section className="section-padding">
+      <SchemaCollectionPage name="Accessoires pour kit solaire de balcon" url="https://monbalconsolaire.fr/accessoires" dateModified="2026-12-01" />
       <SchemaItemList
         name="Accessoires pour kit solaire de balcon"
         url="https://monbalconsolaire.fr/accessoires"

@@ -286,3 +286,21 @@ export function SchemaItemList({ name, url, items }: { name: string; url: string
     />
   );
 }
+
+/** Page de liste (hub) : déclare sa date de mise à jour (= lastModified du sitemap). */
+export function SchemaCollectionPage({ name, url, dateModified }: { name: string; url: string; dateModified: string }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    url,
+    inLanguage: 'fr-FR',
+    dateModified,
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}

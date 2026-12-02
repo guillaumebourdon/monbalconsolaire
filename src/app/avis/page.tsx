@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { withCanonicalOg } from '@/lib/metadata';
 import { PRODUCTS, priceLabel, cardPriceLabel, type ProductId } from '@/data/products';
 import { calculateROIYears } from '@/lib/pricing';
+import { SchemaCollectionPage } from '@/components/SchemaMarkup';
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Avis kits solaires balcon 2026 : analyses indépendantes',
@@ -49,6 +50,7 @@ const reviews = [
 export default function AvisIndexPage() {
   return (
     <section className="section-padding">
+      <SchemaCollectionPage name="Avis kits solaires balcon" url="https://monbalconsolaire.fr/avis" dateModified="2026-12-01" />
       <div className="container-brand max-w-4xl">
         <div className="badge-amber mb-4 inline-block">Avis et analyses</div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Avis et analyses de kits solaires</h1>

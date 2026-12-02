@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { withCanonicalOg } from '@/lib/metadata';
+import { SchemaCollectionPage } from '@/components/SchemaMarkup';
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Blog solaire de balcon : analyses, données et conseils',
@@ -39,6 +40,7 @@ const articles = [
 export default function BlogIndexPage() {
   return (
     <section className="section-padding">
+      <SchemaCollectionPage name="Blog solaire de balcon" url="https://monbalconsolaire.fr/blog" dateModified="2026-12-01" />
       <div className="container-brand max-w-4xl">
         <div className="badge-amber mb-4 inline-block">Blog</div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Blog MonBalconSolaire</h1>
