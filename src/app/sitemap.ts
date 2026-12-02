@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guide/declaration-cacsi-enedis-panneau-solaire`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Avis produits
+    { url: `${BASE_URL}/avis/solarcoop`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/beem`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/sunology`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/zendure`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },

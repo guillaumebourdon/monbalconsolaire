@@ -69,7 +69,7 @@ export default function AchatGroupePage() {
         description="Qui organise un achat groupé de kits solaires, les étapes, ce qui est inclus, les prix constatés et la rentabilité, avec l'exemple de Kerwatt dans les Côtes-d'Armor."
         url="https://monbalconsolaire.fr/guide/achat-groupe-kit-solaire"
         datePublished="2026-11-02"
-        dateModified="2026-11-05"
+        dateModified="2026-12-02"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Tout savoir', href: '/tout-savoir' }, { label: 'Achat groupé' }]} />
@@ -80,7 +80,7 @@ export default function AchatGroupePage() {
             <div className="badge-green mb-4 inline-block">Guide pratique</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Achat group&eacute; de kits solaires : comment &ccedil;a marche</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Plut&ocirc;t que d&apos;acheter un kit seul en ligne, vous pouvez passer par une commande group&eacute;e organis&eacute;e pr&egrave;s de chez vous. Qui les organise, comment elles se d&eacute;roulent, ce qu&apos;elles co&ucirc;tent et ce qu&apos;elles apportent vraiment, avec l&apos;exemple concret de Kerwatt, dans les C&ocirc;tes-d&apos;Armor.</p>
-            <div className="flex items-center gap-4 mt-4 text-sm text-stone flex-wrap"><span>Publi&eacute; le 2 novembre 2026</span><span>&middot;</span><span>Mis &agrave; jour le 5 novembre 2026</span><span>&middot;</span><span>7 min de lecture</span></div>
+            <div className="flex items-center gap-4 mt-4 text-sm text-stone flex-wrap"><span>Publi&eacute; le 2 novembre 2026</span><span>&middot;</span><span>Mis &agrave; jour le 2 d&eacute;cembre 2026</span><span>&middot;</span><span>7 min de lecture</span></div>
           </div>
 
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
@@ -164,6 +164,12 @@ export default function AchatGroupePage() {
             </section>
 
             <section>
+              <h2 className="text-2xl font-extrabold mb-4">Un autre mod&egrave;le : la commande group&eacute;e avec Solarcoop</h2>
+              <p className="text-charcoal-light leading-relaxed mb-4">Tous les achats group&eacute;s ne passent pas par un lot de 30 kits et un atelier. Solarcoop, coop&eacute;rative citoyenne (SCIC) install&eacute;e &agrave; Mornant, dans le Rh&ocirc;ne, propose un format plus l&eacute;ger, utilis&eacute; par des collectivit&eacute;s et des collectifs citoyens&nbsp;: l&apos;organisateur demande un code de groupage, chaque participant commande et paie son kit lui-m&ecirc;me en ligne, et tous les kits sont livr&eacute;s &agrave; une seule adresse. L&apos;op&eacute;ration ne co&ucirc;te rien &agrave; la collectivit&eacute;, et les frais de livraison (50&nbsp;&euro; par commande) sont partag&eacute;s entre les participants.</p>
+              <p className="text-charcoal-light leading-relaxed">Le prix du kit, lui, ne change pas&nbsp;: l&apos;&eacute;conomie porte sur la livraison, et l&apos;accompagnement passe par les conseils gratuits de la coop&eacute;rative (webinaires, rendez-vous). Le d&eacute;roul&eacute;, les kits et nos r&eacute;serves sont d&eacute;taill&eacute;s dans notre <Link href="/avis/solarcoop" className="text-green hover:underline">avis sur Solarcoop</Link>.</p>
+            </section>
+
+            <section>
               <h2 className="text-2xl font-extrabold mb-4">Apr&egrave;s la livraison : la d&eacute;claration &agrave; Enedis</h2>
               <p className="text-charcoal-light leading-relaxed">Avant de brancher le kit, chaque participant doit d&eacute;clarer son installation &agrave; Enedis&nbsp;: une convention d&apos;autoconsommation sans injection (CACSI) si le kit est r&eacute;gl&eacute; pour ne rien injecter sur le r&eacute;seau (r&eacute;glage &laquo;&nbsp;z&eacute;ro injection&nbsp;&raquo; ou batterie), sinon la cession gratuite du surplus &agrave; Enedis. Injecter avant la mise en service par Enedis est interdit. C&apos;est gratuit, obligatoire, et c&apos;est le document que l&apos;assureur peut demander en cas de sinistre. Notre <Link href="/guide/declaration-cacsi-enedis-panneau-solaire" className="text-green hover:underline">guide pas &agrave; pas de la d&eacute;claration CACSI</Link> d&eacute;taille la proc&eacute;dure en 7 &eacute;tapes.</p>
             </section>
@@ -206,6 +212,10 @@ export default function AchatGroupePage() {
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">D&eacute;claration CACSI Enedis pas &agrave; pas</h3>
                   <p className="text-xs text-charcoal-light mt-1">La d&eacute;marche obligatoire apr&egrave;s l&apos;installation</p>
                 </Link>
+                <Link href="/avis/solarcoop" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Solarcoop&nbsp;: la coop&eacute;rative des commandes group&eacute;es</h3>
+                  <p className="text-xs text-charcoal-light mt-1">Code de groupage, livraison partag&eacute;e, kits et verdict</p>
+                </Link>
                 <Link href="/etude/rentabilite-kit-solaire-balcon-departement" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
                   <h3 className="font-bold text-sm group-hover:text-green transition-colors">Rentabilit&eacute; d&apos;un kit dans les 96 d&eacute;partements</h3>
                   <p className="text-xs text-charcoal-light mt-1">Carte, classement et donn&eacute;es ouvertes</p>
@@ -215,8 +225,8 @@ export default function AchatGroupePage() {
 
             <NewsletterBanner />
             <div className="mt-10 pt-8 border-t border-border-light">
-              <p className="text-xs text-stone leading-relaxed mb-2"><strong>Sources :</strong> informations transmises par {kerwatt.nom} (d&eacute;roul&eacute; des op&eacute;rations, contenu des kits, prix constat&eacute;s, nombre de kits vendus), relues par {kerwatt.nom} avant publication. Production r&eacute;elle constat&eacute;e : retours de terrain de {kerwatt.nom}. Estimation prudente : PVGIS (Commission europ&eacute;enne), tarif r&eacute;glement&eacute; EDF Base {KWH_PRICE_LABEL}, hausse de 3,3 % par an, d&eacute;gradation des panneaux 0,5 % par an, 85 % d&apos;autoconsommation, m&eacute;thode d&eacute;taill&eacute;e dans <Link href="/methodologie" className="text-green hover:underline">notre m&eacute;thodologie</Link>.</p>
-              <p className="text-xs text-stone leading-relaxed">Cet article ne contient aucun lien affili&eacute; et aucune contrepartie financi&egrave;re n&apos;a &eacute;t&eacute; &eacute;chang&eacute;e avec {kerwatt.nom}.</p>
+              <p className="text-xs text-stone leading-relaxed mb-2"><strong>Sources :</strong> informations transmises par {kerwatt.nom} (d&eacute;roul&eacute; des op&eacute;rations, contenu des kits, prix constat&eacute;s, nombre de kits vendus), relues par {kerwatt.nom} avant publication. Commandes group&eacute;es Solarcoop&nbsp;: solarcoop.fr (pages Boutique et Partenaires, consult&eacute;es le 2 d&eacute;cembre 2026) et informations transmises par Solarcoop (frais de livraison). Production r&eacute;elle constat&eacute;e : retours de terrain de {kerwatt.nom}. Estimation prudente : PVGIS (Commission europ&eacute;enne), tarif r&eacute;glement&eacute; EDF Base {KWH_PRICE_LABEL}, hausse de 3,3 % par an, d&eacute;gradation des panneaux 0,5 % par an, 85 % d&apos;autoconsommation, m&eacute;thode d&eacute;taill&eacute;e dans <Link href="/methodologie" className="text-green hover:underline">notre m&eacute;thodologie</Link>.</p>
+              <p className="text-xs text-stone leading-relaxed">Cet article ne contient aucun lien affili&eacute; et aucune contrepartie financi&egrave;re n&apos;a &eacute;t&eacute; &eacute;chang&eacute;e avec {kerwatt.nom}. Notre avis sur Solarcoop, lui, contient des liens d&apos;affiliation vers solarcoop.fr.</p>
             </div>
           </div>
         </div>

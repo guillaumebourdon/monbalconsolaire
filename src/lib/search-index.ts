@@ -21,6 +21,7 @@ export const SEARCH_INDEX: SearchResult[] = [
   { title: 'Solaire par d\u00e9partement', description: 'Production et rentabilit\u00e9 pour chacun des 96 d\u00e9partements fran\u00e7ais', url: '/solaire-balcon', category: 'Outil', badge: 'D\u00e9partements' },
 
   // ─── Avis produits ───
+  { title: 'Solarcoop avis : kits solaires coopératifs et achat groupé', description: 'Coopérative citoyenne du Rhône : commandes groupées avec les collectifs, Kit balcon, kits Essentiel, livraison, garanties, verdict.', url: '/avis/solarcoop', category: 'Avis', badge: 'Avis marque' },
   { title: 'Beem Energy avis 2026 : marque, SAV, garantie, kits', description: 'Procédure de sauvegarde, avis clients, vraie garantie, SAV, gamme Beem On et Beem Kit, où acheter.', url: '/avis/beem', category: 'Avis', badge: 'Avis marque' },
   { title: 'Sunology avis 2026 : la marque, ses kits et notre verdict', description: 'Marque nantaise, gamme PLAY, GO, PLAY MAX, VAULT : avis clients, SAV, garanties, parrainage.', url: '/avis/sunology', category: 'Avis', badge: 'Avis marque' },
   { title: 'Zendure avis 2026 : marque, gamme, SAV, prix et verdict', description: 'Gamme SolarFlow en stock ou épuisée, garantie, SAV, avis Trustpilot et presse, verdict par produit.', url: '/avis/zendure', category: 'Avis', badge: 'Avis marque' },

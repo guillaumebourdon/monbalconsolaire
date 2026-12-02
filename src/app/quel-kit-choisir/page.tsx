@@ -178,6 +178,16 @@ const ARTICLES: Article[] = [
     readTime: '8 min',
   },
   {
+    slug: '/avis/solarcoop',
+    title: 'Solarcoop : la coopérative citoyenne des kits solaires en achat groupé',
+    excerpt: 'SCIC du Rhône : commandes groupées avec les collectifs et les communes, Kit balcon et kits Essentiel, livraison, garanties et notre verdict.',
+    type: 'avis',
+    badge: 'Avis marque',
+    tags: ['marque'],
+    brands: ['Solarcoop'],
+    publishedAt: '2026-12-02',
+  },
+  {
     slug: '/avis/beem',
     title: 'Beem Energy : la marque, sa situation, son SAV et ses kits',
     excerpt: 'Procédure de sauvegarde, vraie durée de garantie, avis clients, où acheter (Leroy Merlin ou site Beem) et notre verdict sur chaque kit Beem.',
