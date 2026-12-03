@@ -12,7 +12,7 @@ const AMAZON_TAPO_P410M = 'https://www.amazon.fr/dp/B0FZCP6BK7?tag=monbalconsola
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Meilleures prises connect\u00e9es pour suivi solaire 2026',
-  description: 'Prises connectées pour mesurer la production d\'un kit solaire de balcon : Tapo P110, Shelly Plug S, Meross. Prix, fonctions, verdict.',
+  description: 'Prises connectées pour mesurer la production d\'un kit solaire de balcon : Tapo P110, Shelly Plug PM Gen3, Meross. Prix, fonctions, verdict.',
   alternates: {
     canonical: 'https://monbalconsolaire.fr/blog/prises-connectees-suivi-solaire',
   },
@@ -46,7 +46,7 @@ const prises = [
     nom: 'TP-Link Tapo P110',
     lien: AMAZON_TAPO_P110,
     lienManoMano: MANOMANO.tapoP110,
-    prix: '12-15 \u20ac',
+    prix: '11-15 \u20ac',
     puissanceMax: '3 680 W (16A)',
     connectivite: 'WiFi 2,4 GHz',
     app: 'Tapo (iOS/Android)',
@@ -58,9 +58,9 @@ const prises = [
   },
   {
     nom: 'Shelly Plug PM Gen3 (FR)',
-    lien: 'https://www.amazon.fr/dp/B0GSBPYNQB?tag=monbalconsola-21',
-    lienManoMano: MANOMANO.shellyPlugPMGen3,
-    prix: '~33 \u20ac',
+    lien: MANOMANO.shellyPlugPMGen3,
+    marchand: 'ManoMano',
+    prix: '~36 \u20ac',
     puissanceMax: '3 680 W (16A)',
     connectivite: 'WiFi + Bluetooth',
     app: 'Shelly (iOS/Android)',
@@ -68,7 +68,7 @@ const prises = [
     compatible: 'Alexa, Google Home, Home Assistant',
     verdict: 'La plus geek / domotique',
     note: '8.5/10',
-    detail: 'Mise \u00e0 jour septembre 2026 : la Shelly Plus Plug S que nous recommandions a \u00e9t\u00e9 remplac\u00e9e par la g\u00e9n\u00e9ration Gen3, et la Plug S Gen3 n\u2019existe qu\u2019en prise allemande type F (12A). Nous retenons donc la Shelly Plug PM Gen3 en version fran\u00e7aise type E, 16A. Compatible Home Assistant et MQTT, API locale ouverte : parfaite pour les amateurs de domotique. Plus ch\u00e8re que la Tapo P110.',
+    detail: 'Mise \u00e0 jour septembre 2026 : la Shelly Plus Plug S que nous recommandions a \u00e9t\u00e9 remplac\u00e9e par la g\u00e9n\u00e9ration Gen3, et la Plug S Gen3 n\u2019existe qu\u2019en prise allemande type F (12A). Nous retenons donc la Shelly Plug PM Gen3 en version fran\u00e7aise type E, 16A. Compatible Home Assistant et MQTT, API locale ouverte : parfaite pour les amateurs de domotique. Plus ch\u00e8re que la Tapo P110. En rupture sur Amazon.fr au 3 d\u00e9cembre 2026 : notre lien renvoie vers la version fran\u00e7aise sur ManoMano (36,10 \u20ac relev\u00e9 le 6 novembre 2026).',
   },
   {
     nom: 'Tapo P410M (ext\u00e9rieur)',
@@ -81,12 +81,12 @@ const prises = [
     compatible: 'Alexa, Google Home, Apple Home (Matter)',
     verdict: 'La meilleure pour terrasse/balcon expos\u00e9',
     note: '9/10',
-    detail: 'Version ext\u00e9rieure de la Tapo P110. IP54 (poussi\u00e8re et projections d\u2019eau), d\u00e9tecte le sens du courant (production vs consommation). Protocole Matter pour compatibilit\u00e9 universelle. Id\u00e9ale si votre prise de balcon est expos\u00e9e.',
+    detail: 'Version ext\u00e9rieure de la Tapo P110. IP54 (poussi\u00e8re et projections d\u2019eau), d\u00e9tecte le sens du courant (production vs consommation). Protocole Matter pour compatibilit\u00e9 universelle. Id\u00e9ale si votre prise de balcon est expos\u00e9e. Au 3 d\u00e9cembre 2026, Amazon annon\u00e7ait un d\u00e9lai d\u2019exp\u00e9dition de 1 \u00e0 2 mois.',
   },
   {
     nom: 'Meross Matter (type E)',
-    lien: 'https://www.amazon.fr/s?k=meross+prise+connect%C3%A9e+type+E+mesure+consommation&tag=monbalconsola-21',
-    prix: '~16 \u20ac',
+    lien: 'https://www.amazon.fr/dp/B07WK4H8F1?tag=monbalconsola-21',
+    prix: '~13 \u20ac',
     puissanceMax: '3 680 W (16A)',
     connectivite: 'WiFi 2,4 GHz + Matter',
     app: 'Meross (iOS/Android)',
@@ -94,7 +94,7 @@ const prises = [
     compatible: 'Alexa, Google Home, Apple Home',
     verdict: 'Alternative solide',
     note: '8/10',
-    detail: 'Mise \u00e0 jour septembre 2026 : l\u2019ancienne Meross MSS310 est indisponible sur Amazon.fr ; elle est remplac\u00e9e par la prise Meross Matter en version fran\u00e7aise type E, avec mesure d\u2019\u00e9nergie (stock irr\u00e9gulier, prix indicatif de mai 2026). App claire avec graphiques de production/consommation intuitifs. Compatible Apple HomeKit nativement. L\u00e9g\u00e8rement moins pr\u00e9cise que la Tapo P110 sur les tr\u00e8s faibles puissances (< 5 W).',
+    detail: 'Mise \u00e0 jour septembre 2026 : l\u2019ancienne Meross MSS310 est indisponible sur Amazon.fr ; elle est remplac\u00e9e par la prise Meross Matter en version fran\u00e7aise type E, avec mesure d\u2019\u00e9nergie (12,99 \u20ac et 4,4/5 sur plus de 500 avis au 3 d\u00e9cembre 2026). App claire avec graphiques de production/consommation intuitifs. Compatible Apple HomeKit nativement. L\u00e9g\u00e8rement moins pr\u00e9cise que la Tapo P110 sur les tr\u00e8s faibles puissances (< 5 W).',
   },
   {
     nom: 'GreenSun Smart Plug',
@@ -119,7 +119,7 @@ export default function PrisesConnecteesPage() {
         description="Comparatif des prises connect\u00e9es pour mesurer la production solaire de balcon."
         url="https://monbalconsolaire.fr/blog/prises-connectees-suivi-solaire"
         datePublished="2026-05-20"
-        dateModified="2026-11-05"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Prises connect\u00e9es suivi solaire' }]} />
@@ -136,7 +136,7 @@ export default function PrisesConnecteesPage() {
               Votre kit solaire produit-il vraiment ce qu&apos;il promet ? Une prise connect&eacute;e &agrave; <strong>15-25 &euro;</strong> vous donne la r&eacute;ponse en temps r&eacute;el : watts produits, kWh cumul&eacute;s, historique complet. Voici les 5 meilleures pour le suivi solaire de balcon.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>20 mai 2026</span>
+              <span>20 mai 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>8 min de lecture</span>
             </div>
@@ -145,11 +145,11 @@ export default function PrisesConnecteesPage() {
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">Notre top 3 en bref</h2>
             <ul className="text-sm text-charcoal-light space-y-2">
-              <li><strong className="text-green">{'\u2713'} Tapo P110 (12-15 &euro;)</strong> &mdash; Le meilleur rapport qualit&eacute;-prix. Suivi kWh complet, app excellente. Le choix par d&eacute;faut. <a href={AMAZON_TAPO_P110} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur Amazon</a> <a href={MANOMANO.tapoP110} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">ou sur ManoMano</a></li>
+              <li><strong className="text-green">{'\u2713'} Tapo P110 (11-15 &euro;)</strong> &mdash; Le meilleur rapport qualit&eacute;-prix. Suivi kWh complet, app excellente. Le choix par d&eacute;faut. <a href={AMAZON_TAPO_P110} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur Amazon</a> <a href={MANOMANO.tapoP110} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">ou sur ManoMano</a></li>
               <li><strong className="text-green">{'\u2713'} Tapo P410M (~25 &euro;)</strong> &mdash; Version ext&eacute;rieure IP54 + Matter. Pour les balcons/terrasses expos&eacute;s. <a href={AMAZON_TAPO_P410M} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur Amazon</a></li>
-              <li><strong className="text-green">{'\u2713'} Shelly Plug PM Gen3 FR (~33 &euro;)</strong> &mdash; Pour les fans de domotique. Compatible Home Assistant, API ouverte. <a href="https://www.amazon.fr/dp/B0GSBPYNQB?tag=monbalconsola-21" target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur Amazon</a> <a href={MANOMANO.shellyPlugPMGen3} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">ou sur ManoMano</a></li>
+              <li><strong className="text-green">{'\u2713'} Shelly Plug PM Gen3 FR (~36 &euro;)</strong> &mdash; Pour les fans de domotique. Compatible Home Assistant, API ouverte. <a href={MANOMANO.shellyPlugPMGen3} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur ManoMano</a> (en rupture sur Amazon au 3 d&eacute;cembre 2026)</li>
             </ul>
-            <p className="text-[11px] text-stone mt-3">Prix constat&eacute;s sur Amazon.fr en septembre 2026, susceptibles de varier. Sur ManoMano, nous ne renvoyons que vers les versions fran&ccedil;aises (type E) v&eacute;rifi&eacute;es en novembre 2026.</p>
+            <p className="text-[11px] text-stone mt-3">Prix relev&eacute;s sur Amazon.fr le 3 d&eacute;cembre 2026, susceptibles de varier. Sur ManoMano, nous ne renvoyons que vers les versions fran&ccedil;aises (type E) v&eacute;rifi&eacute;es en novembre 2026.</p>
           </div>
 
           <AffiliateCTA
@@ -203,7 +203,7 @@ export default function PrisesConnecteesPage() {
                         <td className="p-2.5 font-semibold">
                           {p.nom}
                           <br />
-                          <a href={p.lien} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline text-[11px]">Voir sur Amazon</a>
+                          <a href={p.lien} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline text-[11px]">Voir sur {p.marchand ?? 'Amazon'}</a>
                         </td>
                         <td className="text-center p-2.5 font-mono">{p.prix}</td>
                         <td className="text-center p-2.5 font-mono">{p.puissanceMax}</td>
@@ -237,7 +237,7 @@ export default function PrisesConnecteesPage() {
                     <div className="bg-cream rounded-brand p-2 col-span-2"><span className="text-stone">Compatible</span><br /><strong>{p.compatible}</strong></div>
                   </div>
                   <div className="mt-4 text-sm">
-                    <a href={p.lien} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir la {p.nom} sur Amazon &rarr;</a>
+                    <a href={p.lien} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir la {p.nom} sur {p.marchand ?? 'Amazon'} &rarr;</a>
                     {p.lienManoMano && (
                       <a href={p.lienManoMano} target="_blank" rel="sponsored noopener" className="ml-4 text-green font-semibold hover:underline">ou sur ManoMano &rarr;</a>
                     )}
@@ -259,7 +259,7 @@ export default function PrisesConnecteesPage() {
                 </div>
                 <div className="card border-l-4 border-l-amber">
                   <h3 className="font-bold text-sm mb-1 text-amber-dark">Vous &ecirc;tes fan de domotique</h3>
-                  <p className="text-xs text-charcoal-light">Prenez la <strong>Shelly Plug PM Gen3</strong> en version fran&ccedil;aise (~33 &euro;). Compatible Home Assistant, MQTT, API ouverte. Le choix des geeks. <a href="https://www.amazon.fr/dp/B0GSBPYNQB?tag=monbalconsola-21" target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur Amazon</a> <a href={MANOMANO.shellyPlugPMGen3} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">ou sur ManoMano</a></p>
+                  <p className="text-xs text-charcoal-light">Prenez la <strong>Shelly Plug PM Gen3</strong> en version fran&ccedil;aise (~36 &euro;). Compatible Home Assistant, MQTT, API ouverte. Le choix des geeks. <a href={MANOMANO.shellyPlugPMGen3} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">Voir sur ManoMano</a> (en rupture sur Amazon au 3 d&eacute;cembre 2026)</p>
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Vous n&apos;avez pas de WiFi sur le balcon</h3>
@@ -344,7 +344,7 @@ export default function PrisesConnecteesPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed">
-                <strong>M&eacute;thodologie :</strong> prises s&eacute;lectionn&eacute;es et analys&eacute;es sur fiches techniques et retours utilisateurs (forum-photovoltaique.fr, Clubic, Les Alexiens). Prix constat&eacute;s sur Amazon.fr en septembre 2026 (Tapo P110, Tapo P410M, Shelly Plug PM Gen3, GreenSun) ; prix Meross indicatif de mai 2026. Article ind&eacute;pendant.{' '}
+                <strong>M&eacute;thodologie :</strong> prises s&eacute;lectionn&eacute;es et analys&eacute;es sur fiches techniques et retours utilisateurs (forum-photovoltaique.fr, Clubic, Les Alexiens). Prix relev&eacute;s sur Amazon.fr le 3 d&eacute;cembre 2026 (Tapo P110, Tapo P410M, Meross, GreenSun) ; Shelly Plug PM Gen3 : prix ManoMano du 6 novembre 2026. Article ind&eacute;pendant.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus</Link>.
               </p>
               <p className="text-xs text-stone leading-relaxed mt-2">

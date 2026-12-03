@@ -113,7 +113,7 @@ const produits: Wattmetre[] = [
     plage: '4 à 3 680 W',
     pointFort: 'Simple, affiche coût et durée de fonctionnement',
     limite: 'Aveugle sous 4 W : inutilisable pour traquer les petites veilles',
-    prix: '~19 €',
+    prix: 'variable (vendeurs tiers)',
     asin: 'B005L81XV6',
   },
   {
@@ -122,7 +122,7 @@ const produits: Wattmetre[] = [
     plage: '16 A (3 680 W)',
     pointFort: 'Historique heure par heure dans l’app, réutilisable pour suivre la production du kit',
     limite: 'Nécessite WiFi 2,4 GHz et un compte TP-Link',
-    prix: '~12-15 €',
+    prix: '~11-15 €',
     asin: 'B09J1497Y4',
     manomano: MANOMANO.tapoP110,
   },
@@ -146,7 +146,7 @@ export default function WattmetrePrisePage() {
         description="Comment utiliser un wattmètre prise pour mesurer la consommation de ses appareils et son talon avant d'acheter un kit solaire de balcon."
         url="https://monbalconsolaire.fr/blog/wattmetre-prise-mesurer-consommation"
         datePublished="2026-09-27"
-        dateModified="2026-11-05"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Wattmètre prise' }]} />
@@ -163,7 +163,7 @@ export default function WattmetrePrisePage() {
               Avant de choisir entre un kit de 300, 450 ou 800 Wc, il y a un chiffre &agrave; conna&icirc;tre : votre <strong>talon de consommation</strong> en journ&eacute;e. Un wattm&egrave;tre &agrave; <strong>15-25 &euro;</strong> et une soir&eacute;e de mesures suffisent pour l&apos;obtenir. Voici la m&eacute;thode, les pi&egrave;ges de pr&eacute;cision, et les mod&egrave;les que nous avons analys&eacute;s.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>27 septembre 2026 &middot; Mis &agrave; jour le 5 novembre 2026</span>
+              <span>27 septembre 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>9 min de lecture</span>
             </div>
@@ -287,7 +287,7 @@ export default function WattmetrePrisePage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">S&eacute;lection de wattm&egrave;tres analys&eacute;s</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Tous les mod&egrave;les ci-dessous sont au format de prise fran&ccedil;ais (type E), sauf mention. Prix constat&eacute;s sur Amazon en septembre 2026, susceptibles de varier.
+                Tous les mod&egrave;les ci-dessous sont au format de prise fran&ccedil;ais (type E), sauf mention. Prix relev&eacute;s sur Amazon le 3 d&eacute;cembre 2026, susceptibles de varier.
               </p>
               <div className="overflow-x-auto -mx-5 md:mx-0 my-6">
                 <table className="w-full text-xs border-collapse min-w-[680px]">
@@ -395,11 +395,11 @@ export default function WattmetrePrisePage() {
                 </div>
                 <div className="card border-l-4 border-l-green">
                   <h3 className="font-bold text-sm mb-1 text-green">Ecojoko (bo&icirc;tier + cl&eacute; TIC)</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">Une cl&eacute; branch&eacute;e sur la prise TIC du Linky relaie les mesures toutes les 5 &agrave; 10 secondes vers un afficheur et une app, avec estimation du talon et r&eacute;partition par cat&eacute;gories d&apos;appareils. Plus confortable que la courbe Enedis, mais nettement plus cher qu&apos;un wattm&egrave;tre. <a href={amz('B0H6JXJHPL')} target="_blank" rel="sponsored noopener" className="text-green hover:underline">Voir Ecojoko sur Amazon</a>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Une cl&eacute; branch&eacute;e sur la prise TIC du Linky relaie les mesures toutes les 5 &agrave; 10 secondes vers un afficheur et une app, avec estimation du talon et r&eacute;partition par cat&eacute;gories d&apos;appareils. Plus confortable que la courbe Enedis, mais nettement plus cher qu&apos;un wattm&egrave;tre. Ecojoko n&apos;&eacute;tait plus vendu sur Amazon.fr au 3 d&eacute;cembre 2026.</p>
                 </div>
                 <div className="card border-l-4 border-l-amber">
                   <h3 className="font-bold text-sm mb-1 text-amber-dark">Lixee ZLinky (domotique)</h3>
-                  <p className="text-xs text-charcoal-light leading-relaxed">Module qui se branche sur la prise TIC du Linky et transmet les donn&eacute;es en Zigbee 3.0 vers Home Assistant, Jeedom ou une box compatible. La version V2 est certifi&eacute;e &laquo;&nbsp;Linky Ready&nbsp;&raquo;. Environ 50-60 &euro;, r&eacute;serv&eacute; &agrave; ceux qui ont d&eacute;j&agrave; une installation domotique Zigbee. <a href={amz('B0DKLDR69T')} target="_blank" rel="sponsored noopener" className="text-green hover:underline">Voir le ZLinky V2 sur Amazon</a>.</p>
+                  <p className="text-xs text-charcoal-light leading-relaxed">Module qui se branche sur la prise TIC du Linky et transmet les donn&eacute;es en Zigbee 3.0 vers Home Assistant, Jeedom ou une box compatible. La version V2 est certifi&eacute;e &laquo;&nbsp;Linky Ready&nbsp;&raquo;. Autour de 80 &euro; sur Amazon d&eacute;but d&eacute;cembre 2026 (vendeurs tiers), r&eacute;serv&eacute; &agrave; ceux qui ont d&eacute;j&agrave; une installation domotique Zigbee. <a href={amz('B0DKLDR69T')} target="_blank" rel="sponsored noopener" className="text-green hover:underline">Voir le ZLinky V2 sur Amazon</a>.</p>
                 </div>
               </div>
               <p className="text-sm text-charcoal-light leading-relaxed mt-4">
@@ -470,7 +470,7 @@ export default function WattmetrePrisePage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed">
-                <strong>M&eacute;thodologie :</strong> produits analys&eacute;s sur fiches techniques fabricants (Brennenstuhl, Chacon, Otio, TP-Link, Lixee, Ecojoko) et fiches Amazon.fr ; prix constat&eacute;s septembre 2026. Exemple chiffr&eacute; calcul&eacute; avec la formule centralis&eacute;e du site : tarif {KWH_PRICE_LABEL}, inflation 3,3&nbsp;%/an, PR 0,85, r&eacute;f&eacute;rence Lyon plein sud. Donn&eacute;es Linky : Enedis. Nous n&apos;avons pas eu ces appareils en main : analyse sur documentation et retours utilisateurs.{' '}
+                <strong>M&eacute;thodologie :</strong> produits analys&eacute;s sur fiches techniques fabricants (Brennenstuhl, Chacon, Otio, TP-Link, Lixee, Ecojoko) et fiches Amazon.fr ; prix relev&eacute;s le 3 d&eacute;cembre 2026. Exemple chiffr&eacute; calcul&eacute; avec la formule centralis&eacute;e du site : tarif {KWH_PRICE_LABEL}, inflation 3,3&nbsp;%/an, PR 0,85, r&eacute;f&eacute;rence Lyon plein sud. Donn&eacute;es Linky : Enedis. Nous n&apos;avons pas eu ces appareils en main : analyse sur documentation et retours utilisateurs.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus</Link>.
               </p>
               <p className="text-xs text-stone leading-relaxed mt-2">

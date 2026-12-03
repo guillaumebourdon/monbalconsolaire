@@ -22,14 +22,35 @@ interface Article {
 
 const ARTICLES: Article[] = [
   {
+    slug: '/blog/arrosage-automatique-solaire-balcon',
+    title: 'Arrosage automatique solaire pour balcon : 6 kits analys\u00e9s',
+    excerpt: 'Arroser ses jardini\u00e8res sans robinet ni prise : r\u00e9servoir, hauteur de pompage, anti-siphon, hiver. Gardena AquaBloom, RainPoint, Beday, KINEVI.',
+    badge: 'Nouveau',
+    tags: ['objets', 'amazon'],
+    publishedAt: '2026-12-03',
+    readTime: '9 min',
+    priceRange: '28-159 \u20ac',
+  },
+  {
+    slug: '/blog/fontaine-solaire-balcon',
+    title: 'Fontaine solaire pour balcon : 5 mod\u00e8les analys\u00e9s',
+    excerpt: 'Pompe avec ou sans batterie, poids de l\u2019eau, \u00e9claboussures, hiver : de la pompe \u00e0 20 \u20ac \u00e0 la cascade pr\u00eate \u00e0 poser.',
+    badge: 'Nouveau',
+    tags: ['objets', 'amazon'],
+    publishedAt: '2026-12-03',
+    readTime: '8 min',
+    priceRange: '20-135 \u20ac',
+  },
+  {
     slug: '/blog/prise-exterieure-etanche-kit-solaire',
     title: 'Prise ext\u00e9rieure \u00e9tanche et rallonge pour kit solaire balcon',
     excerpt: 'IP44, IP66, diff\u00e9rentiel 30 mA, c\u00e2ble H07RN-F : les r\u00e8gles de s\u00e9curit\u00e9 et 5 produits pour brancher son kit dehors.',
-    badge: 'Nouveau',
+    badge: 'S\u00e9curit\u00e9',
     tags: ['essentiels', 'amazon'],
     publishedAt: '2026-09-29',
+    updatedAt: '2026-12-03',
     readTime: '10 min',
-    priceRange: '15-70 \u20ac',
+    priceRange: '8-53 \u20ac',
   },
   {
     slug: '/blog/guirlande-solaire-balcon',
@@ -38,40 +59,44 @@ const ARTICLES: Article[] = [
     badge: 'S\u00e9lection 2026',
     tags: ['eclairage', 'amazon'],
     publishedAt: '2026-09-27',
+    updatedAt: '2026-12-03',
     readTime: '11 min',
-    priceRange: '13-50 \u20ac',
+    priceRange: '20-50 \u20ac',
   },
   {
     slug: '/blog/support-fixation-panneau-solaire-balcon',
     title: 'Support et fixation panneau solaire balcon',
-    excerpt: 'Quel support pour quel garde-corps (barreaux, verre, b\u00e9ton, fer forg\u00e9), vertical ou inclin\u00e9, s\u00e9curit\u00e9 au vent.',
-    badge: 'Nouveau',
+    excerpt: 'Quel support pour quel garde-corps (barreaux, verre, b\u00e9ton, fer forg\u00e9), vertical ou inclin\u00e9, s\u00e9curit\u00e9 au vent. 6 supports Amazon v\u00e9rifi\u00e9s en d\u00e9cembre 2026.',
+    badge: 'S\u00e9lection 2026',
     tags: ['essentiels', 'amazon'],
     publishedAt: '2026-09-27',
+    updatedAt: '2026-12-03',
     readTime: '12 min',
-    priceRange: '15-105 \u20ac',
+    priceRange: '28-103 \u20ac',
   },
   {
     slug: '/blog/wattmetre-prise-mesurer-consommation',
     title: 'Wattm\u00e8tre prise : mesurer son talon avant d\u2019acheter',
     excerpt: 'Brennenstuhl PM 231 E (FR), Chacon EcoWatt, Tapo P110 : lequel mesure vraiment les veilles, et comment dimensionner son kit.',
-    badge: 'Nouveau',
+    badge: 'Avant d\u2019acheter',
     tags: ['essentiels', 'amazon'],
     publishedAt: '2026-09-27',
+    updatedAt: '2026-12-03',
     readTime: '9 min',
-    priceRange: '13-30 \u20ac',
+    priceRange: '11-30 \u20ac',
     buys: [BUY.wattmetreAmazon],
   },
   {
     slug: '/blog/prises-connectees-suivi-solaire',
     title: 'Meilleures prises connect\u00e9es pour suivi solaire 2026',
-    excerpt: 'Tapo P110, Shelly Plug PM Gen3, Tapo P410M : comparatif des prises pour mesurer votre production en temps r\u00e9el.',
+    excerpt: 'Tapo P110, Shelly Plug PM Gen3, Tapo P410M, Meross : comparatif des prises pour mesurer votre production en temps r\u00e9el.',
     badge: 'S\u00e9lection 2026',
     tags: ['essentiels'],
     publishedAt: '2026-05-20',
+    updatedAt: '2026-12-03',
     readTime: '8 min',
-    priceRange: '15-25 \u20ac',
-    buys: [BUY.tapoP110Amazon, BUY.shellyPlugAmazon],
+    priceRange: '11-36 \u20ac',
+    buys: [BUY.tapoP110Amazon, BUY.shellyPlugManoMano],
   },
   {
     slug: '/blog/mini-kits-solaires-amazon',
@@ -80,28 +105,31 @@ const ARTICLES: Article[] = [
     badge: 'Sélection Amazon',
     tags: ['amazon'],
     publishedAt: '2026-04-20',
+    updatedAt: '2026-12-03',
     readTime: '9 min',
     priceRange: '180-320 €',
   },
   {
     slug: '/blog/batteries-portables-solaires-comparatif',
     title: 'Batteries portables solaires : comparatif 2026 (EcoFlow, Bluetti, Jackery)',
-    excerpt: '6 modèles comparés en détail : EcoFlow DELTA 2, Bluetti AC180, Jackery Explorer, Anker SOLIX. Capacité, puissance, usages réels.',
+    excerpt: '6 stations comparées (EcoFlow, Bluetti, Jackery, Anker) et les batteries de balcon fixes. Disponibilités Amazon vérifiées en décembre 2026.',
     badge: 'Comparatif 2026',
     tags: ['batteries'],
     publishedAt: '2026-04-21',
+    updatedAt: '2026-12-03',
     readTime: '10 min',
     priceRange: '299-1 099 €',
   },
   {
     slug: '/blog/lampes-solaires-balcon-2026',
-    title: 'Lampes solaires extérieures pour balcon : 10 modèles sélectionnés',
-    excerpt: 'Guirlandes, appliques, projecteurs, lanternes : la sélection des meilleures lampes solaires en 2026, du budget serré au premium design.',
+    title: 'Lampes solaires extérieures pour balcon : 9 modèles sélectionnés',
+    excerpt: 'Appliques, projecteurs, lanternes, lampes de table : 9 modèles Amazon vérifiés en décembre 2026, avec leurs vrais chiffres (mAh, lumens, IP).',
     badge: 'Sélection 2026',
     tags: ['eclairage'],
     publishedAt: '2026-04-22',
+    updatedAt: '2026-12-03',
     readTime: '10 min',
-    priceRange: '20-180 €',
+    priceRange: '7-50 €',
   },
 ];
 
@@ -111,6 +139,7 @@ const FILTERS = [
   { id: 'amazon', label: 'Amazon', emoji: '📦' },
   { id: 'batteries', label: 'Batteries portables', emoji: '🔋' },
   { id: 'eclairage', label: 'Éclairage solaire', emoji: '💡' },
+  { id: 'objets', label: 'Arrosage et fontaine', emoji: '🌿' },
 ];
 
 export default function AccessoiresPage() {
@@ -137,7 +166,7 @@ export default function AccessoiresPage() {
 
   return (
     <section className="section-padding">
-      <SchemaCollectionPage name="Accessoires pour kit solaire de balcon" url="https://monbalconsolaire.fr/accessoires" dateModified="2026-12-01" />
+      <SchemaCollectionPage name="Accessoires pour kit solaire de balcon" url="https://monbalconsolaire.fr/accessoires" dateModified="2026-12-03" />
       <SchemaItemList
         name="Accessoires pour kit solaire de balcon"
         url="https://monbalconsolaire.fr/accessoires"
@@ -148,7 +177,7 @@ export default function AccessoiresPage() {
           <div className="badge-green mb-4 inline-block">Accessoires &amp; compléments</div>
           <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Accessoires pour votre kit solaire</h1>
           <p className="text-lg text-charcoal-light max-w-2xl mx-auto">
-            Prises connectées, batteries portables, lampes solaires, mini kits Amazon : tout l'équipement complémentaire pour optimiser votre installation.
+            Prises connectées, supports, rallonges étanches, mais aussi lampes, arrosage et fontaine solaires : l'équipement du balcon, avec des fiches Amazon vérifiées le 3 décembre 2026.
           </p>
         </div>
 
@@ -260,7 +289,7 @@ export default function AccessoiresPage() {
         </div>
 
         <p className="text-xs text-stone leading-relaxed mt-8">
-          <strong>Transparence&nbsp;:</strong> certains liens de cette page sont des liens affili&eacute;s (Amazon). Si vous achetez via ces liens, nous percevons une commission sans surco&ucirc;t pour vous. Cela n&apos;influence pas nos s&eacute;lections.
+          <strong>Transparence&nbsp;:</strong> certains liens de cette page sont des liens affili&eacute;s (Amazon, ManoMano). Si vous achetez via ces liens, nous percevons une commission sans surco&ucirc;t pour vous. Cela n&apos;influence pas nos s&eacute;lections.
         </p>
       </div>
     </section>

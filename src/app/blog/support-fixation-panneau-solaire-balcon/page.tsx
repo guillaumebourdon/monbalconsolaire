@@ -17,13 +17,11 @@ import { withCanonicalOg } from '@/lib/metadata';
 const PAGE_URL = 'https://monbalconsolaire.fr/blog/support-fixation-panneau-solaire-balcon';
 const AMAZON_TAG = 'monbalconsola-21';
 const amazon = (asin: string) => `https://www.amazon.fr/dp/${asin}?tag=${AMAZON_TAG}`;
-// Fiche VEVOR 114 cm retirée d'Amazon (404 au 17/10/2026) : lien de recherche tagué
-const VEVOR_SEARCH = `https://www.amazon.fr/s?k=VEVOR+support+panneau+solaire+114+cm+inclinable&tag=${AMAZON_TAG}`;
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Support panneau solaire balcon : fixation, sélection 2026',
   description:
-    'Support panneau solaire balcon : crochets garde-corps, support inclinable, pose sans perçage. 7 modèles Amazon analysés, sécurité au vent et production.',
+    'Support panneau solaire balcon : crochets garde-corps, support inclinable, pose sans perçage. 6 modèles Amazon analysés, sécurité au vent et production.',
   alternates: { canonical: PAGE_URL },
 });
 
@@ -59,7 +57,7 @@ const faqData = [
   {
     question: 'Quel support choisir pour un panneau solaire sur un garde-corps de balcon ?',
     answer:
-      'Pour un garde-corps métallique à barreaux ou à main courante (jusqu\'à 50-80 mm de section), des crochets inox ou un support aluminium à crochets (type NuaSol ou LEICKE, 35 à 100 € selon le modèle) suffisent, idéalement avec une version inclinable 25-45°. Pour un garde-corps en verre ou un muret béton, évitez l\'accroche : posez le panneau au sol du balcon sur un support inclinable lesté.',
+      'Pour un garde-corps métallique à barreaux ou à main courante (jusqu\'à 50-80 mm de section), des crochets inox ou un support aluminium à crochets (type LEICKE ou GLIESE, 30 à 105 € selon le modèle) suffisent, idéalement avec une version inclinable 25-45°. Pour un garde-corps en verre ou un muret béton, évitez l\'accroche : posez le panneau au sol du balcon sur un support inclinable lesté.',
   },
   {
     question: 'Peut-on fixer un panneau solaire sur un balcon sans percer ?',
@@ -102,68 +100,67 @@ type Produit = {
 
 const produits: Produit[] = [
   {
-    nom: 'NuaSol NuaFix — 1 module (inclinable 25-45°)',
-    asin: 'B0C2CSV52Z',
-    type: 'Crochets garde-corps + bras inclinables',
-    prix: '35-45 €',
-    angle: '0° ou 25-45° (selon version)',
-    compat: 'Balustrade jusqu\'à 80 mm, tout panneau cadré',
-    pourQui: 'Garde-corps métallique standard, un seul panneau, recherche de production',
+    nom: 'GLIESE support de balcon inclinable 15-45° (1 module)',
+    asin: 'B0G4RCVMQ3',
+    type: 'Support aluminium à crochets inclinable',
+    prix: 'environ 103 €',
+    angle: 'Réglable 15 à 45°',
+    compat: 'Balustrade ronde (variante carrée à choisir sur la fiche), panneaux 400 à 550 W',
+    pourQui: 'Garde-corps métallique, un seul panneau, recherche de production',
     pros: [
-      'Crochets inox + profilés aluminium AL6005-T5, visserie inox',
-      'Version 25-45° : on se rapproche de l\'optimum (35°) sans poser au sol',
-      'Prévoit aussi la fixation du micro-onduleur',
-      'Prix le plus bas de la sélection pour un support inclinable',
+      'Plage 15-45° : couvre l\'angle optimal d\'environ 35° sans poser au sol',
+      'Aluminium, kit de fixation complet',
+      'Dimensionné pour les panneaux actuels de 400 à 550 W',
     ],
     cons: [
-      'Bien choisir la variante (rond/carré, 0° ou 25-45°) : plusieurs versions sur la même fiche',
+      'Notice de montage en allemand selon la fiche',
+      'Bien choisir la variante (balustrade ronde ou carrée, couleur)',
       'Panneau incliné vers l\'extérieur = plus de prise au vent, câble de sécurité à ajouter',
-      'Notice fabricant allemand, français non garanti',
+      'Très peu d\'avis (une quinzaine en décembre 2026)',
     ],
   },
   {
-    nom: 'NuaSol NuaFix — 2 modules',
-    asin: 'B0C2CSJMK2',
-    type: 'Crochets garde-corps + bras inclinables',
-    prix: '95-105 €',
-    angle: '0° ou 25-45°',
-    compat: 'Balustrade jusqu\'à 80 × 80 mm',
-    pourQui: 'Kits 2 panneaux (800 W) sur un long garde-corps',
+    nom: 'LEICKE support de balcon renforcé (profilés 5 mm, 92-120 cm)',
+    asin: 'B0BXXFZDBN',
+    type: 'Support aluminium à crochets',
+    prix: 'environ 80 €',
+    angle: 'Profilés à 30°, 60° et 90° fournis',
+    compat: 'Balustrades de balcon, panneaux jusqu\'à 120 cm de large',
+    pourQui: 'Panneaux larges et lourds sur un garde-corps solide',
     pros: [
-      'Même conception que la version 1 module, en kit double',
-      'Évite de mélanger deux marques de crochets sur un même garde-corps',
-      'Note Amazon très élevée (4,9/5 au moment de l\'analyse, peu d\'avis)',
+      'Profilés aluminium de 5 mm d\'épaisseur : la version la plus rigide de la sélection',
+      'Largeur réglable de 92 à 120 cm',
+      'Visserie inox, trous pré-percés',
     ],
     cons: [
-      '2 panneaux accrochés = 40-50 kg en porte-à-faux : vérifiez la solidité du garde-corps',
-      'Prix doublé par rapport à la version simple',
-      'Peu d\'avis clients, recul limité',
+      'Plus cher que la version standard de la même marque',
+      'Stock limité sur Amazon au moment de la mise à jour',
+      'Section maximale de main courante peu documentée : mesurez avant',
     ],
   },
   {
     nom: 'LEICKE support de balcon (0° ou 15-30°)',
     asin: 'B0C8B5YNCV',
     type: 'Support aluminium à crochets en J',
-    prix: '50-55 €',
+    prix: 'environ 53 €',
     angle: '0° ou 15-30°',
     compat: 'Balustrades à barreaux verticaux ou lisses horizontales',
-    pourQui: 'Alternative à NuaSol, angle modéré',
+    pourQui: 'Garde-corps à barreaux, angle modéré, budget moyen',
     pros: [
       'Alliage d\'aluminium, visserie inox, trous pré-percés',
       'Fonctionne avec barreaux verticaux comme horizontaux',
-      'Note 4,6/5 au moment de l\'analyse',
     ],
     cons: [
       'Angle max 30° : un peu sous l\'optimum, sans conséquence notable (-1 à -2 %)',
       'Section maximale de main courante peu documentée : mesurez avant',
-      'Une version renforcée (B0BXXFZDBN, profilés 5 mm, largeur 92-120 cm) existe autour de 100 €',
+      'Peu d\'avis clients sur la fiche (moins d\'une centaine en décembre 2026)',
     ],
   },
   {
     nom: 'Crochet solaire balcon — main courante jusqu\'à 120 mm',
     asin: 'B0BGDYZBN3',
     type: 'Crochets à rabat + câbles de sécurité',
-    prix: '38-42 €',
+    prix: 'environ 40 €',
     angle: 'Vertical (90°)',
     compat: 'Main courante rectangulaire jusqu\'à 120 mm, panneau jusqu\'à 250 × 150 cm',
     pourQui: 'Mains courantes larges (bois, béton fin, profilés épais)',
@@ -179,71 +176,52 @@ const produits: Produit[] = [
     ],
   },
   {
-    nom: 'Lot de 2 crochets inox rectangulaires (jusqu\'à 50 mm)',
-    asin: 'B0C3R2N244',
+    nom: 'STFALI lot de 2 crochets inox réglables 6-18 cm',
+    asin: 'B0DCSV79G1',
     type: 'Crochets inox simples',
-    prix: '15-35 € selon le lot',
+    prix: 'environ 28 €',
     angle: 'Vertical (90°)',
-    compat: 'Tube carré/rectangulaire jusqu\'à 50 mm',
-    pourQui: 'Petit budget, panneau léger, garde-corps métallique fin',
+    compat: 'Balustrade de 6 à 18 cm d\'épaisseur',
+    pourQui: 'Petit budget, panneau léger, garde-corps métallique',
     pros: [
       'Le moins cher de la sélection',
-      'Acier inoxydable, pas de perçage',
-      'Suffisant pour un panneau léger bien serré',
+      'Acier inoxydable 304, pas de perçage',
+      'Charge annoncée d\'au moins 25 kg',
     ],
     cons: [
-      'Aucun câble de sécurité fourni : à acheter en plus (indispensable côté rue)',
-      'Fiche produit très pauvre (pas de charge maximale annoncée)',
-      'Prix variable selon le nombre de crochets choisi',
+      'Aucun câble de sécurité mentionné : à acheter en plus (indispensable côté rue)',
+      'Notice en français non garantie selon la fiche',
+      'Pose verticale uniquement : environ -30 % de production vs 35°',
     ],
   },
   {
-    nom: 'VEVOR support inclinable 114 cm (0-90°)',
-    asin: 'vevor-114-recherche',
-    url: VEVOR_SEARCH,
+    nom: 'ECO-WORTHY supports inclinables 114 cm (0-90°)',
+    asin: 'B0CQKYR2ZJ',
     type: 'Support sol / mur inclinable',
-    prix: '80-90 €',
+    prix: 'environ 65 €',
     angle: 'Réglable 0 à 90°',
-    compat: 'Panneaux 100-400 W (vérifier la longueur pour les 500 W)',
+    compat: 'Panneaux jusqu\'à 114 cm (un panneau de 400 W selon la fiche)',
     pourQui: 'Garde-corps en verre ou muret béton : pose au sol du balcon',
     pros: [
       'Réglage libre : on peut viser 30-35°, l\'angle PVGIS optimal',
-      'Aluminium anodisé, charge annoncée 120 kg',
+      'Aluminium de 2,7 mm d\'épaisseur',
+      'Plus de 700 avis, 4,6/5 (décembre 2026)',
       'Aucune fixation sur le garde-corps : la solution la plus neutre en copropriété',
     ],
     cons: [
       'Doit être lesté (dalles, bacs de lestage) : prévoir 20-40 kg de lest',
       'Prend de la place au sol (profondeur ~1 m à 35°)',
-      'Le garde-corps plein peut faire de l\'ombre si le panneau est trop bas',
-    ],
-  },
-  {
-    nom: 'Support aluminium réglable 0-60° (pieds courts)',
-    asin: 'B0C6DR1R1D',
-    type: 'Support sol / mur inclinable',
-    prix: '43-51 €',
-    angle: 'Réglable 0 à 60°',
-    compat: 'La plupart des panneaux cadrés',
-    pourQui: 'Pose au sol à budget serré',
-    pros: [
-      'Aluminium AL6005-T5 anodisé, patins caoutchouc fournis',
-      'Moitié prix du VEVOR',
-      'Utilisable aussi en fixation murale inclinée (si vous avez le droit de percer)',
-    ],
-    cons: [
-      'Le fabricant lui-même déconseille les panneaux trop lourds ou trop grands',
-      'Lestage indispensable, rien de fourni pour',
-      'Promesse « +25 à 30 % » de la fiche exagérée : c\'est +19 % vs à plat selon PVGIS',
+      'La promesse « jusqu\'à 25 % » de la fiche dépend du point de départ : c\'est +19 % vs à plat selon PVGIS',
     ],
   },
 ];
 
 const decision = [
-  { garde: 'Barreaudage métal (tubes ≤ 50 mm)', solution: 'Crochets inox ou support à crochets inclinable', produit: 'NuaSol 1 module, LEICKE', vigilance: 'Câble de sécurité, serrage mécanique' },
+  { garde: 'Barreaudage métal (tubes ≤ 50 mm)', solution: 'Crochets inox ou support à crochets inclinable', produit: 'GLIESE 15-45°, LEICKE', vigilance: 'Câble de sécurité, serrage mécanique' },
   { garde: 'Main courante large (60-120 mm, bois ou profilé)', solution: 'Crochets grande ouverture', produit: 'Crochet solaire 120 mm', vigilance: 'Mesurer la section exacte avant achat' },
-  { garde: 'Verre (vitrage feuilleté)', solution: 'Pose au sol, support inclinable lesté', produit: 'VEVOR 0-90°, support 0-60°', vigilance: 'Jamais d\'accroche sur le verre' },
-  { garde: 'Muret béton / maçonnerie plein', solution: 'Pose au sol surélevée ou crochets sur la lisse si compatible', produit: 'VEVOR, crochet 120 mm', vigilance: 'Ombre du muret, pas de perçage sans accord' },
-  { garde: 'Fer forgé ornemental', solution: 'Crochets sur la lisse haute + câble de sécurité', produit: 'NuaSol, crochets inox', vigilance: 'Rouille, soudures anciennes : vérifier la solidité' },
+  { garde: 'Verre (vitrage feuilleté)', solution: 'Pose au sol, support inclinable lesté', produit: 'ECO-WORTHY 0-90°', vigilance: 'Jamais d\'accroche sur le verre' },
+  { garde: 'Muret béton / maçonnerie plein', solution: 'Pose au sol surélevée ou crochets sur la lisse si compatible', produit: 'ECO-WORTHY, crochet 120 mm', vigilance: 'Ombre du muret, pas de perçage sans accord' },
+  { garde: 'Fer forgé ornemental', solution: 'Crochets sur la lisse haute + câble de sécurité', produit: 'LEICKE, crochets inox', vigilance: 'Rouille, soudures anciennes : vérifier la solidité' },
 ];
 
 export default function SupportFixationPanneauPage() {
@@ -251,10 +229,10 @@ export default function SupportFixationPanneauPage() {
     <>
       <SchemaArticle
         title="Support et fixation panneau solaire balcon : quel système choisir (sélection 2026)"
-        description="Crochets garde-corps, supports inclinables, pose sans perçage : 7 supports Amazon analysés, impact de l'inclinaison sur la production et règles de sécurité."
+        description="Crochets garde-corps, supports inclinables, pose sans perçage : 6 supports Amazon analysés, impact de l'inclinaison sur la production et règles de sécurité."
         url={PAGE_URL}
         datePublished="2026-09-27"
-        dateModified="2026-11-05"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Support et fixation panneau solaire balcon' }]} />
@@ -268,10 +246,10 @@ export default function SupportFixationPanneauPage() {
               Support et fixation panneau solaire balcon&nbsp;: quel syst&egrave;me choisir (s&eacute;lection 2026)
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Un panneau de 20 &agrave; 25&nbsp;kg accroch&eacute; au-dessus de la rue, ce n&apos;est pas un accessoire d&eacute;co. Le support d&eacute;cide de trois choses&nbsp;: la <strong>s&eacute;curit&eacute;</strong> (chute, vent), la <strong>production</strong> (jusqu&apos;&agrave; 30&nbsp;% d&apos;&eacute;cart selon l&apos;inclinaison) et la <strong>l&eacute;galit&eacute;</strong> (copropri&eacute;t&eacute;, bail). Nous avons analys&eacute; 7 supports disponibles sur Amazon, class&eacute;s par type de garde-corps.
+              Un panneau de 20 &agrave; 25&nbsp;kg accroch&eacute; au-dessus de la rue, ce n&apos;est pas un accessoire d&eacute;co. Le support d&eacute;cide de trois choses&nbsp;: la <strong>s&eacute;curit&eacute;</strong> (chute, vent), la <strong>production</strong> (jusqu&apos;&agrave; 30&nbsp;% d&apos;&eacute;cart selon l&apos;inclinaison) et la <strong>l&eacute;galit&eacute;</strong> (copropri&eacute;t&eacute;, bail). Nous avons analys&eacute; 6 supports disponibles sur Amazon, class&eacute;s par type de garde-corps.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>27 septembre 2026 &middot; Mis &agrave; jour le 5 novembre 2026</span>
+              <span>27 septembre 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>12 min de lecture</span>
             </div>
@@ -280,8 +258,8 @@ export default function SupportFixationPanneauPage() {
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">L&apos;essentiel</h2>
             <ul className="text-sm text-charcoal-light space-y-2">
-              <li><strong className="text-green">{'✓'} Garde-corps m&eacute;tallique&nbsp;:</strong> support &agrave; crochets inclinable 25-45&deg; (NuaSol, 35-45&nbsp;&euro;). Le meilleur compromis production/prix.</li>
-              <li><strong className="text-green">{'✓'} Garde-corps en verre ou b&eacute;ton&nbsp;:</strong> pose au sol sur support inclinable lest&eacute; (VEVOR, 80-90&nbsp;&euro;). Aucune fixation sur le b&acirc;ti.</li>
+              <li><strong className="text-green">{'✓'} Garde-corps m&eacute;tallique&nbsp;:</strong> support &agrave; crochets inclinable (LEICKE 15-30&deg; autour de 53&nbsp;&euro;, GLIESE 15-45&deg; autour de 103&nbsp;&euro;). Le meilleur compromis production/prix.</li>
+              <li><strong className="text-green">{'✓'} Garde-corps en verre ou b&eacute;ton&nbsp;:</strong> pose au sol sur support inclinable lest&eacute; (ECO-WORTHY, autour de 65&nbsp;&euro;). Aucune fixation sur le b&acirc;ti.</li>
               <li><strong className="text-green">{'✓'} Vertical ou inclin&eacute;&nbsp;?</strong> Vertical = environ <strong>-30&nbsp;%</strong> de production annuelle (PVGIS Lyon), soit ~{GAP_EUR}&nbsp;&euro;/an de moins pour un kit 500&nbsp;Wc.</li>
               <li><strong className="text-amber-dark">{'⚠'} Non n&eacute;gociable&nbsp;:</strong> 2 points d&apos;accroche serr&eacute;s + c&acirc;ble de s&eacute;curit&eacute; inox d&egrave;s que le panneau surplombe la rue.</li>
             </ul>
@@ -343,9 +321,9 @@ export default function SupportFixationPanneauPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-extrabold mb-4">Notre s&eacute;lection de 7 supports</h2>
+              <h2 className="text-2xl font-extrabold mb-4">Notre s&eacute;lection de 6 supports</h2>
               <p className="text-sm text-charcoal-light leading-relaxed mb-6">
-                Produits analys&eacute;s sur fiche technique et avis clients (nous ne les avons pas eus en main). Prix constat&eacute;s sur Amazon.fr en septembre 2026&nbsp;: ils varient selon la variante et le vendeur.
+                Produits analys&eacute;s sur fiche technique et avis clients (nous ne les avons pas eus en main). Prix relev&eacute;s sur Amazon.fr le 3 d&eacute;cembre 2026&nbsp;: ils varient selon la variante et le vendeur.
               </p>
               <div className="space-y-6">
                 {produits.map((p, i) => (
@@ -357,7 +335,7 @@ export default function SupportFixationPanneauPage() {
                       </div>
                       <div className="text-right">
                         <div className="font-mono font-bold text-lg">{p.prix}</div>
-                        <div className="text-xs text-stone">prix constat&eacute; septembre 2026</div>
+                        <div className="text-xs text-stone">prix Amazon au 3/12/2026</div>
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs mb-4">
@@ -393,13 +371,13 @@ export default function SupportFixationPanneauPage() {
             </section>
 
             <AffiliateCTA
-              productName="NuaSol NuaFix 1 module"
+              productName="LEICKE support de balcon 0° ou 15-30°"
               merchantName="Amazon"
-              affiliateUrl={amazon('B0C2CSV52Z')}
-              label="Voir le support NuaSol inclinable sur Amazon"
+              affiliateUrl={amazon('B0C8B5YNCV')}
+              label="Voir le support LEICKE inclinable sur Amazon"
               variant="inline"
               position="after-selection"
-              price="35-45 €"
+              price="environ 53 €"
             />
 
             <section>
@@ -511,13 +489,13 @@ export default function SupportFixationPanneauPage() {
             </section>
 
             <AffiliateCTA
-              productName="VEVOR support inclinable 114 cm"
+              productName="ECO-WORTHY supports inclinables 114 cm"
               merchantName="Amazon"
-              affiliateUrl={VEVOR_SEARCH}
-              label="Voir le support au sol VEVOR 0-90° sur Amazon"
+              affiliateUrl={amazon('B0CQKYR2ZJ')}
+              label="Voir le support au sol ECO-WORTHY 0-90° sur Amazon"
               variant="inline"
               position="after-installation"
-              price="80-90 €"
+              price="environ 65 €"
             />
 
             <section>
@@ -577,7 +555,7 @@ export default function SupportFixationPanneauPage() {
 
             <footer className="mt-10 pt-8 border-t border-border-light text-xs text-stone leading-relaxed space-y-2">
               <p>
-                <strong>M&eacute;thodologie&nbsp;:</strong> supports analys&eacute;s sur fiches techniques Amazon.fr et avis clients (septembre 2026), sans manipulation physique. Production calcul&eacute;e avec PVGIS v5.2 (Lyon, plein sud, pertes 14&nbsp;%) pour les ratios d&apos;inclinaison, puis m&eacute;thodologie du site&nbsp;: productible 1&nbsp;200&nbsp;kWh/kWc, ratio de performance 0,85, autoconsommation 85&nbsp;%, {KWH_PRICE_LABEL}, inflation {KWH_INFLATION_LABEL} et d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL} sur 25 ans. Pouss&eacute;e du vent&nbsp;: ordre de grandeur physique, pas un calcul de structure. Donn&eacute;es sangles Sunology&nbsp;: centre d&apos;aide Sunology.{' '}
+                <strong>M&eacute;thodologie&nbsp;:</strong> supports analys&eacute;s sur fiches techniques Amazon.fr et avis clients (septembre 2026, s&eacute;lection revue le 3 d&eacute;cembre 2026 apr&egrave;s le retrait de quatre r&eacute;f&eacute;rences devenues indisponibles), sans manipulation physique. Production calcul&eacute;e avec PVGIS v5.2 (Lyon, plein sud, pertes 14&nbsp;%) pour les ratios d&apos;inclinaison, puis m&eacute;thodologie du site&nbsp;: productible 1&nbsp;200&nbsp;kWh/kWc, ratio de performance 0,85, autoconsommation 85&nbsp;%, {KWH_PRICE_LABEL}, inflation {KWH_INFLATION_LABEL} et d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL} sur 25 ans. Pouss&eacute;e du vent&nbsp;: ordre de grandeur physique, pas un calcul de structure. Donn&eacute;es sangles Sunology&nbsp;: centre d&apos;aide Sunology.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus</Link>.
               </p>
               <p>

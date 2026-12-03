@@ -19,7 +19,7 @@ export const metadata: Metadata = withCanonicalOg({
 });
 
 const faqData = [
-  { question: 'Peut-on vraiment trouver un bon kit solaire sous 300 € sur Amazon ?', answer: 'Oui, mais avec prudence. Environ 80% des kits sous 300 € sur Amazon sont des produits bas de gamme (panneaux sous-performants, micro-onduleurs non conformes, faux avis). Les 20% restants sont de vrais bons choix pour débuter : mini kits 200-300W avec fiche technique réelle et marque identifiée.' },
+  { question: 'Peut-on vraiment trouver un bon kit solaire sous 300 € sur Amazon ?', answer: 'Oui, mais avec prudence. Une bonne partie des kits sous 300 € sur Amazon sont des produits bas de gamme (panneaux sous-performants, micro-onduleurs non conformes, faux avis). Les autres sont de vrais bons choix pour débuter : mini kits 200-300W avec fiche technique réelle et marque identifiée.' },
   { question: 'Quelle puissance acheter pour moins de 300 € ?', answer: 'Comptez 200W à 350W maximum sous 300 €. Au-delà, les panneaux monocristallins à bon rendement dépassent ce budget. Un mini kit 300W bien orienté produit environ 280-350 kWh par an en région parisienne, soit 55-70 € d\'économies annuelles.' },
   { question: 'Un mini kit Amazon est-il aussi performant qu\'un Sunology ou Beem ?', answer: 'Non, rarement. Les fabricants français comme Sunology ou Beem investissent dans des micro-onduleurs Enphase/Deye fiables et des panneaux testés. Sur Amazon, les micro-onduleurs sont souvent des modèles chinois sans certification CE et la traçabilité est faible. Mais pour tester le solaire à petit budget, un mini kit peut être une bonne porte d\'entrée.' },
   { question: 'Comment repérer un mauvais kit sur Amazon ?', answer: 'Cinq signaux d\'alerte : vendeur inconnu (dropshipping), puissance suspecte (500W à 150 €, c\'est impossible), pas de marque identifiable sur les panneaux, avis parfaits avec fautes d\'orthographe, micro-onduleur non certifié CE. Si 3 de ces 5 signaux sont présents, passez votre chemin.' },
@@ -32,13 +32,13 @@ const kits_selection = [
   { num: 2, lien: 'https://www.amazon.fr/s?k=Renogy+panneau+solaire+flexible&tag=monbalconsola-21', lienLabel: 'Voir les panneaux flexibles Renogy sur Amazon', nom: 'Mini kit 200W flexible', marque: 'Renogy', prix: '180-220 €', puissance: '200W', note: '3,5/5', avantages: 'Panneau flexible (se pose sur surface courbe), léger, facile à déplacer', inconvenients: 'Production 30% inférieure à un panneau rigide, durée de vie plus courte', verdict: 'Idéal pour tester le solaire en location ou sur un balcon étroit. Ne pas attendre plus de 150 kWh/an.' },
   { num: 3, lien: 'https://www.amazon.fr/s?k=kit+solaire+balcon+400W+2+panneaux&tag=monbalconsola-21', lienLabel: 'Voir les kits 400W sur Amazon', nom: 'Kit 400W 2 panneaux 200W', marque: 'Anker / BougeRV', prix: '280-320 €', puissance: '400W', note: '3,5/5', avantages: 'Puissance supérieure au mono-panneau, modulaire, 2 micro-onduleurs inclus', inconvenients: 'Installation plus longue (2 panneaux à fixer), câblage plus complexe', verdict: 'Bon rapport qualité/puissance si vous avez 2 m² d\'espace. Attention à la conformité du micro-onduleur.' },
   { num: 4, lien: 'https://www.amazon.fr/s?k=micro-onduleur+Enphase&tag=monbalconsola-21', lienLabel: 'Voir les micro-onduleurs Enphase sur Amazon', nom: 'Panneau 300W + onduleur vendu séparément', marque: 'Amerisolar + Enphase', prix: '180 € + 120 € = 300 €', puissance: '300W', note: '4,5/5', avantages: 'Matériel de qualité pro, micro-onduleur Enphase légendaire, garantie fabricant', inconvenients: 'Assemblage à faire soi-même, câblage MC4, pas livré en kit', verdict: 'Meilleur choix technique si vous aimez bricoler. Performance et fiabilité au-dessus des kits fermés.' },
-  { num: 5, lien: 'https://www.amazon.fr/dp/B0FL2LJ9D8?tag=monbalconsola-21', lienLabel: 'Voir le pack Jackery E500 v2 + 100W sur Amazon', nom: 'Kit camping/nomade avec batterie', marque: 'Jackery Explorer 500 v2 + SolarSaga 100W', prix: '449 € (sept. 2026)', puissance: '100W + batterie LFP 512Wh', note: '3/5', avantages: 'Solution 2-en-1 panneau + stockage, transportable, utile en camping. Batterie LiFePO4 (la v2 remplace l\'Explorer 500 d\'origine en lithium NMC)', inconvenients: 'Rendement inférieur pour un usage balcon classique, batterie limitée. Mise à jour septembre 2026 : le pack est affiché 449 € sur Amazon, au-dessus de notre budget de 300 €', verdict: 'Non recommandé pour un usage balcon permanent. Intéressant pour un usage mixte balcon/camping, idéalement en promotion.' },
+  { num: 5, lien: 'https://www.amazon.fr/dp/B0DQW43YGR?tag=monbalconsola-21', lienLabel: 'Voir le Jackery SolarSaga 100W sur Amazon', nom: 'Panneau nomade pour station électrique', marque: 'Jackery SolarSaga 100W bifacial', prix: '189 € (déc. 2026)', puissance: '100W', note: '3/5', avantages: 'Panneau pliable avec béquilles, IP68 selon la fiche, ports USB intégrés, compatible avec les stations Jackery Explorer (vendues séparément)', inconvenients: 'Ne s\'injecte pas dans le réseau : il recharge une station, pas votre logement. Mise à jour décembre 2026 : le pack Jackery E500 v2 + 100W que nous citions n\'est plus disponible sur Amazon.fr', verdict: 'Non recommandé pour un usage balcon permanent. Intéressant si vous avez déjà une station Jackery et un usage mixte balcon/camping.' },
 ];
 
 const pieges_amazon = [
   { piege: 'Puissance gonflée', explication: 'Les vendeurs affichent souvent la puissance maximale instantanée (jamais atteinte) plutôt que la puissance crête normalisée. Un "kit 800W" peut en réalité produire 450W maximum.' },
   { piege: 'Photos trompeuses', explication: 'Images montrant un kit complet (panneau + onduleur + câbles + support), mais la fiche technique ne mentionne que le panneau seul. Vérifiez toujours la liste exacte du contenu.' },
-  { piege: 'Avis fabriqués', explication: 'Centaines d\'avis 5 étoiles postés en quelques jours, souvent avec fautes d\'orthographe, commentaires génériques ("super produit", "bon rapport qualité/prix"). Fake Spot peut aider à détecter les faux avis.' },
+  { piege: 'Avis fabriqués', explication: 'Centaines d\'avis 5 étoiles postés en quelques jours, souvent avec fautes d\'orthographe, commentaires génériques ("super produit", "bon rapport qualité/prix"). Regardez la date des avis et lisez d\'abord les notes de 2 et 3 étoiles.' },
   { piege: 'Micro-onduleur générique', explication: 'Onduleurs "YDH-500W" sans marque, sans certification CE vérifiable. Durée de vie incertaine, panne fréquente, SAV inexistant. Exigez un Enphase, Deye, ou APSystems.' },
   { piege: 'Garantie fantôme', explication: 'Garantie "25 ans" affichée mais vendeur basé à Shenzhen sans entité légale en France. Impossible de faire valoir la garantie en cas de panne.' },
 ];
@@ -46,7 +46,7 @@ const pieges_amazon = [
 export default function MiniKitsAmazonPage() {
   return (
     <>
-      <SchemaArticle title="Mini kits solaires Amazon < 300 € : lesquels valent vraiment le coup ?" description="Analyse honnête des mini kits solaires Amazon à moins de 300 € en 2026." url="https://monbalconsolaire.fr/blog/mini-kits-solaires-amazon" datePublished="2026-04-20" dateModified="2026-11-05" />
+      <SchemaArticle title="Mini kits solaires Amazon < 300 € : lesquels valent vraiment le coup ?" description="Analyse honnête des mini kits solaires Amazon à moins de 300 € en 2026." url="https://monbalconsolaire.fr/blog/mini-kits-solaires-amazon" datePublished="2026-04-20" dateModified="2026-12-03" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Accessoires', href: '/accessoires' }, { label: 'Mini kits Amazon < 300 €' }]} />
       <article className="section-padding">
@@ -56,12 +56,12 @@ export default function MiniKitsAmazonPage() {
             <div className="badge-amber mb-4 inline-block">Sélection Amazon</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Mini kits solaires Amazon &lt; 300 € : lesquels valent vraiment le coup ?</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Amazon regorge de mini kits solaires « plug-and-play » sous 300 €. La majorité sont médiocres, quelques-uns valent vraiment leur prix. Analyse honnête et sélection des 5 kits qui tiennent leurs promesses.</p>
-            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>20 avril 2026 &middot; Mis &agrave; jour le 5 novembre 2026</span><span>&middot;</span><span>9 min de lecture</span></div>
+            <div className="flex items-center gap-4 mt-4 text-sm text-stone"><span>20 avril 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span><span>&middot;</span><span>9 min de lecture</span></div>
           </div>
 
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">En résumé</h2>
-            <p className="text-charcoal-light text-sm leading-relaxed">Sur Amazon, <strong>80% des mini kits solaires sous 300 € sont à éviter</strong> (puissances gonflées, faux avis, micro-onduleurs non conformes). Les 20% fiables sont identifiables : marques connues (Jackery, EcoFlow, Anker, Renogy), micro-onduleurs Enphase/Deye, SAV français. Pour un débutant, un kit 300W à 250-300 € bien choisi reste une bonne porte d&apos;entrée vers le solaire, avec un ROI de 4-5 ans.</p>
+            <p className="text-charcoal-light text-sm leading-relaxed">Sur Amazon, <strong>beaucoup de mini kits solaires sous 300 € sont à éviter</strong> (puissances gonflées, faux avis, micro-onduleurs non conformes). Les kits fiables sont identifiables : marques connues (Jackery, EcoFlow, Anker, Renogy), micro-onduleurs Enphase/Deye, SAV français. Pour un débutant, un kit 300W à 250-300 € bien choisi reste une bonne porte d&apos;entrée vers le solaire.</p>
           </div>
 
           <div className="space-y-10">
@@ -91,7 +91,7 @@ export default function MiniKitsAmazonPage() {
 
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Notre sélection : 5 mini kits qui valent vraiment le coup</h2>
-              <p className="text-charcoal-light leading-relaxed mb-4">Après analyse des produits disponibles sur Amazon en avril 2026, voici les 5 kits qui tiennent leurs promesses. Chaque kit a été choisi pour sa qualité technique, la notoriété de la marque, et le sérieux des avis clients (vérifiés via Fake Spot).</p>
+              <p className="text-charcoal-light leading-relaxed mb-4">Après analyse des produits disponibles sur Amazon en avril 2026, voici les 5 kits qui tiennent leurs promesses. Chaque kit a été choisi pour sa qualité technique, la notoriété de la marque, et le sérieux des avis clients.</p>
               <div className="space-y-6">
                 {kits_selection.map((k) => (
                   <div key={k.num} className="card-lg border-l-4 border-l-amber">
@@ -227,7 +227,7 @@ export default function MiniKitsAmazonPage() {
             </section>
 
             <div className="mt-10 pt-8 border-t border-border-light">
-              <p className="text-xs text-stone leading-relaxed"><strong>Note :</strong> cet article sera mis à jour régulièrement selon les nouveautés Amazon et l&apos;évolution des prix. Kits sélectionnés et analysés sur fiches techniques et avis clients, non testés physiquement. Prix indicatifs d&apos;avril 2026, sauf pack Jackery (prix constaté septembre 2026). Liens Amazon affiliés : nous touchons une commission sans surcoût pour vous. Le lien Beem est également un lien commercial. <Link href="/a-propos" className="text-green hover:underline">En savoir plus sur notre méthode</Link>.</p>
+              <p className="text-xs text-stone leading-relaxed"><strong>Note :</strong> cet article sera mis à jour régulièrement selon les nouveautés Amazon et l&apos;évolution des prix. Kits sélectionnés et analysés sur fiches techniques et avis clients, non testés physiquement. Prix indicatifs d&apos;avril 2026, sauf panneau Jackery SolarSaga (prix relevé sur Amazon.fr le 3 décembre 2026). Liens Amazon affiliés : nous touchons une commission sans surcoût pour vous. Le lien Beem est également un lien commercial. <Link href="/a-propos" className="text-green hover:underline">En savoir plus sur notre méthode</Link>.</p>
             </div>
           </div>
         </div>

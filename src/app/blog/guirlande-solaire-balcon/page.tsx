@@ -102,7 +102,7 @@ const guirlandes: Guirlande[] = [
     recharge: 'Solaire uniquement',
     ip: 'IP65',
     prix: '20-25 €',
-    avis: '4,0/5 · 540+ avis',
+    avis: '4,0/5 · 580+ avis',
     pour: [
       'IP65 annoncé sur l\'ensemble',
       'Prix contenu pour une guinguette de 8 m',
@@ -141,74 +141,75 @@ const guirlandes: Guirlande[] = [
   },
   {
     num: 4,
-    nom: 'DeepDream 60 LED globes 11 m (solaire + USB)',
-    titreAmazon: 'Guirlande lumineuse solaire avec USB Rechargeable, DeepDream 60 LED 11M Étanche, Blanc Chaud',
-    asin: 'B0872RZ2JW',
+    nom: 'Shenkey 60 boules cristal (solaire + USB)',
+    titreAmazon: 'Guirlande Lumineuse Solaire, 60 Boules Cristal LED avec Télécommande, Alimentation Solaire/USB',
+    asin: 'B0BNK9V41Q',
     type: 'Petites boules',
-    longueur: '11 m · 60 LED',
-    batterie: '1 800 mAh Ni-MH',
+    longueur: '60 boules · longueur non précisée',
+    batterie: '1 200 mAh Li-ion',
     recharge: 'Solaire + USB',
-    ip: 'IP65 (partie USB non étanche)',
-    prix: '13-20 €',
-    avis: '3,9/5 · 400+ avis',
+    ip: 'IP65',
+    prix: 'environ 20 €',
+    avis: '3,9/5 · 90+ avis',
     pour: [
-      'Batterie annoncée (1 800 mAh), ce qui reste rare dans cette gamme',
-      'Recharge USB possible sur une batterie externe ou un chargeur',
-      'Petit prix',
+      'Recharge USB en plus du panneau : utile les semaines grises',
+      'Télécommande avec 4 niveaux de luminosité et minuterie 3, 5 ou 8 h',
+      'Mémoire du dernier mode, IP65 annoncé',
     ],
     contre: [
-      'Batterie Ni-MH : moins dense qu\'un Li-ion, mais plus tolérante au froid',
-      'Le vendeur précise que la partie USB n\'est pas étanche',
-      'Autonomie de 12-16 h annoncée : valeur de plein été',
+      'Autonomie de 40 à 50 h annoncée : chiffre de vendeur, irréaliste en hiver avec 1 200 mAh',
+      'Note moyenne la plus basse de la sélection',
+      'Volume d\'avis encore modeste',
     ],
-    verdict: 'Le meilleur petit budget avec USB. Idéal pour un garde-corps ou une jardinière de balcon.',
+    verdict: 'Le petit budget avec USB et télécommande. Joli sur une jardinière ou une rambarde, à condition de baisser la luminosité l\'hiver.',
   },
   {
     num: 5,
-    nom: 'Dalugo 200 LED fil de cuivre 22 m',
-    titreAmazon: 'Dalugo Guirlande lumineuse solaire d\'extérieur - 22 m - 200 LED - Blanc chaud - 8 modes',
-    asin: 'B0BZC19G3M',
+    nom: 'Auoplus 300 LED fil de cuivre 30 m (solaire + USB-C)',
+    titreAmazon: 'Guirlande Lumineuse Solaire d\'Extérieur avec Port Type-C, 30 m',
+    asin: 'B0HDNKDRPT',
     type: 'Fil de cuivre (fairy lights)',
-    longueur: '22 m · 200 LED',
-    batterie: '1 200 mAh',
-    recharge: 'Solaire + USB',
+    longueur: '30 m · 300 LED',
+    batterie: 'Non communiquée',
+    recharge: 'Solaire + USB-C (panneau amovible)',
     ip: 'IP65 (guirlande et panneau)',
-    prix: '17-26 €',
-    avis: '4,0/5 · 260+ avis',
+    prix: 'environ 23 €',
+    avis: '4,8/5 · 80+ avis',
     pour: [
-      '200 micro-LED sur 22 m : parfait pour habiller un garde-corps ou un sapin',
-      'Recharge USB en secours, fonction mémoire du dernier mode',
-      'IP65 annoncé pour la guirlande et le panneau',
+      'Le panneau se détache et se recharge en USB-C à l\'intérieur par temps gris',
+      '300 micro-LED sur 30 m : de quoi faire le tour d\'un garde-corps ou d\'un sapin',
+      'Télécommande, minuterie et 4 niveaux de luminosité',
     ],
     contre: [
-      'Autonomie de 20-40 h annoncée : peu crédible pour une batterie de 1 200 mAh, surtout en hiver',
+      'Capacité de batterie non communiquée',
       'Fil de cuivre fin, plus fragile qu\'un câble guinguette',
+      'Produit récent : bonne note, mais sur peu d\'avis',
     ],
-    verdict: 'Notre choix pour une déco de Noël sur balcon : longueur généreuse et plan B USB.',
+    verdict: 'Notre choix pour une déco de Noël sur balcon : grande longueur et vrai plan B en USB-C.',
   },
   {
     num: 6,
-    nom: 'TryLight 200 LED fil de cuivre 22 m',
-    titreAmazon: 'Guirlande lumineuse solaire TryLight - Blanc chaud - 22 m - 200 LED - Fil de cuivre - 8 modes - Étanche - IP65',
-    asin: 'B07DBXZBM2',
+    nom: 'Giliwosy 200 LED fil de cuivre 22 m',
+    titreAmazon: 'Guirlande Lumineuse Exterieure Solaire, 22M & 200 LED 8 Modes, Blanc Chaud',
+    asin: 'B0H6MNBFQS',
     type: 'Fil de cuivre (fairy lights)',
-    longueur: '22 m · 200 LED',
-    batterie: '1 200 mAh',
-    recharge: 'Solaire uniquement',
+    longueur: '20 m de LED + 2 m de câble · 200 LED',
+    batterie: 'Non communiquée',
+    recharge: 'Solaire uniquement (panneau 4,5 V / 175 mA)',
     ip: 'IP65',
-    prix: '17-22 €',
-    avis: '3,9/5 · 60+ avis',
+    prix: 'environ 25 €',
+    avis: '4,0/5 · 220+ avis',
     pour: [
-      'Batterie de 1 200 mAh annoncée',
-      'Garantie fabricant de 2 ans mentionnée par le vendeur',
-      'Petit prix pour 22 m',
+      'Puissance du panneau indiquée, ce qui reste rare',
+      'Rallonge de 2 m entre le panneau et les LED : pratique pour aller chercher le soleil',
+      'Blanc chaud, 8 modes',
     ],
     contre: [
       'Pas de recharge USB',
-      'Peu d\'avis',
-      'Autonomie annoncée (8-12 h) valable après une journée d\'été',
+      'Panneau d\'environ 0,8 W (4,5 V × 175 mA) : petit pour décembre',
+      'Autonomie annoncée (10-12 h) valable après une journée d\'été',
     ],
-    verdict: 'Équivalent du Dalugo sans USB, avec une garantie plus longue. À réserver aux balcons sud.',
+    verdict: 'Équivalent de l\'Auoplus sans USB. À réserver aux balcons sud bien dégagés.',
   },
   {
     num: 7,
@@ -220,7 +221,7 @@ const guirlandes: Guirlande[] = [
     batterie: 'Non communiquée',
     recharge: 'Solaire uniquement',
     ip: 'IP65',
-    prix: '17-34 € le lot',
+    prix: 'environ 37 € le lot',
     avis: '4,1/5 · 80+ avis',
     pour: [
       'Format court adapté à une balustrade de balcon',
@@ -307,7 +308,7 @@ export default function GuirlandeSolaireBalconPage() {
         title="Guirlande solaire balcon : 8 modèles qui tiennent l'hiver (sélection 2026)"
         description="Sélection de 8 guirlandes solaires pour balcon (guinguette, Noël, recharge USB) et analyse de leur autonomie en hiver à partir des données PVGIS."
         url="https://monbalconsolaire.fr/blog/guirlande-solaire-balcon"
-        datePublished="2026-09-27" dateModified="2026-11-05"
+        datePublished="2026-09-27" dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Accessoires', href: '/accessoires' }, { label: 'Guirlande solaire balcon' }]} />
@@ -323,7 +324,7 @@ export default function GuirlandeSolaireBalconPage() {
               Guinguette, fil de cuivre, guirlande de No&euml;l : les guirlandes solaires promettent 8 &agrave; 12 heures d&apos;&eacute;clairage. C&apos;est vrai en juin. En d&eacute;cembre, sur un balcon, c&apos;est une autre histoire. Voici ce que disent les chiffres, les crit&egrave;res qui comptent vraiment et 8 mod&egrave;les s&eacute;lectionn&eacute;s sur fiche technique et avis clients.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>27 septembre 2026 &middot; Mis &agrave; jour le 5 novembre 2026</span>
+              <span>27 septembre 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>11 min de lecture</span>
             </div>
@@ -335,7 +336,7 @@ export default function GuirlandeSolaireBalconPage() {
               <li>&bull; En d&eacute;cembre, un panneau pos&eacute; &agrave; plat re&ccedil;oit <strong>environ 7 fois moins d&apos;&eacute;nergie qu&apos;en juin</strong> (PVGIS, Paris), pour des nuits de 16 heures.</li>
               <li>&bull; Le bon r&eacute;flexe : <strong>panneau redress&eacute; face au sud</strong> (60&deg; &agrave; la verticale), pas pos&eacute; &agrave; plat. En hiver, la verticale sud capte 2 fois plus que l&apos;horizontale.</li>
               <li>&bull; Crit&egrave;res cl&eacute;s : <strong>recharge USB de secours</strong>, batterie &ge; 1 200 mAh, IP65, blanc chaud 2700 K.</li>
-              <li>&bull; Notre s&eacute;lection : <strong>Lepro</strong> (guinguette, 40-50 &euro;), <strong>Dalugo</strong> (d&eacute;co de No&euml;l, 17-26 &euro;), <strong>DeepDream</strong> (petit budget avec USB, 13-20 &euro;).</li>
+              <li>&bull; Notre s&eacute;lection : <strong>Lepro</strong> (guinguette, 40-50 &euro;), <strong>Auoplus</strong> (d&eacute;co de No&euml;l avec USB-C, environ 23 &euro;), <strong>Shenkey</strong> (petit budget avec USB, environ 20 &euro;).</li>
               <li>&bull; Balcon <strong>nord</strong> : oubliez le 100 % solaire de novembre &agrave; f&eacute;vrier. Prenez un mod&egrave;le rechargeable en USB ou une guirlande sur prise.</li>
             </ul>
           </div>
@@ -460,7 +461,7 @@ export default function GuirlandeSolaireBalconPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Les 8 guirlandes s&eacute;lectionn&eacute;es</h2>
               <p className="text-charcoal-light leading-relaxed mb-6">
-                Ces guirlandes ont &eacute;t&eacute; <strong>analys&eacute;es et s&eacute;lectionn&eacute;es</strong>, sans manipulation physique, sur leur fiche technique (panneau, batterie, recharge USB, IP), leur note moyenne et le volume d&apos;avis Amazon.fr relev&eacute;s en septembre 2026. Les autonomies cit&eacute;es sont celles des vendeurs.
+                Ces guirlandes ont &eacute;t&eacute; <strong>analys&eacute;es et s&eacute;lectionn&eacute;es</strong>, sans manipulation physique, sur leur fiche technique (panneau, batterie, recharge USB, IP), leur note moyenne et le volume d&apos;avis Amazon.fr relev&eacute;s en septembre 2026, revus le 3 d&eacute;cembre 2026 (trois mod&egrave;les devenus indisponibles remplac&eacute;s). Les autonomies cit&eacute;es sont celles des vendeurs.
               </p>
               <div className="space-y-5">
                 {guirlandes.map((g) => (
@@ -536,10 +537,10 @@ export default function GuirlandeSolaireBalconPage() {
             </section>
 
             <AffiliateCTA
-              productName="Dalugo guirlande solaire 200 LED 22 m"
+              productName="Auoplus guirlande solaire 300 LED 30 m"
               merchantName="Amazon"
-              affiliateUrl={amazonUrl('B0BZC19G3M')}
-              label="Notre choix déco de Noël : Dalugo 200 LED (solaire + USB)"
+              affiliateUrl={amazonUrl('B0HDNKDRPT')}
+              label="Notre choix déco de Noël : Auoplus 300 LED (solaire + USB-C)"
               variant="secondary"
               position="after-selection"
             />
@@ -555,7 +556,7 @@ export default function GuirlandeSolaireBalconPage() {
                 <li>&bull; <strong>Vous voulez de la lumi&egrave;re le 24 d&eacute;cembre &agrave; coup s&ucirc;r</strong>, m&ecirc;me apr&egrave;s une semaine de grisaille.</li>
               </ul>
               <p className="text-charcoal-light leading-relaxed">
-                Entre les deux, les guirlandes &agrave; batterie rechargeable en USB-C font tr&egrave;s bien l&apos;affaire : on les recharge &agrave; l&apos;int&eacute;rieur tous les deux ou trois jours. Exemple : cette <a href={amazonUrl('B0DX6CDQ8B')} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">guirlande rechargeable USB-C 10 m (batterie 2 800 mAh, IPX4)</a>, vendue comme guirlande de camping mais utilisable sous un balcon couvert.
+                Entre les deux, les guirlandes &agrave; batterie rechargeable en USB-C font tr&egrave;s bien l&apos;affaire : on les recharge &agrave; l&apos;int&eacute;rieur tous les deux ou trois jours. Exemple : cette <a href={amazonUrl('B0D9JRTQCP')} target="_blank" rel="sponsored noopener" className="text-green font-semibold hover:underline">guirlande rechargeable USB-C enroulable (batterie 2 800 mAh, IP44)</a>, vendue comme guirlande de camping mais utilisable sous un balcon couvert.
               </p>
             </section>
 
@@ -664,7 +665,7 @@ export default function GuirlandeSolaireBalconPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed mb-3">
-                <strong>M&eacute;thodologie :</strong> guirlandes analys&eacute;es et s&eacute;lectionn&eacute;es sur fiche technique, note moyenne et volume d&apos;avis Amazon.fr, sans test physique. Prix constat&eacute;s en septembre 2026 sur Amazon.fr, susceptibles de varier. Irradiation : PVGIS 5.3 (JRC), moyennes journali&egrave;res mensuelles. Estimations d&apos;autonomie hivernale : calculs d&apos;ordre de grandeur de la r&eacute;daction. Tarif &eacute;lectricit&eacute; de r&eacute;f&eacute;rence : {KWH_PRICE_LABEL} (tarif r&eacute;glement&eacute; Base en vigueur).
+                <strong>M&eacute;thodologie :</strong> guirlandes analys&eacute;es et s&eacute;lectionn&eacute;es sur fiche technique, note moyenne et volume d&apos;avis Amazon.fr, sans test physique. Prix constat&eacute;s sur Amazon.fr le 3 d&eacute;cembre 2026, susceptibles de varier. Irradiation : PVGIS 5.3 (JRC), moyennes journali&egrave;res mensuelles. Estimations d&apos;autonomie hivernale : calculs d&apos;ordre de grandeur de la r&eacute;daction. Tarif &eacute;lectricit&eacute; de r&eacute;f&eacute;rence : {KWH_PRICE_LABEL} (tarif r&eacute;glement&eacute; Base en vigueur).
               </p>
               <p className="text-xs text-stone leading-relaxed">
                 <strong>Transparence :</strong> les liens vers Amazon sont des liens affili&eacute;s. Si vous achetez via ces liens, MonBalconSolaire touche une petite commission, sans surco&ucirc;t pour vous. Cela n&apos;influence pas notre s&eacute;lection.{' '}

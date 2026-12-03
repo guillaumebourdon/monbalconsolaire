@@ -7,8 +7,8 @@ import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
 import { withCanonicalOg } from '@/lib/metadata';
 
 export const metadata: Metadata = withCanonicalOg({
-  title: 'Lampes solaires balcon : 10 modèles sélectionnés (2026)',
-  description: 'Lampes solaires pour balcon en 2026 : guirlandes, appliques, projecteurs, lanternes. 10 modèles sélectionnés et critères de choix.',
+  title: 'Lampes solaires balcon : 9 modèles sélectionnés (2026)',
+  description: 'Lampes solaires pour balcon : appliques, projecteurs, lanternes, lampes de table. 9 modèles Amazon vérifiés en décembre 2026 et critères de choix.',
   // Hors du cœur du site (kit solaire de balcon) : noindex depuis le 12/11/2026, page conservée
   // pour les lecteurs et les liens affiliés existants (voir diagnostic indexation du 12/11).
   robots: { index: false, follow: true },
@@ -40,167 +40,158 @@ const faqData = [
   },
   {
     question: 'Combien coûte une bonne lampe solaire en 2026 ?',
-    answer: 'Comptez 15-30 € pour une lampe solaire basique de qualité (applique, lanterne). 30-60 € pour un projecteur avec détecteur. 20-50 € pour une guirlande solaire 5-10 m. Au-delà de 80 €, vous entrez dans les lampes design (Fermob, Lexon) qui vendent aussi l\'esthétique.',
+    answer: 'Dans notre sélection vérifiée le 3 décembre 2026 sur Amazon.fr : environ 7 € pour une petite lanterne déco, 17 à 20 € pour un projecteur à détecteur, 20 à 34 € pour une lampe de table solaire, environ 42 € pour un lot de 6 appliques et environ 50 € pour une guirlande guinguette. Le prix compte moins que trois chiffres à trouver sur la fiche : capacité de batterie, indice IP et lumens.',
   },
 ];
 
+const amz = (asin: string) => `https://www.amazon.fr/dp/${asin}?tag=monbalconsola-21`;
+
+// Sélection refaite le 03/12/2026 : uniquement des fiches Amazon.fr vérifiées (ASIN, stock, prix, note).
+// Les chiffres (mAh, lumens, autonomie) sont ceux des fiches vendeurs, pas des mesures.
 const lampes = [
   {
     num: 1,
-    lien: 'https://www.amazon.fr/s?k=Fatboy+Transloetje&tag=monbalconsola-21',
-    nom: 'Lanterne Fatboy Transloetje (rechargeable USB, non solaire)',
-    marque: 'Fatboy',
-    categorie: 'Lanterne design',
-    prix: '59-79 €',
-    autonomie: '8-10h',
-    luminosite: '100 lumens',
-    ip: 'IP44',
-    note: '8,5/10',
-    verdict: 'Alternative design sans panneau : elle se recharge par USB, pas au soleil. Portable, design hollandais. À choisir si votre balcon est à l’ombre.',
+    lien: amz('B09TP1GD93'),
+    nom: 'OUILA projecteur solaire 185 LED avec détecteur',
+    marque: 'OUILA',
+    categorie: 'Projecteur à détecteur',
+    prix: 'environ 17 €',
+    autonomie: '8-12 h annoncées',
+    luminosite: 'Non précisée',
+    ip: 'IP65',
+    note: '4,4/5 (10 000+ avis)',
+    verdict: 'Batterie de 1 200 mAh, détecteur à 120°, trois modes. Le volume d\'avis le plus élevé de la sélection. Lumière blanc froid : plutôt pour une entrée ou un recoin que pour un coin repas.',
   },
   {
     num: 2,
-    lien: 'https://www.amazon.fr/s?k=guirlande+solaire+LED+20m+blanc+chaud&tag=monbalconsola-21',
-    nom: 'Guirlande LED solaire 20 m',
-    marque: 'Lunartec / Philips',
-    categorie: 'Guirlande décorative',
-    prix: '25-40 €',
-    autonomie: '6-8h',
-    luminosite: '50 lumens',
-    ip: 'IP44',
-    note: '8/10',
-    verdict: '200 LED blanches chaudes sur 20 mètres. Ambiance parfaite pour les soirées. 8 modes différents.',
+    lien: amz('B0C6FGWWL8'),
+    nom: 'Projecteur solaire 204 LED à panneau séparé',
+    marque: 'Pxwaxpy',
+    categorie: 'Projecteur à détecteur',
+    prix: 'environ 20 €',
+    autonomie: '6-12 h annoncées',
+    luminosite: '2 000 lm annoncés (titre vendeur)',
+    ip: 'IP65',
+    note: '4,3/5 (5 000+ avis)',
+    verdict: 'Le panneau est relié par un câble d\'environ 5 m : il peut aller chercher le soleil au bord du balcon pendant que la lampe reste sous l\'avancée. Batterie de 2 200 mAh. Le chiffre de 2 000 lumens vient du vendeur, sans mesure publiée.',
   },
   {
     num: 3,
-    lien: 'https://www.amazon.fr/s?k=projecteur+solaire+LED+d%C3%A9tecteur+de+mouvement&tag=monbalconsola-21',
-    nom: 'Projecteur solaire 60 LED avec détecteur',
-    marque: 'Litom / Mpow',
-    categorie: 'Projecteur sécurité',
-    prix: '30-45 €',
-    autonomie: '10-12h (mode bas)',
-    luminosite: '800 lumens',
+    lien: amz('B0G4PBZ12N'),
+    nom: 'T-SUN applique murale haut et bas avec détecteur',
+    marque: 'T-SUN',
+    categorie: 'Applique murale',
+    prix: 'environ 27 €',
+    autonomie: 'Non précisée',
+    luminosite: 'Non précisée',
     ip: 'IP65',
-    note: '8/10',
-    verdict: 'Puissant et efficace. Détecteur PIR à 8m, allumage instantané. Idéal pour l\'entrée d\'un balcon ou un coin repas.',
+    note: '4,6/5 (90+ avis)',
+    verdict: 'Éclairage vers le haut et vers le bas, orientable sur 120°, batterie de 1 500 mAh, mode économie (10 % en veille, 100 % au passage). Se visse au mur : à réserver aux balcons où le perçage est autorisé.',
   },
   {
     num: 4,
-    lien: 'https://www.amazon.fr/s?k=applique+murale+solaire+LED+IP44&tag=monbalconsola-21',
-    nom: 'Applique solaire LED Ring',
-    marque: 'Philips MyGarden',
-    categorie: 'Applique murale',
-    prix: '45-65 €',
-    autonomie: '8h',
-    luminosite: '200 lumens',
-    ip: 'IP44',
-    note: '8/10',
-    verdict: 'Discret et efficace. Se fixe au mur via vis ou adhésif puissant. Design minimaliste.',
+    lien: amz('B0CGV9LBZT'),
+    nom: 'Lot de 6 appliques solaires haut et bas, blanc chaud',
+    marque: 'IIRARA',
+    categorie: 'Applique murale (lot)',
+    prix: 'environ 42 € les 6',
+    autonomie: '10-12 h annoncées',
+    luminosite: '100 lm (3 000 K)',
+    ip: 'Non précisé sur la fiche',
+    note: '4,4/5 (650+ avis)',
+    verdict: 'Petites appliques de 180 g avec batterie de 1 500 mAh, pour baliser un garde-corps ou un mur de terrasse. Lumière chaude d\'ambiance, pas de quoi lire. Vérifiez l\'indice IP auprès du vendeur avant un balcon très exposé.',
   },
   {
     num: 5,
-    lien: 'https://www.amazon.fr/s?k=lampe+solaire+%C3%A0+piquer+lot+de+4&tag=monbalconsola-21',
-    nom: 'Lampe solaire Cobra à piquer',
-    marque: 'Générique qualité',
-    categorie: 'Lampe à poser',
-    prix: '20-30 € (lot de 4)',
-    autonomie: '6-8h',
-    luminosite: '30 lumens',
-    ip: 'IP44',
-    note: '7,5/10',
-    verdict: 'Pas besoin de fixation. À poser sur le rebord ou dans une jardinière. Pratique et démontable.',
+    lien: amz('B0H3L5BP6B'),
+    nom: 'Macchiatto lanternes effet flamme (lot de 2)',
+    marque: 'Macchiatto',
+    categorie: 'Lanterne à poser ou suspendre',
+    prix: 'environ 24 € les 2',
+    autonomie: '8-10 h annoncées',
+    luminosite: 'Non précisée',
+    ip: 'IP65',
+    note: '4,3/5 (110+ avis)',
+    verdict: 'Recharge au soleil ou en USB-C (câble fourni) : la bonne option pour un balcon peu ensoleillé, puisqu\'on peut les recharger à l\'intérieur. Mode flamme vacillante ou lumière fixe.',
   },
   {
     num: 6,
-    lien: 'https://www.amazon.fr/s?k=Lexon+Mina+lampe&tag=monbalconsola-21',
-    nom: 'Lampe Lexon Mina (rechargeable USB, non solaire)',
-    marque: 'Lexon',
-    categorie: 'Lampe portable design',
-    prix: '70-90 €',
-    autonomie: '8h',
-    luminosite: '70 lumens',
-    ip: 'IP44',
-    note: '8/10',
-    verdict: 'Alternative design sans panneau : recharge par USB uniquement. Magnétique, se fixe sur surfaces métalliques. Premium.',
+    lien: amz('B0BQSC6GWB'),
+    nom: 'Lanterne solaire en verre craquelé SphereGlass',
+    marque: 'M Ledme',
+    categorie: 'Lanterne déco',
+    prix: 'environ 7 €',
+    autonomie: 'Environ 3 h annoncées',
+    luminosite: 'Non précisée',
+    ip: 'IP54',
+    note: '4,4/5 (310+ avis)',
+    verdict: 'Petit objet d\'ambiance en verre, à suspendre ou poser. L\'autonomie annoncée est courte : c\'est une veilleuse de début de soirée, pas un éclairage.',
   },
   {
     num: 7,
-    lien: 'https://www.amazon.fr/s?k=guirlande+guinguette+solaire+ampoules&tag=monbalconsola-21',
-    nom: 'Guirlande Edison solaire 10 ampoules',
-    marque: 'Brightown',
-    categorie: 'Guirlande vintage',
-    prix: '30-40 €',
-    autonomie: '6h',
-    luminosite: '80 lumens',
+    lien: amz('B0F2J9H714'),
+    nom: 'EGLO Simeri, lampe de table solaire',
+    marque: 'EGLO',
+    categorie: 'Lampe de table',
+    prix: 'environ 20 €',
+    autonomie: 'Non précisée',
+    luminosite: '250 lm (3 W)',
     ip: 'IP44',
-    note: '7,5/10',
-    verdict: 'Grosses ampoules style Edison, ambiance guinguette. Attention : moins durable qu\'une guirlande LED classique.',
+    note: '4,0/5 (90+ avis)',
+    verdict: 'Panneau intégré à l\'abat-jour, recharge USB-C en secours, variateur tactile et trois températures de couleur (3 000, 4 000 et 6 000 K). Avec 250 lumens, c\'est la seule de la sélection qui éclaire vraiment une petite table. La fiche liée est la version verte.',
   },
   {
     num: 8,
-    lien: 'https://www.amazon.fr/s?k=projecteur+solaire+batterie+amovible+USB&tag=monbalconsola-21',
-    nom: 'Projecteur solaire 2-en-1 avec batterie USB',
-    marque: 'Hybride BougeRV',
-    categorie: 'Projecteur polyvalent',
-    prix: '40-55 €',
-    autonomie: '10h + powerbank',
-    luminosite: '500 lumens',
+    lien: amz('B0C1NZS83X'),
+    nom: 'Lampe de table solaire LED blanc chaud et couleurs',
+    marque: 'Sans marque identifiée',
+    categorie: 'Lampe de table',
+    prix: 'environ 34 €',
+    autonomie: 'Non précisée',
+    luminosite: 'Non précisée',
     ip: 'IP65',
-    note: '7,5/10',
-    verdict: 'Innovation : la batterie se détache pour servir de powerbank USB. Pratique mais complexifie l\'utilisation.',
+    note: '4,6/5 (240+ avis)',
+    verdict: 'Recharge solaire ou USB, capteur crépusculaire, télécommande, 4 niveaux de luminosité et 8 couleurs. Plus décorative que l\'EGLO, garantie de 24 mois annoncée par le vendeur.',
   },
   {
     num: 9,
-    lien: 'https://www.amazon.fr/s?k=lanterne+solaire+rechargeable+IP67&tag=monbalconsola-21',
-    nom: 'Lanterne solaire Lumena Pro',
-    marque: 'Lumena',
-    categorie: 'Lanterne outdoor pro',
-    prix: '60-80 €',
-    autonomie: '12h (mode bas)',
-    luminosite: '1000 lumens max',
-    ip: 'IP67',
-    note: '8/10',
-    verdict: 'Très puissante, étanche immersion. Surdimensionnée pour un balcon mais excellente en randonnée/camping.',
-  },
-  {
-    num: 10,
-    lien: 'https://www.amazon.fr/s?k=Fermob+Balad&tag=monbalconsola-21',
-    nom: 'Lampe Fermob Balad (rechargeable USB, non solaire)',
-    marque: 'Fermob',
-    categorie: 'Lampe nomade haute gamme',
-    prix: '130-180 €',
-    autonomie: '5-7h',
-    luminosite: '80 lumens',
-    ip: 'IP44',
-    note: '8,5/10',
-    verdict: 'Référence du design extérieur français, mais sans panneau solaire : recharge USB-C. Coûteuse. Pour un balcon à l’ombre ou nord.',
+    lien: amz('B07Y1SV72F'),
+    nom: 'Lepro guirlande guinguette solaire 25 ampoules',
+    marque: 'Lepro',
+    categorie: 'Guirlande guinguette',
+    prix: 'environ 50 €',
+    autonomie: 'Variable selon la saison',
+    luminosite: 'Non précisée',
+    ip: 'Panneau IP65, ampoules IP44',
+    note: '4,2/5 (4 300+ avis)',
+    verdict: 'Panneau de 3 W et recharge USB de secours. Le détail des guirlandes, avec leur autonomie réelle en hiver, est dans notre sélection dédiée aux guirlandes solaires.',
   },
 ];
 
 const profils = [
   {
     titre: 'Budget serré, effet déco rapide',
-    reco: 'Guirlande LED solaire 20 m (25-40 €) + lot de 4 lampes à piquer (20-30 €)',
-    total: 'Budget total : 45-70 €',
-    explication: 'Pour illuminer un balcon et créer une ambiance chaleureuse sans se ruiner. La combinaison guirlande + petites lampes au sol couvre la majorité des besoins.',
+    reco: 'Lot de 6 appliques IIRARA (environ 42 €) ou 2 lanternes Macchiatto (environ 24 €)',
+    total: 'Budget : 25 à 45 €',
+    explication: 'Des points de lumière chaude répartis sur le balcon. Les lanternes se rechargent aussi en USB-C, utile si le soleil manque.',
   },
   {
-    titre: 'Balcon coin repas (besoin d\'éclairage fonctionnel)',
-    reco: 'Applique solaire Philips MyGarden ou projecteur Litom 60 LED',
-    total: 'Budget : 30-65 €',
-    explication: 'Pour manger dehors le soir ou lire, il faut au moins 200-500 lumens. Une applique au-dessus de la table ou un projecteur orienté vers le bas fait le job.',
+    titre: 'Coin repas (éclairage fonctionnel)',
+    reco: 'EGLO Simeri (environ 20 €)',
+    total: 'Budget : environ 20 €',
+    explication: 'Pour manger ou lire, il faut une source qui éclaire vraiment la table. Avec 250 lumens annoncés, c\'est la plus utile de la sélection pour cet usage.',
   },
   {
-    titre: 'Recherche du premium, esthétique prime',
-    reco: 'Fermob Balad (130-180 €) + guirlande design Philips (40 €)',
-    total: 'Budget : 170-220 €',
-    explication: 'Pour ceux qui veulent du beau, du durable et du "made in France" ou premium. Investissement amorti sur 5-10 ans.',
+    titre: 'Ambiance et couleurs',
+    reco: 'Lampe de table solaire RGB (environ 34 €) + guirlande Lepro (environ 50 €)',
+    total: 'Budget : environ 85 €',
+    explication: 'Une lampe d\'ambiance pilotée à la télécommande et une guirlande guinguette pour habiller le garde-corps.',
   },
   {
     titre: 'Sécurité avant tout',
-    reco: 'Projecteur solaire 60 LED avec détecteur (30-45 €)',
-    total: 'Budget : 30-45 €',
-    explication: 'Allumage automatique au mouvement, idéal pour un balcon en rez-de-chaussée ou visible depuis la rue. Effet dissuasif.',
+    reco: 'Projecteur OUILA (environ 17 €) ou projecteur à panneau séparé Pxwaxpy (environ 20 €)',
+    total: 'Budget : 17 à 20 €',
+    explication: 'Allumage au passage, utile pour un balcon de rez-de-chaussée ou une entrée. Orientez-les vers le bas pour ne pas éblouir les voisins.',
   },
 ];
 
@@ -217,11 +208,11 @@ export default function LampesSolairesPage() {
   return (
     <>
       <SchemaArticle
-        title="Lampes solaires extérieures pour balcon : 10 modèles sélectionnés"
+        title="Lampes solaires extérieures pour balcon : 9 modèles sélectionnés"
         description="Comparatif des meilleures lampes solaires pour balcon en 2026."
         url="https://monbalconsolaire.fr/blog/lampes-solaires-balcon-2026"
         datePublished="2026-04-22"
-        dateModified="2026-09-27"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Accessoires', href: '/accessoires' }, { label: 'Lampes solaires extérieures' }]} />
@@ -231,13 +222,13 @@ export default function LampesSolairesPage() {
           <div className="mb-10">
             <div className="badge-amber mb-4 inline-block">Sélection 2026</div>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
-              Lampes solaires extérieures pour balcon : 10 modèles sélectionnés (2026)
+              Lampes solaires extérieures pour balcon : 9 modèles sélectionnés (2026)
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Guirlande, applique, projecteur, lanterne : le choix des lampes solaires est vaste mais la qualité très inégale. Voici 10 modèles qui tiennent vraiment leurs promesses en 2026, du budget serré au premium design. Vous cherchez uniquement une guirlande ? Voir notre sélection dédiée de <Link href="/blog/guirlande-solaire-balcon" className="text-green hover:underline">guirlande solaire pour balcon</Link>, avec leur autonomie réelle en hiver.
+              Guirlande, applique, projecteur, lanterne : le choix des lampes solaires est vaste mais la qualité très inégale. Voici 9 modèles disponibles sur Amazon.fr, choisis sur leur fiche technique et le volume d&apos;avis, du projecteur à 17 € à la lampe de table. Vous cherchez uniquement une guirlande ? Voir notre sélection dédiée de <Link href="/blog/guirlande-solaire-balcon" className="text-green hover:underline">guirlande solaire pour balcon</Link>, avec leur autonomie réelle en hiver.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>22 avril 2026</span>
+              <span>22 avril 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>10 min de lecture</span>
             </div>
@@ -246,15 +237,15 @@ export default function LampesSolairesPage() {
           <div className="card-lg bg-green-pale/30 border-green/10 mb-10">
             <h2 className="font-bold text-lg mb-3">En résumé</h2>
             <p className="text-charcoal-light text-sm leading-relaxed">
-              Pour une <strong>ambiance décorative</strong>, une guirlande LED solaire 20 m (25-40 €) est imbattable. Pour un <strong>éclairage fonctionnel</strong> (coin repas, lecture), une applique Philips MyGarden ou un projecteur Litom suffit (30-65 €). Pour le <strong>premium design</strong>, la Fermob Balad reste la référence mais coûte 130-180 €. Évitez les lampes sans indice IP et les modèles sous 15 € : qualité généralement mauvaise, durée de vie &lt; 1 an.
+              Pour une <strong>ambiance</strong>, des lanternes ou appliques à lumière chaude (environ 25 à 45 €). Pour <strong>éclairer une table</strong>, une lampe de table qui annonce ses lumens, comme l&apos;EGLO Simeri (250 lm, environ 20 €). Pour la <strong>sécurité</strong>, un projecteur à détecteur (17 à 20 €). Évitez les lampes sans indice IP affiché, et lisez les autonomies annoncées comme des valeurs d&apos;été.
             </p>
           </div>
 
           <AffiliateCTA
-            productName="Guirlande LED solaire 20 m"
+            productName="EGLO Simeri lampe de table solaire"
             merchantName="Amazon"
-            affiliateUrl="https://www.amazon.fr/s?k=guirlande+solaire+LED+20m+blanc+chaud&tag=monbalconsola-21"
-            label="Voir les guirlandes solaires 20 m sur Amazon"
+            affiliateUrl={amz('B0F2J9H714')}
+            label="Voir la lampe de table solaire EGLO Simeri sur Amazon"
             variant="secondary"
             position="after-top-pick"
           />
@@ -275,7 +266,7 @@ export default function LampesSolairesPage() {
                 <li>&bull; <strong>Résistantes aux intempéries</strong> (avec bonne certification IP)</li>
               </ul>
               <p className="text-charcoal-light leading-relaxed">
-                Mais attention : toutes les lampes solaires ne se valent pas. Le marché est saturé de modèles chinois bas de gamme à 10-15 € qui grillent après 3 mois. L&apos;investissement intelligent se fait entre 25 et 60 € selon l&apos;usage. Et si vous cherchez d&apos;autres équipements pour votre balcon, découvrez nos <Link href="/accessoires" className="text-green font-semibold hover:underline">8 accessoires indispensables pour un kit solaire</Link>.
+                Mais attention : toutes les lampes solaires ne se valent pas. Beaucoup de fiches ne donnent ni la capacité de la batterie, ni les lumens, ni l&apos;indice IP : ce sont les trois chiffres à chercher avant d&apos;acheter. Pour le reste de l&apos;équipement du balcon, voir la rubrique <Link href="/accessoires" className="text-green font-semibold hover:underline">accessoires</Link>, dont l&apos;<Link href="/blog/arrosage-automatique-solaire-balcon" className="text-green font-semibold hover:underline">arrosage automatique solaire</Link> et la <Link href="/blog/fontaine-solaire-balcon" className="text-green font-semibold hover:underline">fontaine solaire de balcon</Link>.
               </p>
             </section>
 
@@ -291,7 +282,7 @@ export default function LampesSolairesPage() {
                       <th className="text-center p-3">Luminosité</th>
                       <th className="text-center p-3">Autonomie</th>
                       <th className="text-center p-3">Prix</th>
-                      <th className="text-center p-3 rounded-tr-xl">Note</th>
+                      <th className="text-center p-3 rounded-tr-xl">Avis Amazon</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -335,7 +326,7 @@ export default function LampesSolairesPage() {
                       <div className="text-right">
                         <div className="font-mono font-bold text-green text-lg">{l.prix}</div>
                         <div className="text-xs text-stone font-medium uppercase tracking-wider mt-0.5">
-                          Note : {l.note}
+                          Avis Amazon : {l.note}
                         </div>
                       </div>
                     </div>
@@ -426,7 +417,7 @@ export default function LampesSolairesPage() {
             <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center">
               <p className="font-semibold text-lg mb-2">Au-delà des lampes, pensez au kit solaire</p>
               <p className="text-sm text-charcoal-light mb-4">
-                Une guirlande solaire consomme quelques watts. Un vrai kit solaire plug-and-play couvre 5 à 15 % de votre facture EDF. Calculez votre potentiel en 30 secondes.
+                Une lampe solaire produit quelques wattheures par jour. Un kit solaire plug-and-play de balcon, lui, réduit la facture d&apos;électricité : le calculateur estime ce qu&apos;il produirait chez vous.
               </p>
               <Link href="/calculateur" className="btn-primary inline-flex">
                 Calculer mon potentiel →
@@ -434,10 +425,10 @@ export default function LampesSolairesPage() {
             </div>
 
             <AffiliateCTA
-              productName="Projecteur solaire LED avec détecteur"
+              productName="OUILA projecteur solaire 185 LED"
               merchantName="Amazon"
-              affiliateUrl="https://www.amazon.fr/s?k=projecteur+solaire+LED+d%C3%A9tecteur+de+mouvement&tag=monbalconsola-21"
-              label="Voir les projecteurs solaires sur Amazon"
+              affiliateUrl={amz('B09TP1GD93')}
+              label="Voir le projecteur solaire OUILA sur Amazon"
               variant="box"
               position="footer-box"
             />
@@ -446,7 +437,7 @@ export default function LampesSolairesPage() {
               <h2 className="text-2xl font-extrabold mb-4">Articles liés</h2>
               <div className="space-y-3">
                 <Link href="/accessoires" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
-                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">8 accessoires indispensables</h3>
+                  <h3 className="font-bold text-sm group-hover:text-green transition-colors">Accessoires pour le balcon solaire</h3>
                   <p className="text-xs text-charcoal-light mt-1">Les équipements pour optimiser votre installation solaire</p>
                 </Link>
                 <Link href="/blog/mini-kits-solaires-amazon" className="card block hover:shadow-brand-lg transition-all group border-l-4 border-l-green">
@@ -483,7 +474,7 @@ export default function LampesSolairesPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed">
-                <strong>Note :</strong> prix constatés en avril 2026 (Amazon, sites fabricants, magasins spécialisés). Peuvent varier selon les promotions. Modèles sélectionnés et analysés sur fiches techniques et avis clients, non testés physiquement. Les liens renvoient vers une recherche Amazon, les références changeant souvent sur ce segment : vérifiez l&apos;indice IP et la capacité de batterie avant d&apos;acheter. Liens Amazon affiliés : nous touchons une commission sans surcoût pour vous.{' '}
+                <strong>Note :</strong> sélection refaite le 3 décembre 2026 : chaque modèle a une fiche Amazon.fr vérifiée ce jour-là (disponibilité, prix, note et nombre d&apos;avis). Les prix varient selon les promotions. Capacités, lumens et autonomies sont ceux annoncés par les vendeurs. Modèles analysés sur fiches techniques et avis clients, non testés physiquement. Liens Amazon affiliés : nous touchons une commission sans surcoût pour vous.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus sur notre méthode</Link>.
               </p>
             </div>

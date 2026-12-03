@@ -67,7 +67,7 @@ const produits: Produit[] = [
     nom: 'Prise étanche IP66 double, saillie, avec interrupteur et voyant',
     asin: 'B0CWZ3W54D',
     type: 'Prise murale en saillie',
-    prix: '20-30 €',
+    prix: 'environ 25 €',
     ip: 'IP66',
     compat: 'Montage mural extérieur, raccordement sur circuit fixe',
     pourQui: 'Installation permanente près du kit, balcon exposé à la pluie battante',
@@ -84,40 +84,40 @@ const produits: Produit[] = [
     ],
   },
   {
-    nom: 'Prise étanche IP66 simple, saillie, économique',
-    asin: 'B09YM4YVXV',
+    nom: 'Legrand Plexo, prise étanche IP55 2P+T 16 A, saillie',
+    asin: 'B09MVWKS4K',
     type: 'Prise murale en saillie',
-    prix: '15-22 €',
-    ip: 'IP66',
-    compat: 'Montage mural extérieur',
-    pourQui: 'Budget serré, un seul appareil à brancher en permanence',
+    prix: 'environ 8 €',
+    ip: 'IP55 (IK08)',
+    compat: 'Prise française 2P+T 16 A, montage mural extérieur',
+    pourQui: 'Budget serré, prise abritée ou semi-exposée, un seul appareil à brancher',
     pros: [
-      'Prix le plus bas de la sélection pour un IP66',
-      'Montage simple, couvercle anti-poussière',
-      'Suffisant pour un micro-onduleur de kit balcon (charge très inférieure à 16 A)',
+      'Marque d\'appareillage électrique de référence en France, fabriquée en France selon la fiche',
+      'Volet de protection et joints d\'étanchéité, résistance aux chocs IK08',
+      'Câblage par le haut, le bas ou les côtés : s\'adapte à l\'arrivée du câble',
+      'Note de 4,7/5 sur plus de 600 avis Amazon (décembre 2026)',
     ],
     cons: [
+      'IP55 et non IP66 : suffisant sous un balcon supérieur, moins adapté à une façade battue par la pluie',
       'Pas d\'interrupteur intégré : il faut débrancher à la main ou couper au disjoncteur',
-      'Avis clients et recul limités sur la marque',
-      'Notice succincte : mesurez l\'encombrement avant de commander',
+      'Pose sur un circuit fixe : électricien recommandé si aucune ligne n\'existe déjà',
     ],
   },
   {
-    nom: 'Rallonge H07RN-F 3G1,5 10 m, IP44, gaine caoutchouc',
-    asin: 'B00OZ6KT1K',
+    nom: 'Rallonge Brennenstuhl H07RN-F 3G1,5 10 m, prise à clapet',
+    asin: 'B008EUKIQE',
     type: 'Rallonge simple',
-    prix: '15-25 €',
-    ip: 'IP44',
-    compat: 'Type F (Schuko/Français), 16 A / 3 680 W max',
+    prix: 'environ 35 €',
+    ip: 'Prise à clapet',
+    compat: 'Fiche et prolongateur 2P+T 16 A/230 V, 3 500 W max',
     pourQui: 'Relier le micro-onduleur du kit à une prise existante, intérieure ou extérieure',
     pros: [
       'Câble caoutchouc H07RN-F : résiste au gel, aux UV et à l\'écrasement, contrairement au PVC classique',
-      'Clapet de sécurité sur la prise femelle (IP44)',
+      'Prise femelle à clapet, fabrication française selon la fiche',
       'Section 1,5 mm² largement suffisante pour un kit de 300 à 800 W (3,5 A max)',
-      'Le moins cher des modèles H07RN-F véritables (attention aux copies en PVC qui ressemblent au caoutchouc)',
     ],
     cons: [
-      'IP44 seulement : évitez de la laisser dans une flaque ou sous un écoulement direct',
+      'Indice IP non précisé sur la fiche : à garder à l\'abri des flaques et des écoulements',
       'Longueur fixe de 10 m, pas d\'enrouleur : prévoyez le rangement',
       'Ne remplace pas une protection différentielle si le circuit d\'origine n\'en a pas',
     ],
@@ -126,7 +126,7 @@ const produits: Produit[] = [
     nom: 'Rallonge Powerblock 4 prises à clapets, 10 m, IP44, fabrication française',
     asin: 'B00BLH9IYK',
     type: 'Bloc multiprises étanche',
-    prix: '55-70 €',
+    prix: 'environ 53 €',
     ip: 'IP44',
     compat: '4 prises 2P+T 16 A/230 V, câble H07RN-F',
     pourQui: 'Brancher plusieurs appareils extérieurs (kit solaire + projecteur + pompe de bassin…)',
@@ -145,7 +145,7 @@ const produits: Produit[] = [
     nom: 'Adaptateur différentiel portable 30 mA, IP54',
     asin: 'B00HZIWBR0',
     type: 'Sécurité électrique',
-    prix: '35-45 €',
+    prix: 'environ 28 €',
     ip: 'IP54',
     compat: 'S\'intercale entre n\'importe quelle prise 2P+T et l\'appareil',
     pourQui: 'Circuit dont la protection différentielle n\'est pas confirmée (bâti ancien, ligne ajoutée sans certitude)',
@@ -156,15 +156,15 @@ const produits: Produit[] = [
     ],
     cons: [
       'Ne remplace pas une vérification du tableau électrique par un professionnel si un doute subsiste',
-      'Prix élevé pour un simple adaptateur',
+      'Plus cher qu\'une rallonge pour un simple adaptateur',
       'À tester régulièrement (bouton test) : un différentiel négligé peut se bloquer en position fermée',
     ],
   },
 ];
 
 const decision = [
-  { situation: 'Prise extérieure déjà présente et protégée près du balcon', solution: 'Rallonge H07RN-F IP44 simple', produit: 'Rallonge 10 m simple' },
-  { situation: 'Aucune prise extérieure disponible', solution: 'Prise en saillie IP66 posée par un électricien', produit: 'Prise double ou simple IP66' },
+  { situation: 'Prise extérieure déjà présente et protégée près du balcon', solution: 'Rallonge H07RN-F IP44 simple', produit: 'Rallonge Brennenstuhl 10 m' },
+  { situation: 'Aucune prise extérieure disponible', solution: 'Prise en saillie IP66 posée par un électricien', produit: 'Prise double IP66 ou Legrand Plexo IP55' },
   { situation: 'Protection différentielle du circuit incertaine (bâti ancien)', solution: 'Adaptateur différentiel 30 mA en attendant vérification', produit: 'Adaptateur différentiel portable' },
   { situation: 'Plusieurs appareils extérieurs à alimenter', solution: 'Bloc multiprises étanche à clapets', produit: 'Powerblock 4 prises' },
 ];
@@ -177,6 +177,7 @@ export default function PriseExterieureEtanchePage() {
         description="IP44 ou IP66, disjoncteur différentiel 30 mA, section de câble H07RN-F : ce qu'il faut savoir pour brancher un kit solaire de balcon en sécurité, avec une sélection Amazon 2026."
         url={PAGE_URL}
         datePublished="2026-09-29"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: 'Prise extérieure étanche et rallonge' }]} />
@@ -193,7 +194,7 @@ export default function PriseExterieureEtanchePage() {
               Un micro-onduleur de kit solaire se branche sur une prise ordinaire &mdash; sauf que sur un balcon, cette prise est expos&eacute;e &agrave; la pluie, au gel et aux UV. Une prise ou une rallonge d&apos;int&eacute;rieur classique n&apos;y survit pas longtemps, et le risque n&apos;est pas que mat&eacute;riel&nbsp;: c&apos;est &eacute;lectrique. Voici les r&egrave;gles de s&eacute;curit&eacute; (IP, 30&nbsp;mA, section de c&acirc;ble) et 5 produits analys&eacute;s pour brancher votre kit correctement.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>29 septembre 2026</span>
+              <span>29 septembre 2026 &middot; Mis &agrave; jour le 3 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>10 min de lecture</span>
             </div>
@@ -300,7 +301,7 @@ export default function PriseExterieureEtanchePage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Notre s&eacute;lection de 5 produits</h2>
               <p className="text-sm text-charcoal-light leading-relaxed mb-6">
-                Produits analys&eacute;s sur fiche technique, normes annonc&eacute;es et positionnement march&eacute; (nous ne les avons pas eus en main). Prix constat&eacute;s tous revendeurs fran&ccedil;ais confondus en septembre 2026&nbsp;: ils varient selon le vendeur sur Amazon.
+                Produits analys&eacute;s sur fiche technique, normes annonc&eacute;es et positionnement march&eacute; (nous ne les avons pas eus en main). Prix relev&eacute;s sur Amazon.fr le 3 d&eacute;cembre 2026&nbsp;: ils varient selon le vendeur et la p&eacute;riode.
               </p>
               <div className="space-y-6">
                 {produits.map((p, i) => (
@@ -312,7 +313,7 @@ export default function PriseExterieureEtanchePage() {
                       </div>
                       <div className="text-right">
                         <div className="font-mono font-bold text-lg">{p.prix}</div>
-                        <div className="text-xs text-stone">prix constat&eacute; septembre 2026</div>
+                        <div className="text-xs text-stone">prix Amazon au 3/12/2026</div>
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs mb-4">
@@ -354,7 +355,7 @@ export default function PriseExterieureEtanchePage() {
               label="Voir la prise étanche IP66 sur Amazon"
               variant="inline"
               position="after-selection"
-              price="20-30 €"
+              price="environ 25 €"
             />
 
             <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center">
@@ -388,7 +389,7 @@ export default function PriseExterieureEtanchePage() {
               label="Voir l'adaptateur différentiel 30 mA sur Amazon"
               variant="box"
               position="footer-box"
-              price="35-45 €"
+              price="environ 28 €"
             />
 
             <section>
@@ -447,7 +448,7 @@ export default function PriseExterieureEtanchePage() {
 
             <footer className="mt-10 pt-8 border-t border-border-light text-xs text-stone leading-relaxed space-y-2">
               <p>
-                <strong>M&eacute;thodologie&nbsp;:</strong> produits analys&eacute;s sur fiches techniques et normes annonc&eacute;es (septembre 2026), sans manipulation physique. Exigences r&eacute;glementaires (IP44 minimum, diff&eacute;rentiel 30&nbsp;mA, c&acirc;ble H07RN-F) sourc&eacute;es sur la norme NF&nbsp;C&nbsp;15-100. Prix constat&eacute;s aupr&egrave;s de plusieurs revendeurs fran&ccedil;ais (Amazon, Leroy Merlin, Castorama et fournisseurs professionnels)&nbsp;: ils varient selon le vendeur et la p&eacute;riode.{' '}
+                <strong>M&eacute;thodologie&nbsp;:</strong> produits analys&eacute;s sur fiches techniques et normes annonc&eacute;es (septembre 2026, disponibilit&eacute; et prix revus le 3 d&eacute;cembre 2026), sans manipulation physique. Exigences r&eacute;glementaires (IP44 minimum, diff&eacute;rentiel 30&nbsp;mA, c&acirc;ble H07RN-F) sourc&eacute;es sur la norme NF&nbsp;C&nbsp;15-100. Prix relev&eacute;s sur Amazon.fr&nbsp;: ils varient selon le vendeur et la p&eacute;riode.{' '}
                 <Link href="/a-propos" className="text-green hover:underline">En savoir plus</Link>.
               </p>
               <p>

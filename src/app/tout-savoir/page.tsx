@@ -19,6 +19,26 @@ interface Article {
 
 const ARTICLES: Article[] = [
   {
+    slug: '/blog/arrosage-automatique-solaire-balcon',
+    title: 'Arrosage automatique solaire pour balcon : 6 kits analysés',
+    excerpt: 'Arroser ses jardinières sans robinet ni prise : réservoir, hauteur de pompage, anti-siphon, hiver.',
+    type: 'analyse',
+    badge: 'Nouveau',
+    tags: ['pratique'],
+    publishedAt: '2026-12-03',
+    readTime: '9 min',
+  },
+  {
+    slug: '/blog/fontaine-solaire-balcon',
+    title: 'Fontaine solaire pour balcon : 5 modèles analysés',
+    excerpt: 'Pompe avec ou sans batterie, poids de l\'eau, éclaboussures, hiver : de la pompe à 20 € à la cascade.',
+    type: 'analyse',
+    badge: 'Nouveau',
+    tags: ['pratique'],
+    publishedAt: '2026-12-03',
+    readTime: '8 min',
+  },
+  {
     slug: '/blog/black-friday-kit-solaire-2026',
     title: 'Black Friday 2026 : kits solaires et batteries, les vraies bonnes affaires',
     excerpt: 'Prix Black Friday des kits, batteries, stations et accessoires comparés à leur prix des 3 derniers mois, avec sources, rentabilité et pièges à éviter.',
@@ -95,9 +115,10 @@ const ARTICLES: Article[] = [
     title: 'Support et fixation panneau solaire balcon : quel système choisir',
     excerpt: 'Quel support pour quel garde-corps (barreaux, verre, béton, fer forgé), vertical ou incliné, sécurité au vent.',
     type: 'analyse',
-    badge: 'Nouveau',
+    badge: 'Sélection 2026',
     tags: ['installation', 'pratique'],
     publishedAt: '2026-09-27',
+    updatedAt: '2026-12-03',
     readTime: '12 min',
   },
   {
@@ -346,8 +367,8 @@ const ARTICLES: Article[] = [
   },
   {
     slug: '/blog/lampes-solaires-balcon-2026',
-    title: 'Lampes solaires balcon : 10 modèles sélectionnés (2026)',
-    excerpt: 'Guirlandes, appliques, projecteurs, lanternes : la sélection des meilleures lampes solaires.',
+    title: 'Lampes solaires balcon : 9 modèles sélectionnés (2026)',
+    excerpt: 'Appliques, projecteurs, lanternes, lampes de table : 9 modèles Amazon vérifiés en décembre 2026.',
     type: 'analyse',
     badge: 'Sélection 2026',
     tags: ['optimisation'],
