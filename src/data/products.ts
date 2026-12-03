@@ -449,7 +449,7 @@ const CATALOG = {
   },
   'solarcoop-kit-balcon': {
     id: 'solarcoop-kit-balcon',
-    name: 'Solarcoop Kit balcon',
+    name: 'Solarcoop Kit balcon 400 Wc',
     brand: 'Solarcoop',
     powerWc: 400,
     inverterW: 400,

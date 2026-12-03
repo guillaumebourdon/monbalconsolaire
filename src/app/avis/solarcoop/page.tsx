@@ -59,7 +59,7 @@ const BALCON_PRICE = priceLabel('solarcoop-kit-balcon');
 
 export const metadata: Metadata = withCanonicalOg({
   title: 'Solarcoop avis : kits solaires coopératifs et achat groupé',
-  description: `Solarcoop avis : coopérative citoyenne du Rhône, commandes groupées de kits solaires, kits de ${BALCON_PRICE} à ${E2_PRICE}, garanties, limites et verdict.`,
+  description: `Solarcoop avis : coopérative citoyenne qui livre toute la France, commandes groupées de kits solaires, kits de ${BALCON_PRICE} à ${E2_PRICE}, garanties, limites et verdict.`,
   alternates: {
     canonical: 'https://monbalconsolaire.fr/avis/solarcoop',
   },
@@ -127,10 +127,10 @@ export default function AvisSolarcoopPage() {
     <>
       <SchemaArticle
         title="Solarcoop avis : kits solaires coopératifs et achat groupé"
-        description="Avis sur Solarcoop, coopérative citoyenne du Rhône : gouvernance, commandes groupées avec les collectifs et collectivités, kits et prix, garanties, limites et verdict."
+        description="Avis sur Solarcoop, coopérative citoyenne active dans toute la France : gouvernance, commandes groupées avec les collectifs et collectivités, kits et prix, garanties, limites et verdict."
         url="https://monbalconsolaire.fr/avis/solarcoop"
         datePublished="2026-12-02"
-        dateModified="2026-12-02"
+        dateModified="2026-12-03"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Avis', href: '/avis' }, { label: 'Solarcoop (marque)' }]} />
@@ -144,7 +144,7 @@ export default function AvisSolarcoopPage() {
               Solarcoop avis&nbsp;: la coop&eacute;rative citoyenne des kits solaires en achat group&eacute;
             </h1>
             <p className="text-lg text-charcoal-light leading-relaxed">
-              Solarcoop ne ressemble pas aux autres vendeurs de kits plug-and-play&nbsp;: c&apos;est une coop&eacute;rative, install&eacute;e dans le Rh&ocirc;ne, qui travaille beaucoup avec des collectivit&eacute;s et des collectifs citoyens pour organiser des commandes group&eacute;es. Qui la gouverne, comment se passe un achat group&eacute;, ce que valent ses trois kits les plus simples, et pour qui c&apos;est un bon choix&nbsp;: notre analyse, sur documentation et &agrave; partir des informations que Solarcoop nous a transmises.
+              Solarcoop ne ressemble pas aux autres vendeurs de kits plug-and-play&nbsp;: c&apos;est une coop&eacute;rative, install&eacute;e dans le Rh&ocirc;ne mais active dans toute la France, qui travaille beaucoup avec des collectivit&eacute;s et des collectifs citoyens pour organiser des commandes group&eacute;es. Qui la gouverne, comment se passe un achat group&eacute;, ce que valent ses trois kits les plus simples, et pour qui c&apos;est un bon choix&nbsp;: notre analyse, sur documentation et &agrave; partir des informations que Solarcoop nous a transmises.
             </p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone flex-wrap">
               <span>2 d&eacute;cembre 2026 &middot; Mis &agrave; jour le 2 d&eacute;cembre 2026</span>
@@ -164,7 +164,7 @@ export default function AvisSolarcoopPage() {
             <section>
               <h2 className="text-2xl font-extrabold mb-4">Qui est Solarcoop&nbsp;?</h2>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Solarcoop est une <strong>SCIC</strong> (soci&eacute;t&eacute; coop&eacute;rative d&apos;int&eacute;r&ecirc;t collectif) sous forme de SAS &agrave; capital variable, immatricul&eacute;e au RCS de Lyon (897&nbsp;862&nbsp;066) et install&eacute;e au lieu-dit Corsenat, &agrave; Mornant (Rh&ocirc;ne). Selon son site, elle &laquo;&nbsp;est n&eacute;e en 2021 de la volont&eacute; de citoyens et d&apos;acteurs engag&eacute;s&nbsp;&raquo;. Une pr&eacute;sentation de Solarcoop diffus&eacute;e en 2024 par le Parc naturel r&eacute;gional des Caps et Marais d&apos;Opale pr&eacute;cise que le projet a &eacute;t&eacute; initi&eacute; par les Centrales Villageoises du Pays Mornantais, avant la cr&eacute;ation de la SCIC en avril 2021. Son pr&eacute;sident est Michel Ollivier.
+                Solarcoop est une <strong>SCIC</strong> (soci&eacute;t&eacute; coop&eacute;rative d&apos;int&eacute;r&ecirc;t collectif) sous forme de SAS &agrave; capital variable, immatricul&eacute;e au RCS de Lyon (897&nbsp;862&nbsp;066) et install&eacute;e au lieu-dit Corsenat, &agrave; Mornant (Rh&ocirc;ne). Elle travaille dans <strong>toute la France</strong>, en vente directe comme en commande group&eacute;e. Selon son site, elle &laquo;&nbsp;est n&eacute;e en 2021 de la volont&eacute; de citoyens et d&apos;acteurs engag&eacute;s&nbsp;&raquo;. Une pr&eacute;sentation de Solarcoop diffus&eacute;e en 2024 par le Parc naturel r&eacute;gional des Caps et Marais d&apos;Opale pr&eacute;cise que le projet a &eacute;t&eacute; initi&eacute; par les Centrales Villageoises du Pays Mornantais, avant la cr&eacute;ation de la SCIC en avril 2021. Son pr&eacute;sident est Michel Ollivier.
               </p>
               <p className="text-charcoal-light leading-relaxed mb-4">
                 La gouvernance est celle d&apos;une coop&eacute;rative&nbsp;: les associ&eacute;s sont des salari&eacute;s, des usagers et des partenaires (entreprises ou associations), et &laquo;&nbsp;chaque associ&eacute; a le m&ecirc;me pouvoir (1 associ&eacute; = 1 voix)&nbsp;&raquo;. Solarcoop indique que 100&nbsp;% de ses r&eacute;sultats sont r&eacute;investis dans son d&eacute;veloppement et non distribu&eacute;s aux associ&eacute;s. Elle est membre du r&eacute;seau CLER (R&eacute;seau pour la transition &eacute;nerg&eacute;tique) et affiche parmi ses engagements de conseiller honn&ecirc;tement plut&ocirc;t que de vendre &agrave; tout prix, de privil&eacute;gier des solutions fran&ccedil;aises ou europ&eacute;ennes quand c&apos;est possible et de participer &agrave; la lutte contre la pr&eacute;carit&eacute; &eacute;nerg&eacute;tique.
@@ -275,7 +275,7 @@ export default function AvisSolarcoopPage() {
                   { t: `Livraison à ${SHIPPING_EUR} € par commande`, d: `Non incluse dans le prix affiché. Pour un Kit balcon acheté seul, c’est ${Math.round((SHIPPING_EUR / BALCON.priceEur) * 100)} % de plus. La commande groupée est la seule façon de la réduire.` },
                   { t: 'Des kits Essentiel à finir soi-même', d: 'Fixation au sol (plots ou dalle en béton) ou lest d’au moins 80 kg par panneau, non fourni : c’est logique pour une pose en marquise, mais à budgéter et à organiser pour une terrasse.' },
                   { t: 'Des informations de garantie qui divergent', d: 'Solarcoop nous a indiqué 12 ans sur le micro-onduleur des kits Essentiel, comme sa fiche produit ; sa FAQ parle de 25 ans pour les modules et les micro-onduleurs. Demandez la durée exacte par écrit avant d’acheter.' },
-                  { t: 'Peu d’avis clients indépendants', d: 'Solarcoop affiche 4,9/5, mais nous n’avons pas trouvé de volume d’avis publics comparable à celui des grandes marques pour juger son SAV dans la durée.' },
+                  { t: 'Moins d’avis que les grandes marques', d: 'Solarcoop compte environ 120 avis Google, avec une note de 4,9/5 (chiffres communiqués par Solarcoop en décembre 2026) : c’est un très bon résultat, mais moins de recul que les milliers d’avis des grandes marques pour juger son SAV dans la durée.' },
                   { t: 'Le Kit balcon en pose verticale', d: `C’est ce qui le rend simple à poser, mais à la verticale il produit environ ${balconVertical.lossPct} % de moins qu’un panneau incliné à Lyon : comptez plutôt ${fr(balconVertical.roi)} ans de retour sur investissement.` },
                 ].map((p) => (
                   <div key={p.t} className="card border-l-4 border-l-amber bg-amber-pale/10">
@@ -346,7 +346,7 @@ export default function AvisSolarcoopPage() {
                 Solarcoop est une coop&eacute;rative s&eacute;rieuse et coh&eacute;rente avec ce qu&apos;elle annonce&nbsp;: des kits sans fioritures, du mat&eacute;riel de marques connues, des prix bas au watt et un discours qui pousse &agrave; bien dimensionner plut&ocirc;t qu&apos;&agrave; vendre plus. Pour un collectif citoyen ou une commune qui veut organiser un achat group&eacute;, c&apos;est l&apos;un des partenaires les plus simples &agrave; mobiliser.
               </p>
               <p className="text-charcoal-light leading-relaxed mb-4">
-                Les limites sont pratiques plut&ocirc;t que techniques&nbsp;: une livraison factur&eacute;e {SHIPPING_EUR}&nbsp;&euro;, des kits Essentiel &agrave; fixer ou lester soi-m&ecirc;me, et un SAV que nous ne pouvons pas encore juger faute d&apos;avis publics en nombre. Notre choix dans la gamme&nbsp;: le Kit Essentiel 1 panneau ({E1_PRICE}, {fr(e1.roi)}&nbsp;ans de retour sur investissement) si vous avez de la place au sol, le Kit balcon ({BALCON_PRICE}) en appartement. Pour comparer avec les autres marques, voir notre{' '}
+                Les limites sont pratiques plut&ocirc;t que techniques&nbsp;: une livraison factur&eacute;e {SHIPPING_EUR}&nbsp;&euro;, des kits Essentiel &agrave; fixer ou lester soi-m&ecirc;me, et un SAV tr&egrave;s bien not&eacute; (4,9/5 sur environ 120 avis Google), avec moins de recul que pour les grandes marques. Notre choix dans la gamme&nbsp;: le Kit Essentiel 1 panneau ({E1_PRICE}, {fr(e1.roi)}&nbsp;ans de retour sur investissement) si vous avez de la place au sol, le Kit balcon ({BALCON_PRICE}) en appartement. Pour comparer avec les autres marques, voir notre{' '}
                 <Link href="/comparatif/meilleur-kit-solaire-terrasse-2026" className="text-green hover:underline">comparatif des kits pour terrasse</Link> et notre{' '}
                 <Link href="/comparatif/kit-solaire-petit-budget" className="text-green hover:underline">comparatif des kits petit budget</Link>.
               </p>

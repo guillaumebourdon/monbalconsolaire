@@ -57,7 +57,7 @@ const faqData = [
 export default function PetitBudgetPage() {
   return (
     <>
-      <SchemaArticle title="Meilleur kit solaire petit budget 2026 : moins de 400€" description="Comparatif des kits solaires les plus abordables en 2026." url="https://monbalconsolaire.fr/comparatif/kit-solaire-petit-budget" datePublished="2026-03-25" dateModified="2026-11-05" />
+      <SchemaArticle title="Meilleur kit solaire petit budget 2026 : moins de 400€" description="Comparatif des kits solaires les plus abordables en 2026." url="https://monbalconsolaire.fr/comparatif/kit-solaire-petit-budget" datePublished="2026-03-25" dateModified="2026-12-03" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Petit budget' }]} />
       <article className="section-padding">
@@ -101,7 +101,7 @@ export default function PetitBudgetPage() {
 
                 <div className="card-lg">
                   <div className="flex items-start justify-between flex-wrap gap-4">
-                    <div><div className="badge-green mb-2">Le plus puissant sous 400&nbsp;&euro;</div><h3 className="font-bold text-xl">{SCOOP.name}</h3><p className="text-sm text-stone">par Solarcoop (coop&eacute;rative citoyenne, Rh&ocirc;ne) &middot; 2 &times; 200&nbsp;Wc &middot; pose verticale sur la rambarde</p></div>
+                    <div><div className="badge-green mb-2">Le plus puissant sous 400&nbsp;&euro;</div><h3 className="font-bold text-xl">{SCOOP.name}</h3><p className="text-sm text-stone">par Solarcoop (coop&eacute;rative citoyenne, livraison dans toute la France) &middot; 2 &times; 200&nbsp;Wc &middot; pose verticale sur la rambarde</p></div>
                     <div className="text-right"><div className="font-mono text-2xl font-bold text-green">{priceLabel('solarcoop-kit-balcon')}</div><div className="text-xs text-stone">{scoop.eurWc} &euro;/Wc</div></div>
                   </div>
                   <div className="mt-4 space-y-2 text-sm text-charcoal-light">

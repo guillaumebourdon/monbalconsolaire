@@ -20,7 +20,7 @@ const roi = (id: ProductId) => {
 };
 
 const reviews = [
-  { slug: 'solarcoop', title: 'Solarcoop : la coopérative citoyenne des kits solaires en achat groupé', excerpt: 'SCIC du Rhône, « 1 associé = 1 voix » : comment marchent ses commandes groupées avec les collectifs, ses trois kits, la livraison, les garanties et notre verdict.', badge: 'Avis marque', score: 'Marque', price: '' },
+  { slug: 'solarcoop', title: 'Solarcoop : la coopérative citoyenne des kits solaires en achat groupé', excerpt: 'SCIC du Rhône active dans toute la France, « 1 associé = 1 voix » : comment marchent ses commandes groupées avec les collectifs, ses trois kits, la livraison, les garanties et notre verdict.', badge: 'Avis marque', score: 'Marque', price: '' },
   { slug: 'beem', title: 'Beem Energy : la marque, sa situation, son SAV et ses kits', excerpt: 'Procédure de sauvegarde, vraie durée de garantie, avis clients, où acheter (Leroy Merlin ou site Beem) et notre verdict sur chaque kit Beem.', badge: 'Avis marque', score: 'Marque', price: '' },
   { slug: 'sunology', title: 'Sunology : la marque nantaise, ses kits et notre verdict', excerpt: 'PLAY, GO, PLAY MAX, VAULT : la gamme en vente, les avis clients, le SAV, le parrainage et notre verdict produit par produit.', badge: 'Avis marque', score: 'Marque', price: '' },
   { slug: 'zendure', title: 'Zendure : la marque, la gamme SolarFlow et notre verdict', excerpt: 'Quels SolarFlow sont en stock ou épuisés, garantie, SAV sans filiale française, avis clients et presse, verdict par produit.', badge: 'Avis marque', score: 'Marque', price: '' },
