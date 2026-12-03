@@ -281,7 +281,7 @@ export default function ApplicationSuiviProductionSolairePage() {
               </div>
             </section>
 
-            <OuAcheter title="Suivre sa production sans app de marque" intro="Une prise connect&eacute;e avec mesure de consommation, branch&eacute;e entre le micro-onduleur et la prise murale, affiche la production en temps r&eacute;el quel que soit le kit." rows={[{ item: BUY.tapoP110Amazon, note: "prise fran\u00e7aise type E, app Tapo" }, { item: BUY.shellyPlugAmazon, note: "version fran\u00e7aise, app Shelly" }]} />
+            <OuAcheter title="Suivre sa production sans app de marque" intro="Une prise connect&eacute;e avec mesure de consommation, branch&eacute;e entre le micro-onduleur et la prise murale, affiche la production en temps r&eacute;el quel que soit le kit." rows={[{ item: BUY.tapoP110Amazon, note: "prise fran\u00e7aise type E, app Tapo" }, { item: BUY.shellyPlugManoMano, note: "version fran\u00e7aise, app Shelly" }]} />
 
             <NewsletterBanner />
 

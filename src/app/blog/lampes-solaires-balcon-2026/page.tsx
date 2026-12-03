@@ -9,9 +9,6 @@ import { withCanonicalOg } from '@/lib/metadata';
 export const metadata: Metadata = withCanonicalOg({
   title: 'Lampes solaires balcon : 9 modèles sélectionnés (2026)',
   description: 'Lampes solaires pour balcon : appliques, projecteurs, lanternes, lampes de table. 9 modèles Amazon vérifiés en décembre 2026 et critères de choix.',
-  // Hors du cœur du site (kit solaire de balcon) : noindex depuis le 12/11/2026, page conservée
-  // pour les lecteurs et les liens affiliés existants (voir diagnostic indexation du 12/11).
-  robots: { index: false, follow: true },
   alternates: {
     canonical: 'https://monbalconsolaire.fr/blog/lampes-solaires-balcon-2026',
   },

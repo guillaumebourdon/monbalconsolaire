@@ -10,35 +10,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/calculateur`, lastModified: '2026-11-24', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/comment-ca-marche`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/quel-kit-choisir`, lastModified: '2026-12-02', changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE_URL}/tout-savoir`, lastModified: '2026-12-01', changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/tout-savoir`, lastModified: '2026-12-03', changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/accessoires`, lastModified: '2026-12-03', changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/guide-gratuit`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
 
     // Index de sections
     { url: `${BASE_URL}/comparatif`, lastModified: '2026-12-01', changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/guide`, lastModified: '2026-12-01', changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/avis`, lastModified: '2026-12-02', changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/blog`, lastModified: '2026-12-02', changeFrequency: 'daily', priority: 0.7 },
+    { url: `${BASE_URL}/avis`, lastModified: '2026-12-03', changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/blog`, lastModified: '2026-12-03', changeFrequency: 'daily', priority: 0.7 },
 
     // Comparatifs
     { url: `${BASE_URL}/comparatif/kit-solaire-leroy-merlin-ikea-vs-specialiste`, lastModified: '2026-11-27', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/kit-solaire-pas-cher-beem-vs-sunethic-vs-sunology-go`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/apsystems-ez1-vs-hoymiles-hms-800w`, lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/comparatif/application-suivi-production-solaire`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/comparatif/application-suivi-production-solaire`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/meilleur-micro-onduleur-2026`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-2026`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/comparatif/sunology-vs-beem`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/kit-solaire-batterie-2026`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/300w-vs-400w-vs-500w-puissance`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/zendure-vs-sunology-vs-beem`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-terrasse-2026`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-terrasse-2026`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
 
     // Études (données ouvertes)
     { url: `${BASE_URL}/etude/rentabilite-kit-solaire-balcon-departement`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Guides
-    { url: `${BASE_URL}/guide/achat-groupe-kit-solaire`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/guide/achat-groupe-kit-solaire`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/guide/demenager-kit-solaire-balcon`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/guide/panneau-solaire-balcon-debutant`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/guide/panneau-solaire-balcon-locataire`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guide/declaration-cacsi-enedis-panneau-solaire`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Avis produits
-    { url: `${BASE_URL}/avis/solarcoop`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/avis/solarcoop`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/beem`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/sunology`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/zendure`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
@@ -81,17 +81,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Blog
     { url: `${BASE_URL}/blog/arrosage-automatique-solaire-balcon`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/fontaine-solaire-balcon`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/degradation-panneau-solaire-25-ans`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/lampes-solaires-balcon-2026`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/batteries-portables-solaires-comparatif`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/mini-kits-solaires-amazon`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/degradation-panneau-solaire-25-ans`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/panneau-solaire-balcon-voiture-electrique`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/prise-exterieure-etanche-kit-solaire`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/guirlande-solaire-balcon`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/support-fixation-panneau-solaire-balcon`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/black-friday-kit-solaire-2026`, lastModified: '2026-11-26', changeFrequency: 'daily', priority: 0.9 },
+    { url: `${BASE_URL}/blog/black-friday-kit-solaire-2026`, lastModified: '2026-12-03', changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE_URL}/blog/wattmetre-prise-mesurer-consommation`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/multi-panneaux-serie-parallele`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/panneau-solaire-location-meublee-airbnb`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/facture-edf-kit-solaire`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/linky-panneau-solaire-injection`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/linky-panneau-solaire-injection`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/combien-rapporte-panneau-solaire-balcon`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/kit-solaire-plug-and-play-arnaque`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/talon-consommation-solaire`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
@@ -99,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/blog/prises-connectees-suivi-solaire`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/entretien-nettoyage-panneau-solaire-balcon`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/micro-onduleur-solaire-fonctionnement`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/production-solaire-ete-vs-hiver`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/production-solaire-ete-vs-hiver`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/combien-panneaux-solaires-balcon`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
 
     // Pages secondaires

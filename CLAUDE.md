@@ -135,7 +135,9 @@ Tunnel de conversion principal :
 
 Constat : 535 clics Google en 7,5 mois ; cause n° 1 = autorité quasi nulle (5 domaines référents au 30/11) ; le volume de publication n'a rien rapporté (22 articles de l'été = 8 clics, 45 articles sur 85 à 0 clic). Le temps va d'abord aux **liens entrants** et à une **donnée que personne n'a** (relevés réels de production : Kerwatt, Solarcoop, ou kit acheté et mesuré).
 
-**Ne plus faire** : articles de blog généralistes, articles accessoires Amazon, contenus hors sujet (plan Awin batteries 12 V / camping-car / stations portables), travail sur départements et régions, corrections d'alertes Ahrefs, réécritures de titres sans changement réel de contenu, « MISE À JOUR SEO / ROTATION SEO » de routine, commits « maillage retour » séparés.
+**Ne plus faire** : articles de blog généralistes, contenus hors sujet (plan Awin batteries 12 V / camping-car / stations portables), travail sur départements et régions, corrections d'alertes Ahrefs, réécritures de titres sans changement réel de contenu, « MISE À JOUR SEO / ROTATION SEO » de routine, commits « maillage retour » séparés.
+
+**Accessoires Amazon : à continuer** (décision de Guillaume, 03/12/2026) : sélections de produits liés au balcon (lampes, guirlandes, arrosage, fontaines, prises, supports, batteries…), chaque ASIN vérifié sur amazon.fr ; tout produit indisponible ou épuisé est retiré ou remplacé, sur toutes les pages du site.
 
 **Pages « avis marque »** : `/avis/beem`, `/avis/sunology`, `/avis/zendure` répondent aux requêtes « [marque] avis ». Tout nouvel avis produit d'une de ces marques est lié depuis sa page marque (et inversement).
 
@@ -297,7 +299,7 @@ Vérifie que chaque article est bien référencé dans son index, le sitemap et 
 - Installations < 36 kW (ODRÉ) et part d'appartements (INSEE RP 2023) : `node scripts/donnees-locales.mjs` → `src/data/donnees-locales.json`.
 - Pages régionales : textes propres à chaque région dans `src/data/regions-textes.ts` (chiffres lus dans les données). Similarité contrôlée par `node scripts/similarite-regions.mjs <url>` (objectif < 30 % de phrases communes entre deux régions).
 - Départements : **noindex** sauf achat groupé validé (`achats-groupes.ts`) ou pilote (`src/data/departements-pilotes.ts`, information locale vérifiée sur un site officiel, avec source et date). Un département indexable doit être ajouté au sitemap.
-- Articles fusionnés le 12/11 dans `/guide/orientation-panneau-solaire-balcon` (301 dans `next.config.js`) : est-ouest, balcon nord, ombre. Noindex (hors sujet, liens affiliés conservés) : lampes solaires, batteries portables, mini-kits Amazon — ne pas les remettre dans le sitemap.
+- Articles fusionnés le 12/11 dans `/guide/orientation-panneau-solaire-balcon` (301 dans `next.config.js`) : est-ouest, balcon nord, ombre. Lampes solaires, batteries portables, mini-kits Amazon : de nouveau indexées et dans le sitemap depuis le 03/12/2026 (décision de Guillaume ; noindex du 12/11 au 03/12).
 - Guide CACSI = « comment déclarer » ; guide réglementation = « faut-il déclarer ». Le kit se branche après acceptation de la convention (ou 15 jours sans réponse après un dossier complet), jamais « dès l'envoi ».
 
 ### Sitemap : lastModified = vraie date de modification

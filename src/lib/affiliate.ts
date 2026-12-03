@@ -78,7 +78,7 @@ export const BUY = {
   delta3Plus: { product: 'EcoFlow DELTA 3 Plus', merchant: 'EcoFlow', url: ecoflowUrl('https://fr.ecoflow.com/products/delta-3-series-portable-power-station') },
   tapoP110Amazon: { product: 'Tapo P110 (FR)', merchant: 'Amazon', url: 'https://www.amazon.fr/dp/B09J1497Y4?tag=monbalconsola-21' },
   tapoP110ManoMano: { product: 'Tapo P110 (FR)', merchant: 'ManoMano', url: MANOMANO.tapoP110 },
-  shellyPlugAmazon: { product: 'Shelly Plug PM Gen3 (FR)', merchant: 'Amazon', url: 'https://www.amazon.fr/dp/B0GSBPYNQB?tag=monbalconsola-21' },
+  // Shelly Plug PM Gen3 : fiche Amazon B0GSBPYNQB « Actuellement indisponible » le 03/12/2026, retirée ; ManoMano seulement
   shellyPlugManoMano: { product: 'Shelly Plug PM Gen3 (FR)', merchant: 'ManoMano', url: MANOMANO.shellyPlugPMGen3 },
   hoymilesAmazon: { product: 'Hoymiles HMS-800W-2T', merchant: 'Amazon', url: 'https://www.amazon.fr/s?k=Hoymiles+HMS-800W-2T&tag=monbalconsola-21' },
   wattmetreAmazon: { product: 'Brennenstuhl PM 231 E (FR)', merchant: 'Amazon', url: 'https://www.amazon.fr/dp/B00DZ872B4?tag=monbalconsola-21' },

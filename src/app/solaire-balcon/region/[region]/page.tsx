@@ -326,7 +326,7 @@ export default function RegionPage({ params }: { params: { region: string } }) {
           <p className="text-sm text-charcoal-light leading-relaxed mt-6">
             Entre {s.best.prefecture} et {s.worst.prefecture}, l&apos;estimation PVGIS du m&ecirc;me kit varie de {n(s.spreadKwh)}&nbsp;kWh par an&nbsp;: pour savoir o&ugrave; se situe votre balcon, une prise connect&eacute;e comme la{' '}
             <AffLink item={BUY.tapoP110Amazon} position="region-mesure">Tapo P110 (FR)</AffLink> ou la{' '}
-            <AffLink item={BUY.shellyPlugAmazon} position="region-mesure">Shelly Plug PM Gen3</AffLink>, branch&eacute;e entre le kit et la prise murale, mesure la production r&eacute;elle jour par jour (liens commerciaux&nbsp;: commission sans surco&ucirc;t pour vous).
+            <AffLink item={BUY.shellyPlugManoMano} position="region-mesure">Shelly Plug PM Gen3</AffLink>, branch&eacute;e entre le kit et la prise murale, mesure la production r&eacute;elle jour par jour (liens commerciaux&nbsp;: commission sans surco&ucirc;t pour vous).
           </p>
 
           <div className="pt-8 border-t border-border-light">

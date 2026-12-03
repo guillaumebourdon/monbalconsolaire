@@ -289,7 +289,7 @@ export default function DegradationPanneauSolairePage() {
             <OuAcheter
               title="Pas d&rsquo;application de suivi&nbsp;? Une prise connect&eacute;e"
               intro="Si votre kit n&rsquo;a pas d&rsquo;application, une prise connect&eacute;e avec mesure de consommation, branch&eacute;e entre le kit et la prise murale, enregistre la production et permet de comparer un m&ecirc;me mois d&rsquo;une ann&eacute;e sur l&rsquo;autre (versions fran&ccedil;aises, prise type E)."
-              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugAmazon }]}
+              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugManoMano }]}
               position="footer-box"
             />
 

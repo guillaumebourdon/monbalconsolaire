@@ -413,7 +413,7 @@ export default function LinkyPanneauSolaireInjectionPage() {
             <OuAcheter
               title="Voir ce que le Linky ne montre pas : votre production"
               intro="Le Linky ne mesure que les &eacute;changes avec le r&eacute;seau. Pour conna&icirc;tre la production brute de votre kit, branchez une prise connect&eacute;e avec mesure de consommation entre le kit et la prise murale (versions fran&ccedil;aises, prise type E)."
-              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugAmazon }]}
+              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugManoMano }]}
               position="footer-box"
             />
 

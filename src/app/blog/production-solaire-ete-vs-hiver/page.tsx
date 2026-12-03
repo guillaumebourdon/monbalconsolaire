@@ -527,7 +527,7 @@ export default function ProductionSolaireEteHiverPage() {
             <OuAcheter
               title="Mesurer la production r&eacute;elle de votre kit"
               intro="Pour comparer votre production aux chiffres PVGIS sans d&eacute;pendre de l&rsquo;application du fabricant&nbsp;: une prise connect&eacute;e avec mesure, branch&eacute;e entre le kit et la prise murale, garde l&rsquo;historique jour par jour (versions fran&ccedil;aises, prise type E)."
-              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugAmazon }]}
+              rows={[{ item: BUY.tapoP110Amazon }, { item: BUY.shellyPlugManoMano }]}
               position="footer-box"
             />
 

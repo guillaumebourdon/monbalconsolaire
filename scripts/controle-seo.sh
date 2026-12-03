@@ -35,6 +35,7 @@ curl -s -A "$UA" "$BASE/sitemap.xml" -o /tmp/mbs-sitemap.xml
 echo "URL dans le sitemap : $(grep -c '<loc>' /tmp/mbs-sitemap.xml)"
 echo "Pages régionales : $(grep -c '/solaire-balcon/region/' /tmp/mbs-sitemap.xml)"
 for u in haute-garonne herault nord cotes-d-armor; do grep -q "/solaire-balcon/$u</loc>" /tmp/mbs-sitemap.xml && echo "présent : /solaire-balcon/$u"; done
-for u in panneau-solaire-est-ouest panneau-solaire-balcon-nord panneau-solaire-ombre-optimiser-production lampes-solaires-balcon-2026 batteries-portables-solaires-comparatif mini-kits-solaires-amazon; do grep -q "/blog/$u</loc>" /tmp/mbs-sitemap.xml && echo "ERREUR, encore présent : /blog/$u"; done
+for u in panneau-solaire-est-ouest panneau-solaire-balcon-nord panneau-solaire-ombre-optimiser-production; do grep -q "/blog/$u</loc>" /tmp/mbs-sitemap.xml && echo "ERREUR, encore présent : /blog/$u"; done
+for u in lampes-solaires-balcon-2026 batteries-portables-solaires-comparatif mini-kits-solaires-amazon; do grep -q "/blog/$u</loc>" /tmp/mbs-sitemap.xml || echo "ERREUR, absent du sitemap : /blog/$u"; done
 echo "Répartition des lastmod :"
 grep -o '<lastmod>[^<]*' /tmp/mbs-sitemap.xml | cut -c10-19 | sort | uniq -c | sort -rn | head -8
