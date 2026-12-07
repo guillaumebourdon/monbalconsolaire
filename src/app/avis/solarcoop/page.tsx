@@ -84,7 +84,7 @@ const faqData = [
   },
   {
     question: 'Quelle garantie sur les kits Solarcoop ?',
-    answer: 'Sur les kits Essentiel, Solarcoop nous a indiqué 25 ans de garantie sur les panneaux JA Solar et 12 ans sur le micro-onduleur Hoymiles HiFlow 800. Le Kit balcon est garanti 12 ans sur l\'ensemble. Attention : la FAQ de solarcoop.fr parle de 25 ans pour les modules et les micro-onduleurs, ce qui ne correspond pas aux fiches produit : fiez-vous à la fiche du kit et demandez une confirmation écrite. Le délai de rétractation est le délai légal de 14 jours.',
+    answer: 'Sur les kits Essentiel, Solarcoop nous a indiqué 25 ans de garantie sur les panneaux JA Solar et 12 ans sur le micro-onduleur Hoymiles HiFlow 800. Le Kit balcon est garanti 12 ans sur l\'ensemble. Sa FAQ, mise à jour en décembre 2026, indique aussi 12 ans pour les micro-onduleurs. Le délai de rétractation est le délai légal de 14 jours.',
   },
   {
     question: 'Faut-il déclarer un kit Solarcoop à Enedis ?',
@@ -130,7 +130,7 @@ export default function AvisSolarcoopPage() {
         description="Avis sur Solarcoop, coopérative citoyenne active dans toute la France : gouvernance, commandes groupées avec les collectifs et collectivités, kits et prix, garanties, limites et verdict."
         url="https://monbalconsolaire.fr/avis/solarcoop"
         datePublished="2026-12-02"
-        dateModified="2026-12-03"
+        dateModified="2026-12-07"
       />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: 'Avis', href: '/avis' }, { label: 'Solarcoop (marque)' }]} />
@@ -274,7 +274,6 @@ export default function AvisSolarcoopPage() {
                 {[
                   { t: `Livraison à ${SHIPPING_EUR} € par commande`, d: `Non incluse dans le prix affiché. Pour un Kit balcon acheté seul, c’est ${Math.round((SHIPPING_EUR / BALCON.priceEur) * 100)} % de plus. La commande groupée est la seule façon de la réduire.` },
                   { t: 'Des kits Essentiel à finir soi-même', d: 'Fixation au sol (plots ou dalle en béton) ou lest d’au moins 80 kg par panneau, non fourni : c’est logique pour une pose en marquise, mais à budgéter et à organiser pour une terrasse.' },
-                  { t: 'Des informations de garantie qui divergent', d: 'Solarcoop nous a indiqué 12 ans sur le micro-onduleur des kits Essentiel, comme sa fiche produit ; sa FAQ parle de 25 ans pour les modules et les micro-onduleurs. Demandez la durée exacte par écrit avant d’acheter.' },
                   { t: 'Moins d’avis que les grandes marques', d: 'Solarcoop compte environ 120 avis Google, avec une note de 4,9/5 (chiffres communiqués par Solarcoop en décembre 2026) : c’est un très bon résultat, mais moins de recul que les milliers d’avis des grandes marques pour juger son SAV dans la durée.' },
                   { t: 'Le Kit balcon en pose verticale', d: `C’est ce qui le rend simple à poser, mais à la verticale il produit environ ${balconVertical.lossPct} % de moins qu’un panneau incliné à Lyon : comptez plutôt ${fr(balconVertical.roi)} ans de retour sur investissement.` },
                 ].map((p) => (
@@ -395,7 +394,7 @@ export default function AvisSolarcoopPage() {
 
             <div className="mt-10 pt-8 border-t border-border-light">
               <p className="text-xs text-stone leading-relaxed mb-2">
-                <strong>Sources&nbsp;:</strong> informations transmises par Solarcoop entre octobre et novembre 2026 (prix, composition et garanties des kits, frais de livraison, fixation et lest, r&eacute;f&eacute;rence des panneaux)&nbsp;; solarcoop.fr consult&eacute; le 2 d&eacute;cembre 2026 (pages Notre histoire, Partenaires, Boutique, FAQ, Ressources, fiches produit, CGV et mentions l&eacute;gales)&nbsp;; pr&eacute;sentations de Solarcoop publi&eacute;es par le Parc naturel r&eacute;gional des Caps et Marais d&apos;Opale (2024, 2025) et la commune de Loos-en-Gohelle (f&eacute;vrier 2026). Les chiffres de clients, d&apos;installateurs, de puissance install&eacute;e et de satisfaction sont des d&eacute;clarations de Solarcoop, non v&eacute;rifi&eacute;es de fa&ccedil;on ind&eacute;pendante.
+                <strong>Sources&nbsp;:</strong> informations transmises par Solarcoop entre octobre et novembre 2026 (prix, composition et garanties des kits, frais de livraison, fixation et lest, r&eacute;f&eacute;rence des panneaux)&nbsp;; solarcoop.fr consult&eacute; le 2 d&eacute;cembre 2026, FAQ relue le 7 d&eacute;cembre 2026 (pages Notre histoire, Partenaires, Boutique, FAQ, Ressources, fiches produit, CGV et mentions l&eacute;gales)&nbsp;; pr&eacute;sentations de Solarcoop publi&eacute;es par le Parc naturel r&eacute;gional des Caps et Marais d&apos;Opale (2024, 2025) et la commune de Loos-en-Gohelle (f&eacute;vrier 2026). Les chiffres de clients, d&apos;installateurs, de puissance install&eacute;e et de satisfaction sont des d&eacute;clarations de Solarcoop, non v&eacute;rifi&eacute;es de fa&ccedil;on ind&eacute;pendante.
               </p>
               <p className="text-xs text-stone leading-relaxed mb-2">
                 <strong>M&eacute;thodologie&nbsp;:</strong> analyse sur documentation, sans test physique des kits. ROI calcul&eacute; avec le tarif {KWH_PRICE_LABEL}, inflation {KWH_INFLATION_LABEL}, d&eacute;gradation des panneaux {PANEL_DEGRADATION_LABEL}, autoconsommation 85&nbsp;%, Performance Ratio 0,85, Lyon sud, via <code>src/lib/pricing.ts</code>&nbsp;; pose verticale du Kit balcon&nbsp;: productible PVGIS &agrave; 90&deg; de la pr&eacute;fecture du Rh&ocirc;ne.{' '}

@@ -65,7 +65,6 @@ const CATALOG = {
     url: 'https://sunology.eu/products/playmax-station-solaire-batterie',
     reviewSlug: '/avis/sunology-play-max',
     image: '/images/produits/sunology-play-max-1.webp',
-    priceNote: '1 079 € en promotion jusqu’au 4 décembre 2026',
   },
   'sunology-vault': {
     id: 'sunology-vault',

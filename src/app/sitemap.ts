@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guide/declaration-cacsi-enedis-panneau-solaire`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.8 },
 
     // Avis produits
-    { url: `${BASE_URL}/avis/solarcoop`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/avis/solarcoop`, lastModified: '2026-12-07', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/beem`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/sunology`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/zendure`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/avis/beem-on-460w`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/avis/sunethic-f500`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/beem-kit-300w`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/avis/sunology-play-max`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/avis/sunology-play-max`, lastModified: '2026-12-07', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/sunology-city`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/ecoflow-powerstream`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/avis/zendure-solarflow`, lastModified: '2026-11-23', changeFrequency: 'monthly', priority: 0.7 },
@@ -107,7 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Pages secondaires
     { url: `${BASE_URL}/methodologie`, lastModified: '2026-11-12', changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/codes-promo`, lastModified: '2026-12-02', changeFrequency: 'daily', priority: 0.8 },
+    { url: `${BASE_URL}/codes-promo`, lastModified: '2026-12-07', changeFrequency: 'daily', priority: 0.8 },
     { url: `${BASE_URL}/a-propos`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE_URL}/mentions-legales`, lastModified: '2026-12-01', changeFrequency: 'yearly', priority: 0.1 },
     { url: `${BASE_URL}/politique-confidentialite`, lastModified: '2026-11-20', changeFrequency: 'yearly', priority: 0.1 },
