@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmailCapture } from '@/components/ui/EmailCapture';
 import { AffiliateCTA } from '@/components/ui/AffiliateCTA';
 import { withCanonicalOg } from '@/lib/metadata';
-import { ecoflowUrl, zendureUrl, BUY, type BuyLink } from '@/lib/affiliate';
+import { allpowersUrl, ecoflowUrl, zendureUrl, BUY, type BuyLink } from '@/lib/affiliate';
 import { PRODUCTS } from '@/data/products';
 
 // Regénérée toutes les 6 h : les offres datées basculent seules en « Terminée ».
@@ -18,6 +18,9 @@ const SUNOLOGY_PLAY_URL = 'https://sunology.eu/products/play-kit-solaire-plug-pl
 const SUNOLOGY_PROMO_END = '2026-10-31';
 const ZENDURE_CODE = 'AF5E24';
 const ZENDURE_CODE_END = '2027-01-04';
+const ALLPOWERS_CODE = 'AFFAP12';
+const ALLPOWERS_CODE_END = '2027-01-15';
+const ALLPOWERS_SALE_END = '2026-12-28';
 
 // Date du jour à Paris au format YYYY-MM-DD (comparable lexicographiquement)
 function todayParis(): string {
@@ -68,6 +71,11 @@ const faqData = () => [
     question: 'Existe-t-il un code promo Zendure ?',
     answer:
       'Oui : du 2 novembre 2026 au 4 janvier 2027, le code AF5E24 donne 8 % de remise en plus des prix déjà baissés sur zendure.fr. Il fonctionne sur les SolarFlow MIX, SolarFlow 2400 AC, SolarFlow 1600 AC+, les batteries AB2000 et AB3000 et les accessoires, mais pas sur les SolarFlow 2400 AC+, 2400 Pro et MIX 4000 Pro. Testé au panier le 18 novembre 2026, il s’applique aussi aux SolarFlow 800 Plus (539 € → 495,88 €, épuisé chez Zendure au 23/11/2026) et 800 Pro 2 (599 € → 551,08 €).',
+  },
+  {
+    question: 'Existe-t-il un code promo ALLPOWERS ?',
+    answer:
+      'Oui : ALLPOWERS a transmis à ses partenaires trois codes valables jusqu’au 15 janvier 2027 sur iallpowers.fr : AFFAP12 (-12 %), XMAS10 (-10 % sur tout le site) et XMAS50 (-50 € dès 400 € d’achat). Ils s’ajoutent aux soldes de Noël (jusqu’à -62 %, du 7 au 28 décembre 2026). Sur un BS2500 PRO à 999 €, -12 % fait environ 120 € de moins. Les codes ne sont pas affichés sur le site : vérifiez la remise au panier avant de payer.',
   },
   {
     question: 'Existe-t-il un code promo Sunethic ?',
@@ -231,12 +239,48 @@ const otherBrands: { id: string; brand: string; intro: string; offers: Offer[]; 
     cta: { url: zendureUrl('https://zendure.fr/pages/black-friday'), product: 'Zendure SolarFlow', merchant: 'Zendure' },
     extra: { link: BUY.solarflowMix, label: 'Voir le prix du SolarFlow Mix (concerné par le code)' },
   },
+  {
+    id: 'allpowers',
+    brand: 'ALLPOWERS',
+    intro: 'ALLPOWERS fait ses soldes de Noël sur iallpowers.fr et a transmis à ses partenaires trois codes de réduction, valables jusqu’au 15 janvier 2027. Ils ne sont pas affichés sur le site de la marque.',
+    offers: [
+      {
+        label: `Code ${ALLPOWERS_CODE} : -12 %`,
+        detail: `Le plus intéressant des trois codes dès que le panier dépasse 420 € : sur une batterie de balcon BS2500 PRO à 999 €, environ 120 € de moins. Valable jusqu’au 15 janvier 2027 sur iallpowers.fr. Code transmis par ALLPOWERS à ses partenaires : vérifiez que la remise apparaît bien au panier avant de payer.`,
+        status: 'active',
+        endsAt: ALLPOWERS_CODE_END,
+        verified: '08/12/2026',
+        source: 'ALLPOWERS (programme partenaires)',
+        sourceUrl: 'https://iallpowers.fr/pages/christmas-sales',
+      },
+      {
+        label: 'Codes XMAS10 (-10 %) et XMAS50 (-50 € dès 400 €)',
+        detail: 'Les deux autres codes de Noël, valables jusqu’au 15 janvier 2027. XMAS50 n’est meilleur que pour un panier entre 400 et 420 € environ. Les codes ne se cumulent en principe pas entre eux : gardez celui qui fait baisser le plus le total.',
+        status: 'active',
+        endsAt: ALLPOWERS_CODE_END,
+        verified: '08/12/2026',
+        source: 'ALLPOWERS (programme partenaires)',
+        sourceUrl: 'https://iallpowers.fr/pages/christmas-sales',
+      },
+      {
+        label: 'Soldes de Noël : jusqu’à -62 %',
+        detail: 'Du 7 au 28 décembre 2026, avec des cadeaux offerts sur certaines commandes. Le site affiche aussi une garantie d’alignement de prix de 30 jours.',
+        status: 'active',
+        endsAt: ALLPOWERS_SALE_END,
+        verified: '08/12/2026',
+        source: 'iallpowers.fr',
+        sourceUrl: 'https://iallpowers.fr/pages/christmas-sales',
+      },
+    ],
+    cta: { url: allpowersUrl('https://iallpowers.fr/pages/christmas-sales'), product: 'Soldes de Noël ALLPOWERS', merchant: 'ALLPOWERS' },
+    extra: { link: BUY.bs2500Pro, label: 'Voir le prix du BS2500 PRO (batterie de balcon)' },
+  },
 ];
 
 export default function CodesPromoPage() {
   return (
     <section className="section-padding">
-      <SchemaCollectionPage name="Codes promo kits solaires de balcon" url="https://monbalconsolaire.fr/codes-promo" dateModified="2026-12-07" />
+      <SchemaCollectionPage name="Codes promo kits solaires de balcon" url="https://monbalconsolaire.fr/codes-promo" dateModified="2026-12-08" />
       <SchemaFAQ questions={faqData()} />
       <SchemaItemList
         name="Codes promo kits solaires de balcon"
@@ -256,7 +300,7 @@ export default function CodesPromoPage() {
           Uniquement des offres v&eacute;rifi&eacute;es sur les sites officiels, avec leur date de v&eacute;rification. Quand une marque n&apos;a pas de code, on le dit, et on indique la meilleure fa&ccedil;on l&eacute;gale de payer moins cher.
         </p>
         <div className="card bg-cream/50 text-sm text-charcoal-light leading-relaxed mb-8">
-          <strong className="text-charcoal">En bref (07/12/2026) :</strong> Sunology n&apos;a plus d&apos;op&eacute;ration en cours depuis la fin de son Black Friday, le 4 d&eacute;cembre : reste le parrainage S-Club &agrave; -7 %. {!isOver(ZENDURE_CODE_END) && <>Zendure donne <strong>-8 % de plus avec le code {ZENDURE_CODE}</strong>, jusqu&apos;au 4 janvier 2027 (hors SolarFlow 2400 AC+ et 2400 Pro, v&eacute;rifi&eacute; le 18/11). </>}Les Black Friday d&apos;EcoFlow et de Sunethic sont termin&eacute;s depuis le 30 novembre. Beem n&apos;affichait pas de remise sur ses kits au 26/11.
+          <strong className="text-charcoal">En bref (08/12/2026) :</strong> Sunology n&apos;a plus d&apos;op&eacute;ration en cours depuis la fin de son Black Friday, le 4 d&eacute;cembre : reste le parrainage S-Club &agrave; -7 %. {!isOver(ZENDURE_CODE_END) && <>Zendure donne <strong>-8 % de plus avec le code {ZENDURE_CODE}</strong>, jusqu&apos;au 4 janvier 2027 (hors SolarFlow 2400 AC+ et 2400 Pro, v&eacute;rifi&eacute; le 18/11). </>}{!isOver(ALLPOWERS_CODE_END) && <>ALLPOWERS donne <strong>-12 % avec le code {ALLPOWERS_CODE}</strong>, jusqu&apos;au 15 janvier 2027. </>}Les Black Friday d&apos;EcoFlow et de Sunethic sont termin&eacute;s depuis le 30 novembre. Beem n&apos;affichait pas de remise sur ses kits au 26/11.
         </div>
 
         <nav className="flex flex-wrap gap-2 text-sm mb-10" aria-label="Sommaire">
@@ -266,6 +310,7 @@ export default function CodesPromoPage() {
           <a href="#beem" className="badge-amber">Beem</a>
           <a href="#ecoflow" className="badge-amber">EcoFlow</a>
           <a href="#zendure" className="badge-green">Zendure</a>
+          <a href="#allpowers" className="badge-green">ALLPOWERS</a>
           <a href="#faq" className="badge-amber">FAQ</a>
         </nav>
 
