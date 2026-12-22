@@ -70,7 +70,9 @@ export const BUY = {
   balco260: { product: 'Bluetti Balco 260', merchant: 'Bluetti', url: bluettiUrl('https://fr.bluettipower.eu/products/bluetti-balco-260') },
   bs2500Pro: { product: 'ALLPOWERS BS2500 PRO', merchant: 'ALLPOWERS', url: allpowersUrl('https://iallpowers.fr/products/bs2500') },
   // Ajouts du 18/11/2026 (article Black Friday) : fiches en stock vérifiées le jour même.
+  // Épuisé chez Zendure au 22/12/2026 (toutes variantes) : ne plus l'utiliser comme lien d'achat (remplaçant : solarflow2400Pro).
   solarflow800Pro2: { product: 'Zendure SolarFlow 800 Pro 2', merchant: 'Zendure', url: zendureUrl('https://zendure.fr/products/zendure-solarflow-800-pro2') },
+  solarflow2400Pro: { product: 'Zendure SolarFlow 2400 Pro', merchant: 'Zendure', url: zendureUrl('https://zendure.fr/products/zendure-solarflow-2400-pro') },
   solarflow1600AcPlus: { product: 'Zendure SolarFlow 1600 AC+', merchant: 'Zendure', url: zendureUrl('https://zendure.fr/products/zendure-solarflow-1600-ac') },
   solarflow2400AcPlus: { product: 'Zendure SolarFlow 2400 AC+', merchant: 'Zendure', url: zendureUrl('https://zendure.fr/products/zendure-solarflow-2400-ac-plus') },
   zendureBlackFriday: { product: 'Zendure Black Friday', merchant: 'Zendure', url: zendureUrl('https://zendure.fr/pages/black-friday') },
@@ -87,7 +89,8 @@ export const BUY = {
 /** Lien d'achat correspondant à un nom de produit cité dans un tableau (produits en stock uniquement). */
 export function buyFor(name: string): BuyLink | undefined {
   if (/SolarFlow 800 (Plus|\+)/.test(name)) return undefined; // épuisé chez Zendure au 23/11/2026
-  if (/800 Pro 2/.test(name)) return BUY.solarflow800Pro2;
+  if (/800 Pro 2/.test(name)) return undefined; // épuisé chez Zendure au 22/12/2026 (remplaçant : 2400 Pro)
+  if (/2400 Pro/.test(name)) return BUY.solarflow2400Pro;
   if (/Mix Pro/.test(name)) return undefined; // 4000 Mix Pro : indisponible en ligne
   if (/SolarFlow (3000 |4000 )?Mix|\b(3000|4000) Mix AC\+/.test(name)) return BUY.solarflowMix;
   if (/STREAM Ultra(?! X)/.test(name)) return BUY.streamUltra;

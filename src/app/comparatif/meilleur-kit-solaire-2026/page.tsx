@@ -78,7 +78,7 @@ const sunologySpecs = [
 export default function ComparatifPage() {
   return (
     <>
-      <SchemaArticle title="Meilleur kit solaire plug and play 2026 : comparatif complet" description="Comparatif indépendant des meilleurs kits solaires plug-and-play pour balcon en 2026." url="https://monbalconsolaire.fr/comparatif/meilleur-kit-solaire-2026" datePublished="2026-03-17" dateModified="2026-12-01" />
+      <SchemaArticle title="Meilleur kit solaire plug and play 2026 : comparatif complet" description="Comparatif indépendant des meilleurs kits solaires plug-and-play pour balcon en 2026." url="https://monbalconsolaire.fr/comparatif/meilleur-kit-solaire-2026" datePublished="2026-03-17" dateModified="2026-12-22" />
       <SchemaFAQ questions={faqData} />
       <SchemaBreadcrumb items={[{ label: "Comparatifs", href: "/comparatif" }, { label: "Meilleur kit solaire 2026" }]} />
       <article className="section-padding">
@@ -90,7 +90,7 @@ export default function ComparatifPage() {
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">Meilleur kit solaire plug and play 2026&nbsp;: lequel acheter pour votre balcon</h1>
             <p className="text-lg text-charcoal-light leading-relaxed">Il n&apos;y a pas un meilleur kit, mais un bon choix selon votre balcon et votre budget. Les cinq kits de marque que nous comparons produisent &agrave; peu pr&egrave;s la m&ecirc;me chose par watt&nbsp;; ce qui les distingue, c&apos;est le prix, la facilit&eacute; de pose et la disponibilit&eacute;. Prix et stocks relev&eacute;s sur les sites des fabricants le 1er d&eacute;cembre 2026, rentabilit&eacute; calcul&eacute;e avec la m&ecirc;me m&eacute;thode pour tous.</p>
             <div className="flex items-center gap-4 mt-4 text-sm text-stone">
-              <span>Mis &agrave; jour le 1er d&eacute;cembre 2026</span>
+              <span>Mis &agrave; jour le 22 d&eacute;cembre 2026</span>
               <span>&middot;</span>
               <span>12 min de lecture</span>
             </div>
@@ -371,7 +371,7 @@ export default function ComparatifPage() {
                 </div>
                 <div className="card-lg">
                   <h3 className="font-bold mb-1">Si vous consommez surtout le soir &rarr; un syst&egrave;me avec batterie</h3>
-                  <p className="text-sm text-charcoal-light">Les kits de ce comparatif n&apos;ont pas de stockage (sauf le PLAY MAX). Dans notre <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">comparatif des batteries de balcon</Link>, le meilleur prix au kWh revenait au {PRODUCTS['zendure-solarflow-800-plus'].name}, &eacute;puis&eacute; chez Zendure (constat&eacute; le 23/11/2026). En stock, le {PRODUCTS['zendure-solarflow-800-pro-2'].name} co&ucirc;te {priceLabel('zendure-solarflow-800-pro-2')} sans panneaux pour {PRODUCTS['zendure-solarflow-800-pro-2'].batteryKwh?.toLocaleString('fr-FR')}&nbsp;kWh.{' '}<AffLink item={BUY.solarflow800Pro2} position="verdict">Voir le 800 Pro 2 chez Zendure &rarr;</AffLink></p>
+                  <p className="text-sm text-charcoal-light">Les kits de ce comparatif n&apos;ont pas de stockage (sauf le PLAY MAX, dont le prix a chut&eacute; &agrave; {priceLabel('sunology-play-max')} le 22&nbsp;d&eacute;cembre 2026, contre 1&nbsp;179&nbsp;&euro; au 5&nbsp;novembre). C&ocirc;t&eacute; Zendure, le {PRODUCTS['zendure-solarflow-800-plus'].name} et le {PRODUCTS['zendure-solarflow-800-pro-2'].name} sont tous les deux &eacute;puis&eacute;s (constat&eacute; le 22&nbsp;d&eacute;cembre 2026&nbsp;; la fiche du 800 Pro 2 renvoie elle-m&ecirc;me vers le mod&egrave;le au-dessus). En stock&nbsp;: le {PRODUCTS['zendure-solarflow-2400-pro'].name} &agrave; {priceLabel('zendure-solarflow-2400-pro')} seul pour {PRODUCTS['zendure-solarflow-2400-pro'].batteryKwh?.toLocaleString('fr-FR')}&nbsp;kWh, soit environ 400&nbsp;&euro;/kWh stock&eacute; &mdash; plus cher que les 312&nbsp;&euro;/kWh du 800 Pro 2 quand il &eacute;tait disponible, mais pour une capacit&eacute; 25&nbsp;% plus grande. Notre <Link href="/comparatif/kit-solaire-batterie-2026" className="text-green hover:underline">comparatif des batteries de balcon</Link> d&eacute;taille les packs avec panneaux.{' '}<AffLink item={BUY.solarflow2400Pro} position="verdict">Voir le SolarFlow 2400 Pro chez Zendure &rarr;</AffLink></p>
                 </div>
               </div>
               <div className="card-lg bg-gradient-to-br from-green-pale via-white to-amber-pale/30 border-green/10 text-center mt-8">
@@ -465,7 +465,7 @@ export default function ComparatifPage() {
 
             <NewsletterBanner />
             <div className="mt-10 pt-8 border-t border-border-light">
-              <p className="text-xs text-stone leading-relaxed"><strong>Transparence :</strong> ce comparatif est indépendant. MonBalconSolaire ne vend aucun produit. Certains liens sont des liens d&apos;affiliation : si vous achetez via ces liens, nous recevons une commission sans surcout pour vous. Notre classement est bas&eacute; sur des crit&egrave;res objectifs et n&apos;est pas influenc&eacute; par ces partenariats. Prix et disponibilit&eacute;s v&eacute;rifi&eacute;s le 1er d&eacute;cembre 2026.</p>
+              <p className="text-xs text-stone leading-relaxed"><strong>Transparence :</strong> ce comparatif est indépendant. MonBalconSolaire ne vend aucun produit. Certains liens sont des liens d&apos;affiliation : si vous achetez via ces liens, nous recevons une commission sans surcout pour vous. Notre classement est bas&eacute; sur des crit&egrave;res objectifs et n&apos;est pas influenc&eacute; par ces partenariats. Prix et disponibilit&eacute;s des cinq kits v&eacute;rifi&eacute;s le 1er d&eacute;cembre 2026&nbsp;; section stockage compl&eacute;t&eacute;e le 22&nbsp;d&eacute;cembre 2026 (stock Zendure, prix Sunology PLAY MAX).</p>
             </div>
           </div>
         </div>

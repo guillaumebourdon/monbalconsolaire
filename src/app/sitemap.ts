@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/comparatif/apsystems-ez1-vs-hoymiles-hms-800w`, lastModified: '2026-11-13', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/application-suivi-production-solaire`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/comparatif/meilleur-micro-onduleur-2026`, lastModified: '2026-11-05', changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-2026`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/comparatif/meilleur-kit-solaire-2026`, lastModified: '2026-12-22', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/comparatif/sunology-vs-beem`, lastModified: '2026-12-02', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/kit-solaire-petit-budget`, lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/comparatif/kit-solaire-batterie-2026`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.8 },
