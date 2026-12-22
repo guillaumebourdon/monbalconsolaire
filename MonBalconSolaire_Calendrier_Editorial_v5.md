@@ -1,7 +1,7 @@
 # Calendrier éditorial v5 — MonBalconSolaire (octobre → décembre 2026)
 
 > ## ⚠️ REMPLACÉ LE 01/12/2026 — lire d'abord CLAUDE.md, section « Stratégie éditoriale depuis le 01/12/2026 »
-> Audit trafic du 01/12 (`AUDIT-TRAFIC-2026-12-01.md`) : le rythme de 3 contenus par semaine n'a rien rapporté. **La routine tourne désormais le mardi seulement, 1 contenu au maximum**, dans 3 formats : avis d'un produit sorti dans les 30 derniers jours, duel « X vs Y » non couvert, contenu de saison publié avant le pic — sinon mise à jour factuelle (prix/dispo) ou rien. **Toutes les entrées datées ci-dessous à partir du 03/12 sont annulées.** Ne plus publier d'articles accessoires ni de blog généraliste ; ne plus faire de « MISE À JOUR SEO » de routine ; ne plus prolonger ce calendrier. Le Pipeline reste une liste d'idées, à filtrer avec ces règles.
+> Audit trafic du 01/12 (`AUDIT-TRAFIC-2026-12-01.md`) : le rythme de 3 contenus par semaine n'a rien rapporté. **La routine tourne désormais le mardi seulement, 1 contenu au maximum**, dans 3 formats : avis d'un produit sorti dans les 30 derniers jours, duel « X vs Y » non couvert, contenu de saison publié avant le pic — sinon mise à jour factuelle (prix/dispo). **Depuis le 22/12/2026 (demande de Guillaume) : 1 contenu utile chaque mardi, à prendre dans la section « Pipeline prioritaire (22/12/2026, données Search Console) » plus bas.** **Toutes les entrées datées ci-dessous à partir du 03/12 sont annulées.** Ne plus publier d'articles accessoires ni de blog généraliste ; ne plus faire de « MISE À JOUR SEO » de routine ; ne plus prolonger ce calendrier. Le Pipeline reste une liste d'idées, à filtrer avec ces règles.
 
 > **Mardi 15/12 — routine : rien publié cette semaine.** Priorité 1 (nouveau produit) : Hoymiles HiBattery HB-1920-AC-SV (batterie de balcon) et Anker SOLIX Solarbank 3/4 Pro évalués (suite à la veille du 01/12) — écartés : la HiBattery a été dévoilée au salon Energaïa **2025** (il y a plus d'un an, déjà vendue chez des revendeurs FR comme 123elec/La Centrale Eco), donc hors fenêtre des 30 jours ; la gamme Anker SOLIX (Solarbank 3 E2700 Pro, 4 Pro) cible des installations de plusieurs kWh (jusqu'à 30 kWh, usage maison/jardin), pas clairement un kit plug-and-play balcon vendu en France, et une fiche Leroy Merlin la donne « plus disponible ». Priorité 2 (saison) : rien avant pic identifié dans les formats autorisés (idées cadeaux de Noël = article accessoires/blog généraliste, explicitement interdit à cette routine). Priorité 3 (duel X vs Y) : le seul candidat Pipeline encore non coché (Sunology GO vs Beem On 500W) est déjà largement couvert par `comparatif/sunology-vs-beem` (FAQ dédiée au GO, `dateModified` 01/12/2026) — pas un angle clairement non couvert. Priorité 4 (mise à jour factuelle) : `zendure.fr`, `sunology.eu`, `beemenergy.fr`, `sunethic.fr`, `dualsun.com`, `solarcoop.fr`, `leroymerlin.fr`, `amazon.fr` toujours inaccessibles depuis cet environnement (confirmé par `curl` et par `node scripts/check-affiliate-links.mjs`, 90 liens vérifiés, 0 cassé, même blocage réseau que la quasi-totalité des entrées depuis le 02/10) ; recherche web complémentaire sur Beem On 500W, la procédure de sauvegarde Beem Energy et le stock du Zendure SolarFlow 800 Plus : aucune information datée et fiable contredisant les valeurs déjà vérifiées dans `src/data/products.ts` (dernières vérifications des 01-02/12/2026, déjà rafraîchies par la routine du 08/12 pour les codes promo). Rien à publier cette semaine : aucun des 4 critères ne s'applique avec une source fiable et datée.
 
@@ -234,6 +234,67 @@ Objectif : faire remonter une page existante, pas la réécrire de zéro.
 5. Date visible « Mis à jour le JJ mois AAAA », `dateModified` du SchemaArticle, `lastModified` du sitemap.
 6. 3-5 liens internes pertinents (vers les avis/comparatifs qui convertissent).
 7. Build + scripts de validation, commit `fix: màj SEO {JJ/MM} - {page}`, push.
+
+## Pipeline prioritaire (22/12/2026, données Search Console)
+
+> **À lire en premier par la routine du mardi : 1 contenu utile chaque mardi**, nouvel article OU vrai enrichissement d'une page proche de la 1re page Google. Prendre le premier sujet non coché dont la fenêtre est ouverte ; s'il tombe (doublon, fait non vérifiable), prendre le suivant. Cocher `[x]` avec la date dans le même commit. L'ancien Pipeline plus bas n'est plus qu'une réserve d'idées, filtrée par CLAUDE.md.
+> Chiffres : API Search Console, 22/09 au 21/12/2026 (90 jours), sous la forme « impressions / position moyenne ». « 28 j » = 24/11 au 21/12. Ce ne sont PAS des volumes de recherche mensuels (aucun outil de mots-clés). Les requêtes très longues en forme de question viennent sans doute en partie d'outils de suivi automatiques : elles indiquent un sujet, pas un trafic garanti.
+> « Relevé 22/12 » = fiche officielle ouverte ce jour-là (prix et stock lus dans les données de la boutique). Les sites marchands sont souvent inaccessibles depuis l'environnement de la routine : si c'est le cas, ces relevés sont utilisables **avec leur date** (« relevé le 22 décembre 2026 »), sans rien extrapoler.
+> Ne pas ré-enrichir avant février sans fait nouveau : `/codes-promo` (parrainage Sunology 434 / 19,4), `avis/sunethic-f500` (sunethic avis 380 / 10,7), `avis/beem-on-500w` (« beem on 500w leroy merlin » 147 / 6,7), `/avis/beem`. Ces intentions ont été traitées le 01/12, il faut laisser à Google le temps de les relire.
+
+**Relevés du 22/12/2026, à reporter dans `src/data/products.ts` à la première exécution** (les prix du site en dépendent) :
+- Zendure SolarFlow 800 Pro 2 : **épuisé, toutes variantes** (« Modèle épuisé », la fiche renvoie vers le 2400 Pro) alors que le site le donne en stock, y compris dans `comparatif/zendure-vs-sunology-vs-beem`. Le 800 Plus est épuisé aussi. Source : https://zendure.fr/products/zendure-solarflow-800-pro2
+- Zendure SolarFlow 2400 Pro : en stock, 959 € seul ; 1 139 € avec 2 × 450 W ; 1 199 € avec 2 × 515 W. Source : https://zendure.fr/products/zendure-solarflow-2400-pro
+- Sunology PLAY Max (460 W, batterie 700 Wh) : **699 €**, contre 1 179 € dans `products.ts` (relevé du 05/11). Source : https://sunology.eu/products/playmax-station-solaire-batterie
+- Inchangés : Sunology PLAY 599 €, Sunology GO 349 €, Beem On 500 W 429 € (toujours en précommande, expédition à partir de janvier 2027), Sunethic F500 690 € ; Beem Kit 300W toujours indisponible.
+
+- [ ] **1. Soldes d'hiver 2027 : quels kits solaires baissent vraiment ?** — NOUVEAU, `blog/soldes-hiver-kit-solaire-2027` — fenêtre : **29/12** (les soldes ouvrent le mercredi 06/01 à 8 h)
+  - Requête visée : « soldes kit solaire », « soldes panneau solaire 2027 ».
+  - Preuve : aucune impression sur « soldes » à ce jour (pas de page). Précédent mesuré du même format : `blog/black-friday-kit-solaire-2026`, 787 impressions, 27 clics, position 6,8 ; groupe « black friday » 212 / 8,6.
+  - Angle : tableau des prix de référence relevés AVANT les soldes, pour juger les remises ; dates ; ce qui est épuisé ; rentabilité au prix courant. Ne pas annoncer une remise non publiée ; dire que les prix soldés seront ajoutés après le 06/01. Mettre à jour la même page le mardi suivant si des offres sont vérifiables, sans en créer une autre.
+  - Source ouverte : https://entreprendre.service-public.gouv.fr/actualites/A17952 (6 janvier 8 h au 2 février 2027 inclus, dates différentes dans certains départements) + fiches officielles ci-dessus.
+  - Doublon : aucun ; lier `/codes-promo` et l'article Black Friday, ne pas recopier leurs offres.
+- [ ] **2. Zendure SolarFlow 2400 Pro : avis, prix et différence avec le 800 Pro 2 épuisé** — NOUVEAU, `avis/zendure-solarflow-2400-pro` — fenêtre : 05/01
+  - Requête visée : « zendure solarflow 2400 pro avis », « zendure avis ».
+  - Preuve : groupe « zendure avis » 170 / 31,3, qui progresse (28 j : 96 / 25,3) ; groupe « 800 plus / pro » 40 / 10,5. Pas encore d'impression sur « 2400 pro » (aucun avis dédié). Enjeu direct : la page n° 1 du site, `comparatif/zendure-vs-sunology-vs-beem` (1 247 impressions, 59 clics, 5,4), recommande un modèle épuisé.
+  - Angle : pour qui passer à 2,4 kWh a du sens sur un balcon et pour qui c'est trop ; sortie réglée sur 800 W par défaut selon Zendure ; ROI via `pricing.ts`. Dans le même commit, signaler l'épuisement et proposer l'alternative dans `avis/zendure-solarflow-800-pro-2`, le comparatif n° 1 et `/avis/zendure`.
+  - Source ouverte : fiches Zendure ci-dessus. Vérifier les règles françaises de raccordement avant de parler d'une puissance supérieure à 800 W.
+- [ ] **3. Sunology PLAY Max à 699 € : ce que la baisse de prix change** — ENRICHIR `avis/sunology-play-max` — fenêtre : 12/01
+  - Requête visée : « sunology play max avis » (23 / 14,6), « sunology play max » (30 / 25,5).
+  - Preuve : page 317 impressions, 4 clics, position 20,1 (28 j : 155 / 18,1).
+  - Angle : refaire tous les calculs de rentabilité au nouveau prix (`products.ts` puis `pricing.ts`), comparer avec le PLAY à 599 € (100 € d'écart pour 700 Wh), revoir le verdict si le calcul le change. Vérifier si 699 € est un prix durable ou une promotion : le dire si on ne sait pas.
+  - Source ouverte : fiche officielle PLAY Max ci-dessus (460 W bifacial, onduleur 450 W, batterie 700 Wh incluse).
+- [ ] **4. Sunethic ou Sunology : F500 contre PLAY, lequel choisir ?** — NOUVEAU, `comparatif/sunethic-f500-vs-sunology-play` — fenêtre : 19/01
+  - Requête visée : « sunethic ou sunology ».
+  - Preuve : 26 / 6,1 (28 j : 22 / 3,6), 0 clic : Google affiche faute de mieux le comparatif petit budget, qui oppose le F500 au GO, pas au PLAY.
+  - Angle : 690 € contre 599 €, 500 Wc contre 515 Wc, panneau Voltec Solar et micro-onduleur 960 VA contre station assemblée à Rennes, garanties, tableau par profil. Format « X vs Y », le plus rentable du site.
+  - Sources ouvertes : https://www.sunethic.fr/product/station-solaire-sunethic-f500/ et https://sunology.eu/products/play-kit-solaire-plug-play
+  - Doublon : `comparatif/kit-solaire-pas-cher-beem-vs-sunethic-vs-sunology-go` (GO, petit budget) ; faire un lien, ne pas répéter.
+- [ ] **5. Kit solaire balcon 800 W : lesquels choisir, et que vaut l'étiquette « 800 W » ?** — NOUVEAU, `comparatif/kit-solaire-balcon-800w` — fenêtre : 26/01
+  - Requête visée : « kit solaire balcon 800w avis ».
+  - Preuve : 41 / 11,5, répartie sur cinq pages dont aucune n'est dédiée (la page « arnaque » monte à 6,5). Groupe « 800 W » sur 28 j : 24 / 10,3.
+  - Angle : puissance des panneaux contre sortie de l'onduleur, puis configurations réellement en vente (deux stations de 500 W, pack 2 panneaux + batterie bridée à 800 W), prix total et production calculée. Pas de plafond légal de puissance ; 900 W par circuit = recommandation.
+  - Sources ouvertes : fiches Beem On 500 W (https://beemenergy.fr/products/kit-solaire-plug-and-play-beem-on-solo-500w-sans-rallonge), Sunology PLAY et Zendure 2400 Pro.
+  - Doublon : `comparatif/300w-vs-400w-vs-500w-puissance` s'arrête à 500 W (une section « au-delà ») ; `comparatif/meilleur-kit-solaire-2026` ne traite pas la puissance.
+- [ ] **6. Tarif réglementé au 1er février 2027 : ce que ça change pour un kit de balcon** — ENRICHIR `blog/combien-rapporte-panneau-solaire-balcon` — fenêtre : **02/02 seulement** (le lendemain du changement)
+  - Requête visée : « prix kWh février 2027 », « panneau solaire balcon rentable ».
+  - Preuve : sujet de saison, presque rien en Search Console (groupe tarif 5 / 19,4). Recherche web du 22/12 : la CRE et la presse spécialisée annoncent déjà ce mouvement. C'est surtout un devoir d'exactitude : tous les calculs du site dépendent de ce tarif.
+  - Angle : nouveau prix du kWh, effet en euros par an pour un kit de 500 W. Changer `src/lib/pricing.ts` **uniquement** si le tarif officiel est publié et lu ; sinon ne rien annoncer et prendre le sujet 7.
+  - Source ouverte : communiqué CRE https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2026/260716_CP_TRVE_Aout_2026.pdf (hausse de 2,5 % TTC proposée au 01/08/2026 ; reliquat du mécanisme de capacité et rattrapages 2026 renvoyés au mouvement de février 2027). Le niveau de février n'était pas publié au 22/12.
+  - Doublon : `blog/prix-electricite-2026-solaire` est redirigé vers cette page. Ne pas recréer d'article sur le prix de l'électricité.
+- [ ] **7. Kit solaire avec batterie : la sélection 2027** — ENRICHIR `comparatif/kit-solaire-batterie-2026` (garder l'URL) — fenêtre : 09/02
+  - Requête visée : « kit solaire plug and play avec batterie », « kit solaire batterie ».
+  - Preuve : page 210 impressions, 1 clic, position 6,9 (28 j : 147 / 6,6) ; groupe « batterie » 168 / 15,1 sur 75 requêtes.
+  - Angle : retirer les modèles épuisés (800 Plus, 800 Pro 2), intégrer le 2400 Pro et le PLAY Max à 699 €, donner en tête la réponse « avec ou sans batterie » en euros.
+  - Sources ouvertes : fiches Zendure et Sunology ci-dessus.
+- [ ] **8. Réglementation panneau solaire de balcon : la déclaration Enedis à jour avant le printemps** — ENRICHIR `guide/reglementation-panneau-solaire-balcon-2026` (garder l'URL) — fenêtre : 16/02
+  - Requête visée : « réglementation panneau solaire » (26 / 7,1), « reglementation panneaux solaires » (21 / 5,3), « loi panneau solaire ».
+  - Preuve : page 565 impressions, 11 clics, position 7,5 ; groupe « réglementation » 93 / 7,9 sans un seul clic.
+  - Angle : réponse en trois lignes en tête (déclarer, où, avec quelle attestation), tableau « votre cas, votre démarche ». Préciser le cas des kits avec batterie.
+  - Source ouverte : https://www.enedis.fr/autoconsommer-la-totalite-de-lenergie-produite-par-vos-panneaux (déclaration obligatoire même sans injection, quelle que soit la puissance ; Consuel exigé en cas d'ajout de batterie, dispense possible pour un équipement plug & play déjà assemblé et conforme NF EN 50549-1-4).
+  - Doublon : `guide/declaration-cacsi-enedis-panneau-solaire` détaille la procédure ; ici, seulement la règle et le lien.
+
+**Si les 8 sujets sont faits ou bloqués** : enrichir la page dont la position moyenne est entre 5 et 15 et dont un fait a changé (prix, stock, règle, produit sorti), parmi `comparatif/meilleur-kit-solaire-2026` (687 / 6,6), `comparatif/meilleur-micro-onduleur-2026` (560 / 8,2), `avis/sunology-go` (354 / 8,5), `avis/sunology-play-2` (805 / 9,1), `avis/beem-on-500w` (1 040 / 9,3). Un enrichissement = au moins une section nouvelle ou refaite avec un fait sourcé, jamais une date changée seule.
 
 ## Pipeline (si un créneau est libre ou si le calendrier est épuisé)
 

@@ -128,7 +128,7 @@ Tunnel de conversion principal :
 ## Calendrier éditorial
 
 - Fichier courant : `MonBalconSolaire_Calendrier_Editorial_v5.md` (lu par la routine « Publication auto MonBalconSolaire », mar/jeu/ven 7h UTC)
-- **Rythme depuis le 01/12/2026 (audit trafic `AUDIT-TRAFIC-2026-12-01.md`, validé par Guillaume) : 1 contenu par semaine AU MAXIMUM** (routine du mardi), et seulement dans les 3 formats qui ont marché : avis d'un produit dans les 30 jours de sa sortie, duel « X vs Y » non couvert, contenu de saison publié AVANT le pic. Sinon : mise à jour factuelle (prix/dispo) ou rien. Le calendrier daté n'est plus prolongé.
+- **Rythme depuis le 01/12/2026 (audit trafic `AUDIT-TRAFIC-2026-12-01.md`, validé par Guillaume) : 1 contenu par semaine** (routine du mardi), et seulement dans les 3 formats qui ont marché : avis d'un produit dans les 30 jours de sa sortie, duel « X vs Y » non couvert, contenu de saison publié AVANT le pic. **Depuis le 22/12/2026 (demande de Guillaume) : 1 contenu utile chaque mardi, nouvel article OU vrai enrichissement d'une page proche de la 1re page Google**, pris dans la section « Pipeline prioritaire » du calendrier. Le calendrier daté n'est plus prolongé.
 - Liens affiliés Awin : `src/lib/affiliate.ts` (Zendure actif ; Beem, EcoFlow, Bluetti candidatés le 30/10)
 
 ## Stratégie éditoriale depuis le 01/12/2026 (audit trafic)
