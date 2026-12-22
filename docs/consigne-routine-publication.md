@@ -46,3 +46,12 @@ Ton factuel, direct, chiffré, honnête. « Analysé », jamais « testé ». Au
 
 ## Résumé final (5 lignes)
 Ce qui a été publié ou enrichi (URL), la requête Google visée et sa preuve chiffrée, les sources ouvertes, les sujets écartés avec la raison, ce qui n'a pas pu être vérifié.
+
+## Tenir les articles existants à jour (demande de Guillaume du 22/12/2026)
+
+En plus du contenu du jour, à chaque passage :
+1. Repérer les pages publiées dont un fait est périmé : prix, disponibilité, date dépassée, règle ou loi modifiée, fonctionnalité changée, lien externe mort. Commencer par les pages qui parlent du sujet du jour, puis par celles qui n'ont pas été relues depuis le plus longtemps. En relire au moins 3 par passage.
+2. Corriger chaque fait périmé dans toutes les pages où il apparaît (`grep`), à partir d'une source lue le jour même.
+3. Ces corrections ne comptent pas dans la limite de contenus : elles s'ajoutent au contenu du jour, dans un commit séparé `fix: faits périmés JJ/MM`.
+4. Changer la date de mise à jour seulement sur les pages où un fait visible a été corrigé. Jamais de date changée seule ni de réécriture pour réécrire.
+5. Dans le résumé final : pages relues, faits corrigés avec la source, et ce qui reste à vérifier.
